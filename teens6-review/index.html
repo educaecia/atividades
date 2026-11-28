@@ -718,7 +718,7 @@ const SPK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"
 function base(s) {
   return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘`´]/g, "'")
     .replace(/[.!?,;:"“”()]/g, ' ').replace(/-/g, ' ').replace(/\s+/g, ' ').trim()
-    .replace(/\bwon't\b/g, 'will not').replace(/\bcan't\b/g, 'cannot').replace(/\bcannot\b/g, 'can not')
+    .replace(/\b(did|do|does|is|are|was|were|has|have|had|could|would|should)nt\b/g, "$1n't").replace(/\bcant\b/g, "can't").replace(/\bwont\b/g, "won't").replace(/\bim\b/g, "i'm").replace(/\bive\b/g, "i've").replace(/\b(you|they)re\b/g, "$1're").replace(/\bwhats\b/g, "what's").replace(/\bwon't\b/g, 'will not').replace(/\bcan't\b/g, 'cannot').replace(/\bcannot\b/g, 'can not')
     .replace(/n't\b/g, ' not').replace(/'ve\b/g, ' have').replace(/'re\b/g, ' are').replace(/'m\b/g, ' am')
     .replace(/'ll\b/g, ' will').replace(/'d\b/g, ' would').replace(/\blet's\b/g, 'let us').replace(/\s+/g, ' ').trim();
 }
