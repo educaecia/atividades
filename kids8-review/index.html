@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gem Quest · Kids 8 · Educa&amp;Cia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--p:#583F84;--p2:#7B62A8;--pl:#F3EFF9;--o:#E0703A;--g:#2E8B57;--r:#C8433A;--ink:#2A2238;--mut:#6E6680;--line:#E4DDEF;--gold:#E8B630}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:#FAF8FD;font-size:15px;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+.top{background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px 18px;position:sticky;top:0;z-index:20}
+.logo{display:flex;align-items:center;gap:10px}.logo .li{height:42px}.logo .lw{height:22px;display:block}.logo small{color:var(--mut);font-size:12px;display:block;margin-top:2px}
+.coins{position:relative;display:flex;align-items:center;gap:6px;background:#FFF7DC;border:1px solid #F1DB8C;border-radius:30px;padding:5px 14px 5px 8px;font-size:18px}
+.coins b{color:#8A6510}.coin{flex:none;vertical-align:middle}
+.float{position:absolute;right:6px;top:-6px;font-weight:700;font-size:16px;animation:fl 1.2s ease-out forwards;pointer-events:none}
+.float.up{color:#B8860B}.float.down{color:var(--r)}
+@keyframes fl{0%{opacity:0;transform:translateY(6px)}20%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+.tabs{display:flex;gap:6px;padding:10px 18px 0;max-width:1000px;margin:0 auto;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;border-radius:22px;padding:7px 16px;font-weight:500;color:var(--p)}
+.tab.on{background:var(--p);color:#fff;border-color:var(--p)}
+.badge{background:var(--o);color:#fff;border-radius:10px;padding:0 7px;margin-left:6px;font-size:12px}
+.wrap{max-width:1000px;margin:0 auto;padding:16px 18px 60px}.wrap.narrow{max-width:520px}
+.intro h1{color:var(--p);margin:6px 0 2px;font-size:26px}.intro p{margin:0 0 14px;color:var(--mut)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.hero h1{color:var(--p);margin-top:0}
+.muted{color:var(--mut)}.sm{font-size:13px}.center{text-align:center;justify-content:center}.nowrap{white-space:nowrap}.hide{display:none}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.between{justify-content:space-between}
+.lbl{display:block;font-weight:600;color:var(--p);margin:12px 0 4px;font-size:14px}
+.inp,.sel{font-family:inherit;font-size:15px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;color:var(--ink)}
+.inp:focus,.sel:focus,.gin:focus,.wtext:focus{outline:none;border-color:var(--p2);box-shadow:0 0 0 3px #E6DDF5}
+.inp.sm{padding:5px 10px;font-size:13px;width:200px}.w{width:100%}
+.btn{background:var(--p);color:#fff;border:0;border-radius:24px;padding:9px 20px;font-weight:600;font-size:14px}
+.btn:hover{background:var(--p2)}.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:#fff;color:var(--p);border:1.5px solid var(--line)}.btn.sm{padding:6px 14px;font-size:13px}
+.link{background:none;border:0;color:var(--p);padding:0;font-weight:500}.link.b{font-weight:600;text-decoration:underline}
+.mini{border:1px solid #F1DB8C;background:#FFF7DC;color:#7A5A0C;border-radius:14px;padding:3px 10px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.mini .coin{width:15px;height:15px}.mini.ghost{background:#fff;border-color:var(--line);color:var(--mut)}.mini.tch{background:#E9F6EE;border-color:#BFE3CC;color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.mcard{text-align:left;background:#fff;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--ink);transition:transform .12s}
+button.mcard:hover{transform:translateY(-2px);box-shadow:0 6px 18px #583F8414}
+.mcard b{font-size:18px;color:var(--c)}.mcard small{color:var(--mut)}.mn{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:600}
+.mcard.dn{opacity:.75}.mp{font-size:12px;color:var(--mut)}
+.bar{display:block;height:7px;background:#EEE9F5;border-radius:5px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--c,var(--p))}
+.bar.sm{display:inline-block;width:70px;vertical-align:middle;margin:0 4px 0 0}
+.sethead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:4px 0 12px}.sethead h2{margin:0;color:var(--c);font-size:22px}
+.x2{background:#FFF1C7;color:#8A6510;border-radius:10px;padding:2px 8px;font-size:12px;vertical-align:middle}
+.pills{display:flex;gap:5px;flex-wrap:wrap;margin-left:auto}
+.pill{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--mut);font-weight:600;font-size:13px}
+.pill.part{border-color:var(--c);color:var(--c)}.pill.full{background:#E9F6EE;border-color:#9CD4B2;color:var(--g)}.pill.on{background:var(--c);border-color:var(--c);color:#fff}
+.step{border-top:5px solid var(--c)}.stitle h3{margin:0 0 6px;font-size:20px}.sn{font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.ent{background:var(--pl);border-radius:14px;padding:4px 14px;margin:8px 0 12px}.ent summary{font-weight:700;color:var(--p);cursor:pointer;padding:6px 0}.ent div{padding:0 0 10px;font-size:14px}
+.ins{font-weight:600;margin:6px 0 12px}
+.nav{display:flex;justify-content:space-between;margin-top:6px}
+.wgroup h4{margin:12px 0 6px;color:var(--p)}.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:7px 12px;display:flex;align-items:center;gap:6px;color:var(--ink);font-size:14px}
+.chip svg{color:var(--p2)}.chip small{color:var(--o);font-weight:500}.chip.on{border-color:var(--o);background:#FFF5EF}
+.clist,.tlist{padding-left:22px;margin:0}.clist li,.tlist li{margin:0 0 14px;padding:6px 8px;border-radius:12px}
+.cq{margin:0 0 6px}.blank{color:var(--p);font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px;font-size:14px;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--p2)}.opt:disabled{cursor:default}
+.opt.sel{border-color:var(--p);background:var(--pl)}.opt.right{border-color:var(--g);background:#E9F6EE;color:#1E6B40;font-weight:600}.opt.wrong{border-color:var(--r);background:#FDECEA;color:var(--r);text-decoration:line-through}
+.tools{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mk{font-weight:700;font-size:14px}.mk.ok{color:var(--g)}.mk.bad{color:var(--r)}.mk.sh{color:var(--mut);font-size:12px;font-weight:500}.mk.rt{color:var(--o);font-size:12px}
+.key{font-size:12px;background:#E9F6EE;color:#1E6B40;border-radius:8px;padding:2px 8px}
+li.s-ok{background:#F4FBF6}li.s-bad{background:#FFF4F2}
+.tq{display:block;margin-bottom:4px}.tin{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tin .inp{flex:1;min-width:200px}
+.s-ok .inp,.gapw.s-ok .gin{border-color:#9CD4B2;background:#F4FBF6;color:#1E6B40}
+.s-bad .inp,.gapw.s-bad .gin{border-color:#E9A39C;background:#FFF4F2;color:var(--r)}
+.s-shown .inp,.gapw.s-shown .gin{border-color:#ccc;background:#F5F5F5;color:#555}
+.s-retry .inp,.gapw.s-retry .gin{border-color:var(--o)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;border:1.5px dashed #CFC2E4;border-radius:14px;padding:10px;margin-bottom:14px;background:#FCFAFF}
+.bank span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px 10px;font-size:14px;font-weight:500;color:var(--p)}
+.gaptext{line-height:2.5;font-size:15.5px}
+.gapw{white-space:nowrap}.gapw sup{color:var(--p2);font-weight:700;margin-right:2px}
+.gin{font-family:inherit;font-size:15px;border:1.5px solid var(--line);border-radius:9px;padding:2px 8px;min-width:6ch}
+.gtools{margin-top:10px;display:flex;flex-direction:column;gap:6px}.gtool{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px}
+.sort{display:flex;flex-direction:column;gap:6px}
+.srow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 10px;border-radius:12px;border:1px solid #F0EBF6}
+.srow.s-ok{background:#F4FBF6}.srow.s-bad{background:#FFF4F2}.sw{min-width:220px;font-weight:500;flex:1}
+.olist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.olist li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 10px;border:1px solid #F0EBF6;border-radius:12px}
+.olist li span{flex:1;min-width:200px}
+.checkbar{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #F0EBF6}.sp{flex:1}
+.audio{background:#F7F4FB;border-radius:14px;padding:12px;margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.script{flex-basis:100%;background:#fff;border-radius:10px;padding:8px 12px;font-size:14px}.script p{margin:4px 0}
+.readwrap{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.text{background:#FCFAFF;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px;max-height:620px;overflow:auto}
+.text h4{margin:0;color:var(--p);font-size:18px}.text .by{margin:0 0 8px;color:var(--mut);font-size:13px}
+.speak{display:flex;flex-direction:column;gap:6px}
+.bigcard{font-size:21px;font-weight:600;color:var(--p);background:linear-gradient(135deg,#F3EFF9,#FFF5EF);border-radius:18px;padding:30px 24px;text-align:center;min-height:120px;display:flex;align-items:center;justify-content:center}
+.bigcard.muted{color:var(--mut);font-weight:500;font-size:17px}
+.tbox{background:#E9F6EE;border:1px solid #BFE3CC;border-radius:14px;padding:12px;margin-top:14px;font-size:14px}.tbox ol{margin:6px 0 0}
+.check{background:#FCFAFF;border-radius:12px;padding:10px 14px 10px 30px;font-size:14px;margin:0 0 10px}
+.wtext{width:100%;min-height:240px;font-family:inherit;font-size:15px;border:1.5px solid var(--line);border-radius:14px;padding:12px;line-height:1.6}
+.wtext.sm{min-height:90px;margin-top:6px}
+.fb{background:#FFF5EF;border-radius:14px;padding:10px 14px;margin-top:12px}.fb p{margin:4px 0 0;white-space:pre-wrap}
+.msg{background:#FFF5EF;border-bottom:1px solid #F5D3BF;padding:10px 18px;text-align:center}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;display:flex;flex-direction:column;align-items:center;min-width:140px}
+.stat b{font-size:26px;color:var(--p)}.stat small{color:var(--mut)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{text-align:left;color:var(--p);font-weight:600;border-bottom:2px solid var(--line);padding:8px 6px}
+.tbl td{border-bottom:1px solid #F0EBF6;padding:8px 6px;vertical-align:middle}.ok{color:var(--g)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#D5CFDF}.dot.on{background:#3BB273;box-shadow:0 0 0 3px #3BB27333}
+.tbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#E9F6EE;border-bottom:1px solid #BFE3CC;padding:10px 18px;font-size:14px;position:sticky;top:63px;z-index:15}
+.grp{display:inline-flex;gap:4px;align-items:center}
+.notes h3{color:var(--p);margin:14px 0 6px}.notes h4{color:var(--o);margin:18px 0 6px}.krow{font-size:14px;margin:6px 0 10px}.krow ol{margin:2px 0 0}
+.hwrow .chips{margin-top:10px}.hwrow .chip.on{border-color:#9CD4B2;background:#E9F6EE}
+#net{display:none;position:fixed;bottom:12px;left:12px;background:#FDECEA;color:var(--r);border-radius:12px;padding:6px 12px;font-size:13px;z-index:50}
+#toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:60;display:flex;gap:6px;align-items:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.readwrap{grid-template-columns:1fr}.text{max-height:none}.logo .li{height:34px}.logo .lw{height:18px}.sw{min-width:140px}.tbar{top:55px;position:static}.pills{margin-left:0}}
+.mcard.final{background:linear-gradient(135deg,#fff,#F3EFF9);border-left-width:8px}
+.lh{color:var(--p);margin:22px 0 2px}.live{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:10px}
+.lcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;--c:var(--p)}
+.feed{list-style:none;padding:0;margin:10px 0 0;font-size:13px}.feed li{display:flex;gap:6px;align-items:baseline;padding:4px 0;border-top:1px solid #F3EFF9;flex-wrap:wrap}
+.feed .ago{margin-left:auto;color:var(--mut);font-size:11px;white-space:nowrap}
+.dupbox{background:#FFF5EF;border-color:#F5D3BF}.hwrow.dup{border-color:#F5C4A8;background:#FFFBF8}
+.duptag{background:var(--o);color:#fff;border-radius:8px;padding:1px 8px;font-size:11px;font-weight:600;vertical-align:middle}
+
+.pt{display:block;font-weight:400;color:var(--mut);font-size:13px;margin-top:2px}
+.wchip{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;border-radius:16px}
+.wchip.on .chip{border-color:var(--o)}
+.qm{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--p);font-weight:700}
+.guess{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap;background:#FFF5EF;border-radius:12px;padding:4px 8px}.guess small{color:var(--o);font-weight:600}
+.tr{font-size:13px;color:var(--o);font-weight:500}.tr.ok{color:var(--g)}
+.gem{vertical-align:middle;flex:none}.gem.shiny{filter:drop-shadow(0 0 4px #FFD84D)}
+.slots{display:flex;gap:3px;flex-wrap:wrap;margin-top:6px}
+#gempop{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:70;opacity:0;transition:.25s}
+#gempop.on{opacity:1}
+#gempop .gp{background:#fff;border-radius:24px;padding:22px 34px;box-shadow:0 18px 50px #2A223840;display:flex;flex-direction:column;align-items:center;gap:4px;animation:pop .5s}
+#gempop b{font-size:22px;color:var(--p)}#gempop span{color:var(--mut);font-size:14px}#gempop .gx{color:#8A6510;font-weight:600;display:flex;gap:4px;align-items:center}
+@keyframes pop{0%{transform:scale(.4) rotate(-10deg)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+.cmap{width:100%;height:auto;margin-top:8px}.ct{color:var(--p);margin:0 0 6px}
+.album{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0;border-top:1px solid #F3EFF9}.album .an{font-weight:600;min-width:210px}.album .tb{margin-left:auto}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bd{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px;border-radius:14px;background:#FAF8FD}.bd b{font-size:13px;margin-top:4px}.bd small{color:var(--mut);font-size:11px}.bd:not(.on){opacity:.6}
+.crew{display:flex;flex-wrap:wrap;gap:8px}.cm{border:1px solid var(--line);border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;gap:4px}.cm.me{border-color:var(--p);background:var(--pl)}
+.cm span{display:flex;gap:2px}
+.cal{border-collapse:collapse;width:100%;font-size:12.5px;background:#fff}.cal th{background:var(--pl);color:var(--p);padding:4px}.cal td{border:1px solid #EEE9F5;vertical-align:top;padding:4px;height:46px}.cal td i{color:var(--o);font-style:normal;font-weight:600;font-size:11.5px}
+.cal.ab td{text-align:center;height:auto;font-weight:700}.cal.ab td.y{color:var(--g)}.cal.ab td.n{color:var(--r)}.cal.ab th{text-align:left}
+.fridge{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px}.fridge li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+</style></head><body><div id="app"></div><div id="toast"></div><div id="gempop"></div><div id="net">Reconnecting… your answers are saved and will sync.</div>
+<script>const LOGO_I = 'data:image/png;base64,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';
+const LOGO_W = 'data:image/png;base64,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';
+
+/* ================= CONTENT ================= */
+const APP = {
+  sala: 'kids8-exam-review',
+  title: 'Gem Quest',
+  sub: 'Kids 8 · Exam Review',
+  login: 'Review for the Written Exam 2 and collect <b>gems</b> for every step you finish. Your gems also help the whole class reach the <b>Class Treasure</b>!'
+};
+const TEAM_BONUS = 5; // coins for everyone when all the crew finish a mission
+
+const MISSIONS = [
+{
+  id: 'm1', t: 'My world', sub: 'Welcome Unit · question words, dates and times, this / that / these / those, plurals', color: '#2F6FD6', gem: 'Sapphire',
+  steps: [
+    { id: 'm1w', type: 'words', t: 'Meet the words: days, months and dates', ins: 'Tap a word to hear it. Not sure what it means? Tap the ? and guess first.', pt: 'Toque na palavra para ouvir. Não sabe o que significa? Toque no ? e tente adivinhar.',
+      groups: [
+        { g: 'Days of the week', w: [['Monday','segunda-feira'],['Tuesday','terça-feira'],['Wednesday','quarta-feira'],['Thursday','quinta-feira'],['Friday','sexta-feira'],['Saturday','sábado'],['Sunday','domingo']] },
+        { g: 'Months', w: [['January','janeiro'],['February','fevereiro'],['March','março'],['April','abril'],['May','maio'],['June','junho'],['July','julho'],['August','agosto'],['September','setembro'],['October','outubro'],['November','novembro'],['December','dezembro']] },
+        { g: 'Ordinal numbers', w: [['first (1st)','primeiro'],['second (2nd)','segundo'],['third (3rd)','terceiro'],['fourth (4th)','quarto'],['fifth (5th)','quinto'],['twelfth (12th)','décimo segundo'],['twentieth (20th)','vigésimo'],['twenty-first (21st)','vigésimo primeiro']] }
+      ] },
+    { id: 'm1a', type: 'choose', t: 'Meet Kai',
+      ent: '<b>Question words</b> (palavras de pergunta):<br><b>What</b> = o quê / qual · <b>What time</b> = que horas · <b>When</b> = quando · <b>Where</b> = onde · <b>Who</b> = quem · <b>Why</b> = por quê · <b>How</b> = como · <b>How old</b> = quantos anos · <b>How many</b> = quantos(as).<br>Com o verbo <b>to be</b>, ele vem antes da pessoa: <i>Where <b>are</b> you from? How old <b>is</b> he?</i>',
+      ins: 'Kai is a new student. Choose the right question word.', pt: 'O Kai é um aluno novo. Escolha a palavra de pergunta certa.',
+      items: [
+        { q: '___ is your name? – Kai.', o: ['What','Where','Who'], a: 0 },
+        { q: '___ are you from? – I’m from Japan.', o: ['Where','When','How'], a: 0 },
+        { q: '___ old are you? – I’m eleven.', o: ['How','What','Who'], a: 0 },
+        { q: '___ is your birthday? – It’s in October.', o: ['When','Where','Why'], a: 0 },
+        { q: '___ is your favorite teacher? – Mrs. Lopes!', o: ['Who','What','How many'], a: 0 },
+        { q: '___ do you like English? – Because it’s fun!', o: ['Why','Who','When'], a: 0 },
+        { q: '___ sisters do you have? – Two.', o: ['How many','How old','What time'], a: 0 },
+        { q: '___ do you go to school? – At 7:15.', o: ['What time','How many','Who'], a: 0 }
+      ] },
+    { id: 'm1b', type: 'type', t: 'What’s the question?', ins: 'Read the answer. Write the question with the words in brackets.', pt: 'Leia a resposta. Escreva a pergunta com as palavras entre parênteses.',
+      items: [
+        ['(Where / she / from)? → She’s from Argentina.', ['Where is she from','Where’s she from']],
+        ['(How old / your brother)? → He’s fourteen.', ['How old is your brother']],
+        ['(What time / you / have lunch)? → At 12 o’clock.', ['What time do you have lunch']],
+        ['(When / your birthday)? → It’s on March 3rd.', ['When is your birthday','When’s your birthday']],
+        ['(Who / your best friend)? → Lara is my best friend.', ['Who is your best friend','Who’s your best friend']],
+        ['(How many / pets / you / have)? → I have two pets.', ['How many pets do you have']]
+      ] },
+    { id: 'm1c', type: 'choose', t: 'What time is it?',
+      ent: '<b>o’clock</b> = hora certa (6:00 = <i>six o’clock</i>)<br><b>quarter past</b> = e quinze (8:15) · <b>half past</b> = e meia (3:30) · <b>quarter to</b> = quinze para (10:45 = <i>quarter to eleven</i>)<br>Até 30 minutos: <b>past</b> (depois). Depois de 30: <b>to</b> (para a próxima hora): 2:50 = <i>ten to three</i>.',
+      ins: 'Choose the correct time.', pt: 'Escolha o horário correto.',
+      items: [
+        { q: '3:30', o: ['half past three','half past four','three thirty past'], a: 0 },
+        { q: '8:15', o: ['quarter past eight','quarter to eight','eight past quarter'], a: 0 },
+        { q: '10:45', o: ['quarter to eleven','quarter past ten','quarter to ten'], a: 0 },
+        { q: '6:00', o: ['six o’clock','six past','half past six'], a: 0 },
+        { q: '2:50', o: ['ten to three','ten past two','ten to two'], a: 0 },
+        { q: '7:20', o: ['twenty past seven','twenty to seven','seven past twenty'], a: 0 }
+      ] },
+    { id: 'm1d', type: 'choose', t: 'on or at? Dates',
+      ent: '<b>on</b> + dia ou data: <i>on Saturday, on June 9th</i>.<br><b>at</b> + horário: <i>at 5:30, at noon</i>.<br>Datas usam números ordinais: <i>1st, 2nd, 3rd, 4th… 21st, 22nd, 23rd</i>. Atenção: <b>1st, 2nd, 3rd</b> e os que terminam em 1, 2, 3 (menos 11, 12, 13).',
+      ins: 'Choose the correct option.', pt: 'Escolha a opção correta.',
+      items: [
+        { q: 'My party is ___ Saturday.', o: ['on','at','in'], a: 0 },
+        { q: 'The movie starts ___ 5:30.', o: ['at','on','in'], a: 0 },
+        { q: 'Our English test is ___ June 9th.', o: ['on','at','to'], a: 0 },
+        { q: 'We have lunch ___ 12:30.', o: ['at','on','in'], a: 0 },
+        { q: 'Christmas is on December ___.', o: ['25th','25st','25nd'], a: 0 },
+        { q: 'Today is the ___ of July.', o: ['1st','1th','1nd'], a: 0 },
+        { q: 'My birthday is on March ___.', o: ['22nd','22th','22st'], a: 0 }
+      ] },
+    { id: 'm1e', type: 'read', t: 'Theo’s calendar', ins: 'Look at Theo’s calendar for June. Choose the correct answer.', pt: 'Olhe o calendário do Theo em junho. Escolha a resposta correta.',
+      text: '<h4>Theo’s June</h4><table class="cal"><tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr><tr><td>1</td><td>2<br><i>Guitar 5:15</i></td><td>3</td><td>4</td><td>5</td><td>6<br><i>School play 10:00</i></td><td>7</td></tr><tr><td>8</td><td>9<br><i>Guitar 5:15</i></td><td>10</td><td>11<br><i>Doctor 8:40</i></td><td>12</td><td>13</td><td>14</td></tr><tr><td>15</td><td>16<br><i>Guitar 5:15</i></td><td>17</td><td>18</td><td>19<br><i>Movie night 6:40</i></td><td>20</td><td>21</td></tr><tr><td>22</td><td>23<br><i>Guitar 5:15</i></td><td>24</td><td>25</td><td>26</td><td>27<br><i>Zoo trip 9:30</i></td><td>28</td></tr><tr><td>29</td><td>30<br><i>Guitar 5:15</i></td><td></td><td></td><td></td><td></td><td></td></tr></table>',
+      items: [
+        { q: 'When is the doctor?', o: ['It’s on Thursday, June 11th, at 8:40.','It’s on Tuesday, June 11th, at 8:40.','It’s at Thursday, June 11th, on 8:40.'], a: 0 },
+        { q: 'What day of the week is the school play?', o: ['It’s on Saturday.','It’s on Sunday.','It’s on Friday.'], a: 0 },
+        { q: 'When does Theo have guitar lessons?', o: ['On Tuesdays, at quarter past five.','On Thursdays, at half past five.','Every day, at five o’clock.'], a: 0 },
+        { q: 'How many guitar lessons does Theo have in June?', o: ['Five','Four','Six'], a: 0 },
+        { q: 'Theo’s grandma arrives three days after the school play. When does she arrive?', o: ['On Tuesday, June 9th','On Monday, June 8th','On Wednesday, June 10th'], a: 0 },
+        { q: 'The movie is two hours long. What time does it finish?', o: ['At twenty to nine (8:40)','At quarter to nine (8:45)','At six forty (6:40)'], a: 0 }
+      ] },
+    { id: 'm1f', type: 'choose', t: 'My room tour: this, that, these, those',
+      ent: '<b>Perto</b> de mim: <b>this</b> (um) · <b>these</b> (mais de um).<br><b>Longe</b> de mim: <b>that</b> (um) · <b>those</b> (mais de um).<br>O verbo combina: <i>This <b>is</b>… · These <b>are</b>…</i>',
+      ins: 'Mia is showing her room. Look at the clue: NEAR or FAR? One or more?', pt: 'A Mia está mostrando o quarto dela. Veja a pista: perto ou longe? Um ou mais?',
+      items: [
+        { q: '(NEAR · 1) ___ is my favorite book.', o: ['This','That','These'], a: 0 },
+        { q: '(FAR · 2+) ___ are my old toys, on the top shelf.', o: ['Those','These','That'], a: 0 },
+        { q: '(NEAR · 2+) ___ sneakers are new!', o: ['These','This','Those'], a: 0 },
+        { q: '(FAR · 1) Look at ___ poster on the door.', o: ['that','this','those'], a: 0 },
+        { q: '(NEAR · 1) ___ is my cat, Pipoca.', o: ['This','These','Those'], a: 0 },
+        { q: '(FAR · 2+) What are ___ boxes under the window?', o: ['those','that','these'], a: 0 }
+      ] },
+    { id: 'm1g', type: 'type', t: 'One or more? Plurals',
+      ent: '• Normalmente: <b>+ s</b> (<i>bird → birds, key → keys</i>).<br>• Termina em <b>s, ss, sh, ch, x</b>: <b>+ es</b> (<i>bus → buses, dish → dishes, box → boxes</i>).<br>• Consoante + <b>y</b>: tira o y, <b>+ ies</b> (<i>cherry → cherries</i>). Vogal + y: só <b>+ s</b> (<i>toy → toys</i>).',
+      ins: 'Write the plural.', pt: 'Escreva o plural.',
+      items: [['bus',['buses']],['glass',['glasses']],['cherry',['cherries']],['family',['families']],['key',['keys']],['toy',['toys']],['dish',['dishes']],['city',['cities']],['peach',['peaches']],['sandwich',['sandwiches']],['baby',['babies']],['watch',['watches']]] }
+  ]
+},
+{
+  id: 'm2', t: 'People are people', sub: 'Unit 1 · can / can’t · object pronouns', color: '#D33B4E', gem: 'Ruby',
+  steps: [
+    { id: 'm2a', type: 'read', t: 'Who can do it?',
+      ent: '<b>can</b> = consegue / sabe fazer · <b>can’t</b> = não consegue.<br>Depois de can: verbo <b>sem to</b> e <b>sem -s</b>: <i>She can <b>dance</b></i> (não <s>can to dance</s>, não <s>can dances</s>).<br>Pergunta: <b>Can + pessoa + verbo?</b> → <i>Can you swim? Yes, I <b>can</b>. / No, I <b>can’t</b>.</i>',
+      ins: 'Look at the table. Choose the correct answer.', pt: 'Olhe a tabela. Escolha a resposta correta.',
+      text: '<h4>Talent show</h4><table class="cal ab"><tr><th></th><th>ride a horse</th><th>cook</th><th>juggle</th><th>play chess</th><th>swim</th></tr><tr><th>Zoe</th><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td><td class="y">✓</td><td class="n">✗</td></tr><tr><th>Sam</th><td class="n">✗</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td><td class="y">✓</td></tr><tr><th>Rafa</th><td class="y">✓</td><td class="n">✗</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr><tr><th>Lia</th><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td><td class="y">✓</td></tr></table>',
+      items: [
+        { q: 'Which sentence is true?', o: ['Zoe can cook, but she can’t swim.','Zoe can swim, but she can’t cook.','Zoe can’t cook or swim.'], a: 0 },
+        { q: 'Can Sam juggle?', o: ['Yes, he can.','No, he can’t.','Yes, he does.'], a: 0 },
+        { q: 'Can Lia ride a horse?', o: ['No, she can’t.','Yes, she can.','No, she doesn’t.'], a: 0 },
+        { q: 'Can Rafa and Lia play chess?', o: ['Yes, they can.','No, they can’t.','Yes, they are.'], a: 0 },
+        { q: 'Who can do four things?', o: ['Rafa','Zoe','Sam'], a: 0 },
+        { q: 'The class needs someone who can cook and juggle. Who?', o: ['Sam','Zoe','Lia'], a: 0 }
+      ] },
+    { id: 'm2b', type: 'choose', t: 'can: which is correct?', ins: 'Choose the correct sentence.', pt: 'Escolha a frase correta.',
+      items: [
+        { q: 'A', o: ['She can dance.','She can dances.'], a: 0 },
+        { q: 'B', o: ['Can you play the drums?','Can you to play the drums?'], a: 0 },
+        { q: 'C', o: ['He can’t speak French.','He doesn’t can speak French.'], a: 0 },
+        { q: 'D', o: ['Can they skate? – Yes, they can.','Can they skate? – Yes, they do.'], a: 0 },
+        { q: 'E', o: ['My dog can run very fast.','My dog cans run very fast.'], a: 0 },
+        { q: 'F', o: ['I can’t whistle.','I not can whistle.'], a: 0 }
+      ] },
+    { id: 'm2c', type: 'choose', t: 'Object pronouns',
+      ent: 'Depois do verbo (ou de with, to, for…) usamos o <b>object pronoun</b>:<br>I → <b>me</b> · you → <b>you</b> · he → <b>him</b> · she → <b>her</b> · it → <b>it</b> · we → <b>us</b> · they → <b>them</b><br><i>I love my grandma. I visit <b>her</b> on Sundays.</i>',
+      ins: 'Choose the correct pronoun.', pt: 'Escolha o pronome correto.',
+      items: [
+        { q: 'This is my grandma. I visit ___ every Sunday.', o: ['her','she','him'], a: 0 },
+        { q: 'Where’s my phone? I can’t find ___!', o: ['it','him','them'], a: 0 },
+        { q: 'Leo and I are in a band. Come and listen to ___!', o: ['us','we','them'], a: 0 },
+        { q: 'Mr. Silva is a great teacher. We all like ___.', o: ['him','he','her'], a: 0 },
+        { q: 'My cousins live in Recife. I call ___ every week.', o: ['them','they','us'], a: 0 },
+        { q: 'Can you help ___? I don’t understand.', o: ['me','I','my'], a: 0 },
+        { q: 'Are you OK? I can help ___.', o: ['you','your','yours'], a: 0 }
+      ] },
+    { id: 'm2d', type: 'choose', t: 'Which pronoun?', ins: 'Which object pronoun can replace the words?', pt: 'Qual object pronoun pode substituir as palavras?',
+      items: [
+        { q: 'my sister', o: ['her','him','them'], a: 0 },
+        { q: 'the books', o: ['them','it','us'], a: 0 },
+        { q: 'my dad', o: ['him','her','it'], a: 0 },
+        { q: 'my dog', o: ['it','him','them'], a: 0 },
+        { q: 'you and me', o: ['us','them','you'], a: 0 },
+        { q: 'Pedro and Lucas', o: ['them','him','us'], a: 0 },
+        { q: 'the pizza', o: ['it','her','them'], a: 0 }
+      ] }
+  ]
+},
+{
+  id: 'm3', t: 'It’s delicious!', sub: 'Unit 2 · food · there is / are · a, an, some, any, a lot of · How much / How many', color: '#1F9D63', gem: 'Emerald',
+  steps: [
+    { id: 'm3w', type: 'words', t: 'Meet the words: food and drink', ins: 'Tap a word to hear it. Not sure? Tap the ? and guess first.', pt: 'Toque na palavra para ouvir. Na dúvida, toque no ? e tente adivinhar.',
+      groups: [
+        { g: 'Food', w: [['apple','maçã'],['banana','banana'],['bread','pão'],['butter','manteiga'],['cheese','queijo'],['chicken','frango'],['cookies','biscoitos / cookies'],['eggs','ovos'],['fish','peixe'],['honey','mel'],['pasta','macarrão'],['potatoes','batatas'],['rice','arroz'],['sugar','açúcar'],['tomatoes','tomates']] },
+        { g: 'Drinks', w: [['water','água'],['milk','leite'],['orange juice','suco de laranja'],['lemonade','limonada'],['tea','chá']] }
+      ] },
+    { id: 'm3a', type: 'sort', t: 'Can you count it?',
+      ent: '<b>Countable</b> (contáveis): têm plural, dá para contar: <i>an apple, two apples</i>.<br><b>Uncountable</b> (incontáveis): não têm plural: <i>rice, milk, water, sugar, cheese, bread, honey</i>. Não usamos <i>a/an</i> nem número direto com eles.',
+      ins: 'Countable or uncountable?', pt: 'Contável ou incontável?',
+      cats: ['Countable','Uncountable'],
+      items: [['apple',0],['rice',1],['egg',0],['milk',1],['cookie',0],['sugar',1],['potato',0],['water',1],['sandwich',0],['cheese',1],['orange',0],['bread',1],['carrot',0],['honey',1]] },
+    { id: 'm3b', type: 'choose', t: 'Picnic plan: a, an, some, any',
+      ent: '<b>a</b> + som de consoante (<i>a banana</i>) · <b>an</b> + som de vogal (<i>an apple, an orange</i>).<br><b>some</b>: frases afirmativas, com plural ou incontável (<i>some cookies, some water</i>).<br><b>any</b>: perguntas e negativas (<i>Is there any juice? There isn’t any milk.</i>).<br><b>a lot of</b>: muito / muitos (<i>a lot of eggs</i>).',
+      ins: 'Choose the correct word.', pt: 'Escolha a palavra correta.',
+      items: [
+        { q: 'I’ve got ___ apple for the picnic.', o: ['an','a','some'], a: 0 },
+        { q: 'We need ___ sandwiches.', o: ['some','an','any'], a: 0 },
+        { q: 'Is there ___ juice in the bag?', o: ['any','a','an'], a: 0 },
+        { q: 'There isn’t ___ milk.', o: ['any','some','a'], a: 0 },
+        { q: 'Can I have ___ banana?', o: ['a','an','any'], a: 0 },
+        { q: 'Let’s take ___ water. It’s hot today!', o: ['some','a','an'], a: 0 },
+        { q: 'Are there ___ cookies?', o: ['any','a','an'], a: 0 },
+        { q: 'Wow! There are ___ strawberries here. Fifty!', o: ['a lot of','a','any'], a: 0 }
+      ] },
+    { id: 'm3c', type: 'read', t: 'What’s in the fridge?',
+      ent: '<b>There is</b> + um / incontável: <i>There is a bottle of milk. There is some cheese.</i><br><b>There are</b> + plural: <i>There are twelve eggs.</i><br>Negativa: <b>There isn’t any…</b> / <b>There aren’t any…</b><br>Pergunta: <b>Is there any…? / Are there any…?</b> → <i>Yes, there is. / No, there aren’t.</i>',
+      ins: 'Look at the fridge list. Choose the correct option.', pt: 'Olhe a lista da geladeira. Escolha a opção correta.',
+      text: '<h4>In our fridge</h4><ul class="fridge"><li><b>eggs</b>: 12</li><li><b>cheese</b>: none</li><li><b>milk</b>: 1 bottle</li><li><b>apples</b>: none</li><li><b>carrots</b>: 3</li><li><b>yogurt</b>: a lot</li><li><b>lemons</b>: 2</li></ul>',
+      items: [
+        { q: 'There ___ twelve eggs.', o: ['are','is','isn’t'], a: 0 },
+        { q: 'There ___ any cheese.', o: ['isn’t','aren’t','is'], a: 0 },
+        { q: 'There ___ a bottle of milk.', o: ['is','are','aren’t'], a: 0 },
+        { q: 'There ___ any apples.', o: ['aren’t','isn’t','are'], a: 0 },
+        { q: 'Is there any yogurt?', o: ['Yes, there is. There’s a lot of yogurt.','No, there isn’t.','Yes, there are.'], a: 0 },
+        { q: 'Are there any carrots?', o: ['Yes, there are. There are three carrots.','No, there aren’t.','Yes, there is.'], a: 0 },
+        { q: 'Are there any lemons?', o: ['Yes, there are two.','No, there aren’t any.','Yes, there is a lot.'], a: 0 }
+      ] },
+    { id: 'm3d', type: 'sort', t: 'How much or How many?',
+      ent: '<b>How many</b> + plural contável: <i>How many eggs?</i><br><b>How much</b> + incontável: <i>How much rice?</i>',
+      ins: 'Which question word goes with each food?', pt: 'Qual expressão combina com cada palavra?',
+      cats: ['How much','How many'],
+      items: [['rice',0],['oranges',1],['sugar',0],['cookies',1],['honey',0],['potatoes',1],['butter',0],['plates',1],['milk',0],['chairs',1]] }
+  ]
+},
+{
+  id: 'm4', t: 'Every day', sub: 'Unit 3 · routines · Simple Present · Do / Does · frequency words · routine or now?', color: '#7B4FC9', gem: 'Amethyst',
+  steps: [
+    { id: 'm4w', type: 'words', t: 'Meet the words: daily routines', ins: 'Tap a word to hear it. Mime the action! Not sure? Tap the ?', pt: 'Toque para ouvir e faça a mímica! Na dúvida, toque no ?',
+      groups: [
+        { g: 'Morning', w: [['wake up','acordar'],['get up','levantar da cama'],['have a shower','tomar banho'],['brush my teeth','escovar os dentes'],['have breakfast','tomar café da manhã'],['catch the bus','pegar o ônibus'],['start school','começar a aula']] },
+        { g: 'Afternoon and evening', w: [['have lunch','almoçar'],['do homework','fazer o dever de casa'],['hang out with friends','sair / ficar com os amigos'],['go home','ir para casa'],['have dinner','jantar'],['watch TV','ver TV'],['go to bed','ir para a cama'],['fall asleep','pegar no sono']] }
+      ] },
+    { id: 'm4a', type: 'choose', t: 'What does it mean?', ins: 'Choose the meaning in simple English.', pt: 'Escolha o significado em inglês simples.',
+      items: [
+        { q: 'wake up', o: ['to stop sleeping','to start sleeping','to eat in the morning'], a: 0 },
+        { q: 'fall asleep', o: ['to start sleeping','to fall on the floor','to stop sleeping'], a: 0 },
+        { q: 'catch the bus', o: ['to get on a bus','to run after a dog','to drive a bus'], a: 0 },
+        { q: 'homework', o: ['school work you do at home','work in a house','a home for workers'], a: 0 },
+        { q: 'breakfast', o: ['the first meal of the day','a fast break at school','the last meal of the day'], a: 0 },
+        { q: 'weekend', o: ['Saturday and Sunday','the end of a week day','Monday to Friday'], a: 0 }
+      ] },
+    { id: 'm4b', type: 'type', t: 'He / she / it: add -s or -es',
+      ent: 'Com <b>he, she, it</b> (ele, ela, uma coisa) o verbo ganha <b>-s</b>: <i>she plays</i>.<br>• verbos em <b>s, sh, ch, x, o</b> → <b>-es</b>: <i>watches, washes, goes, does</i>.<br>• consoante + <b>y</b> → <b>-ies</b>: <i>study → studies</i>.<br>• <b>have → has</b> (irregular!).',
+      ins: 'Write the verb with he / she / it.', pt: 'Escreva o verbo com he / she / it.',
+      items: [['watch',['watches']],['go',['goes']],['have',['has']],['study',['studies']],['play',['plays']],['wash',['washes']],['do',['does']],['catch',['catches']],['brush',['brushes']],['fly',['flies']],['finish',['finishes']],['read',['reads']]] },
+    { id: 'm4c', type: 'gap', t: 'Sofia’s day',
+      ent: 'Negativa: <b>don’t</b> (I, you, we, they) · <b>doesn’t</b> (he, she, it) + verbo <b>sem -s</b>: <i>She doesn’t <b>like</b> milk.</i><br><b>Frequency words</b> (always, usually, often, sometimes, never) vêm <u>antes</u> do verbo: <i>She <b>always</b> has breakfast</i>, mas <u>depois</u> de <b>am / is / are</b>: <i>She is <b>never</b> late.</i>',
+      ins: 'Complete the text. Use the verbs in brackets in the Simple Present.', pt: 'Complete o texto com os verbos entre parênteses no Simple Present.',
+      bank: false,
+      text: 'Sofia (wake up) [[wakes up]] at 6:30. She (always / have) [[always has]] breakfast with her mom. She (not / like) [[doesn’t like|does not like]] milk, so she (drink) [[drinks]] orange juice. Then she (catch) [[catches]] the bus. Sofia (study) [[studies]] in the morning and (do) [[does]] her homework after lunch. Her brothers (not / go) [[don’t go|do not go]] to her school. In the evening, she (sometimes / watch) [[sometimes watches]] TV, and she (go) [[goes]] to bed at 9:30. She (be / never) [[is never]] late for school!' },
+    { id: 'm4d', type: 'choose', t: 'Do or Does?',
+      ent: 'Perguntas: <b>Do</b> (I, you, we, they) / <b>Does</b> (he, she, it) + pessoa + verbo <b>sem -s</b>.<br>Respostas curtas: <i>Yes, I do. / No, I don’t. · Yes, she does. / No, she doesn’t.</i>',
+      ins: 'Choose the correct question and short answer.', pt: 'Escolha a pergunta e a resposta curta corretas.',
+      items: [
+        { q: '___ you like pizza? – Yes, I ___.', o: ['Do … do','Does … does','Do … does'], a: 0 },
+        { q: '___ Tom play the piano? – No, he ___.', o: ['Does … doesn’t','Do … don’t','Does … don’t'], a: 0 },
+        { q: '___ your friends walk to school? – Yes, they ___.', o: ['Do … do','Does … does','Are … are'], a: 0 },
+        { q: '___ your cat sleep on your bed? – Yes, it ___.', o: ['Does … does','Do … do','Is … is'], a: 0 },
+        { q: '___ Ana and Bia live near you? – No, they ___.', o: ['Do … don’t','Does … doesn’t','Do … doesn’t'], a: 0 },
+        { q: 'Which question is correct?', o: ['Does she play tennis?','Does she plays tennis?','Do she play tennis?'], a: 0 }
+      ] },
+    { id: 'm4e', type: 'type', t: 'Where does it go?', ins: 'Rewrite the sentence with the frequency word in the right place.', pt: 'Reescreva a frase com a palavra de frequência no lugar certo.',
+      items: [
+        ['I eat vegetables. (never)', ['I never eat vegetables']],
+        ['My dad is tired. (often)', ['My dad is often tired']],
+        ['We play soccer on Saturdays. (usually)', ['We usually play soccer on Saturdays']],
+        ['She is late. (never)', ['She is never late','She’s never late']],
+        ['They do their homework after school. (always)', ['They always do their homework after school']],
+        ['He drinks coffee. (sometimes)', ['He sometimes drinks coffee','Sometimes he drinks coffee']]
+      ] },
+    { id: 'm4f', type: 'choose', t: 'Routine or now?',
+      ent: '<b>Rotina</b> (sempre, todo dia): <b>Simple Present</b> → <i>I usually walk to school.</i><br><b>Agora</b>: <b>am / is / are + -ing</b> → <i>Right now I’m taking the bus.</i><br>Pistas de agora: <i>now, right now, today, Look!, Listen!, Shh!</i>',
+      ins: 'Choose the correct form.', pt: 'Escolha a forma correta.',
+      items: [
+        { q: 'Look! Grandpa ___ in the garden.', o: ['is dancing','dances'], a: 0 },
+        { q: 'My sister usually ___ to school.', o: ['walks','is walking'], a: 0 },
+        { q: 'Shh! I ___ a movie.', o: ['’m watching','watch'], a: 0 },
+        { q: 'We ___ pizza every Friday.', o: ['have','are having'], a: 0 },
+        { q: 'Right now, my friends ___ video games.', o: ['are playing','play'], a: 0 },
+        { q: 'Mom ___ coffee every morning.', o: ['drinks','is drinking'], a: 0 },
+        { q: 'What ___ now? – I’m doing my homework.', o: ['are you doing','do you do'], a: 0 }
+      ] },
+    { id: 'm4g', type: 'choose', t: 'Mistake hunter',
+      ent: 'Cada frase tem <b>uma</b> palavra errada. Pense: o verbo combina com a pessoa? Precisa de do/does? Singular ou plural? Contável ou incontável?',
+      ins: 'Find the wrong word in each sentence.', pt: 'Encontre a palavra errada em cada frase.',
+      items: [
+        { q: 'My brother play soccer every day.', o: ['play','brother','every'], a: 0 },
+        { q: 'She don’t like carrots.', o: ['don’t','She','carrots'], a: 0 },
+        { q: 'Does they live near here?', o: ['Does','they','live'], a: 0 },
+        { q: 'He can sings very well.', o: ['sings','can','well'], a: 0 },
+        { q: 'There are a cat on the sofa.', o: ['are','a','on'], a: 0 },
+        { q: 'I am usually get up at seven.', o: ['am','usually','at'], a: 0 },
+        { q: 'How much eggs do we need?', o: ['much','eggs','need'], a: 0 },
+        { q: 'That books are mine.', o: ['That','books','mine'], a: 0 }
+      ] },
+    { id: 'm4h', type: 'type', t: 'Fix it!', ins: 'Now write the correct sentence.', pt: 'Agora escreva a frase correta.',
+      items: [
+        ['My brother play soccer every day.', ['My brother plays soccer every day']],
+        ['Does they live near here?', ['Do they live near here']],
+        ['He can sings very well.', ['He can sing very well']],
+        ['How much eggs do we need?', ['How many eggs do we need']],
+        ['That books are mine.', ['Those books are mine','These books are mine']]
+      ] }
+  ]
+},
+{
+  id: 'm5', t: 'Read and listen', sub: 'Reading for information · full answers with because · listening: usually or now?', color: '#E08A12', gem: 'Topaz',
+  steps: [
+    { id: 'm5a', type: 'read', t: 'Weekend clubs',
+      ent: 'Leia as perguntas <b>primeiro</b>. Depois procure no texto as palavras importantes (nomes, dias, horários). Você não precisa entender todas as palavras!',
+      ins: 'Read about the clubs. Choose the correct answer.', pt: 'Leia sobre os clubes. Escolha a resposta correta.',
+      text: '<h4>Weekend clubs at Sunny Sports Center</h4><p><b>Junior Chefs</b> – Do you like cooking? Make pizza, cookies and fruit salad with our chef. Saturdays at 10:00. Bring an apron!</p><p><b>Splash Team</b> – Swimming lessons for kids who can swim a little. Sundays at 9:00. You need a swimsuit and a towel.</p><p><b>Art Attack</b> – Paint, draw and make cool things with old boxes and bottles. Saturdays at 2:30.</p><p><b>Check Mate</b> – Can you play chess? Come and play with other kids. Beginners are welcome! Sundays at 4:00.</p><p><b>Dance Studio</b> – Hip-hop and funk dances. Every Saturday at 11:15. Wear comfortable clothes and sneakers.</p>',
+      items: [
+        { q: 'Which club is good for someone who loves cooking?', o: ['Junior Chefs','Art Attack','Splash Team'], a: 0 },
+        { q: 'When is Check Mate?', o: ['On Sundays at 4:00','On Saturdays at 4:00','On Sundays at 9:00'], a: 0 },
+        { q: 'What do you need for Splash Team?', o: ['A swimsuit and a towel','An apron','Sneakers'], a: 0 },
+        { q: 'At Art Attack, kids make things with…', o: ['old boxes and bottles','pizza and cookies','chess pieces'], a: 0 },
+        { q: 'Can you go to Junior Chefs and Dance Studio on the same day?', o: ['Yes, they are both on Saturdays, at different times.','No, they are at the same time.','No, Dance Studio is on Sundays.'], a: 0 },
+        { q: 'Which answer is a full sentence with a reason?', o: ['I want to go to Art Attack because I love painting.','Art Attack.','Because painting.'], a: 0 }
+      ] },
+    { id: 'm5b', type: 'choose', t: 'Listen: a different Saturday',
+      ent: 'Preste atenção: <b>usually / every Saturday</b> = rotina (Simple Present). <b>today / right now</b> = agora (<b>am / is / are + -ing</b>).',
+      audio: { lines: [
+        ['Dani','Hi! I’m Dani, and this is my brother, Pedro. On Saturdays, we usually go to the park and play basketball with our friends. After that, we have lunch at Grandma’s house.'],
+        ['Dani','But today is different! We’re at the beach with our cousins. Right now, Pedro is swimming in the sea, and I’m sitting under an umbrella. I’m eating a big ice cream. It’s chocolate, my favorite!'],
+        ['Dani','We usually drink water at the park, but today we’re drinking coconut water. Yum! Oh, and look at our dog, Bolt. He’s playing with a ball on the sand. He loves the beach!']
+      ] },
+      ins: 'Listen to Dani. You can listen twice. Choose the correct answer.', pt: 'Ouça a Dani. Você pode ouvir duas vezes. Escolha a resposta correta.',
+      items: [
+        { q: 'What do Dani and Pedro usually do on Saturdays?', o: ['They play basketball in the park.','They go to the beach.','They swim in the sea.'], a: 0 },
+        { q: 'Where do they usually have lunch on Saturdays?', o: ['At Grandma’s house','At the beach','At a restaurant'], a: 0 },
+        { q: 'Where are they today?', o: ['At the beach','At the park','At Grandma’s house'], a: 0 },
+        { q: 'What is Pedro doing right now?', o: ['He’s swimming.','He’s eating an ice cream.','He’s playing basketball.'], a: 0 },
+        { q: 'What are they drinking today?', o: ['Coconut water','Water','Lemonade'], a: 0 },
+        { q: 'What is Bolt doing?', o: ['He’s playing with a ball.','He’s swimming.','He’s sleeping under the umbrella.'], a: 0 }
+      ] }
+  ]
+},
+{
+  id: 'm6', t: 'Diamond challenge', sub: 'A mix of everything · double coins!', color: '#1AA3C4', gem: 'Diamond', x2: true,
+  steps: [
+    { id: 'm6a', type: 'type', t: 'Final challenge', ins: 'Complete each sentence. Every correct answer gives you double coins!', pt: 'Complete cada frase. Cada acerto vale o dobro de moedas!',
+      items: [
+        ['___ old is your sister? – She’s nine.', ['How']],
+        ['My birthday is ___ May 2nd.', ['on']],
+        ['The class starts ___ quarter past two.', ['at']],
+        ['I can’t find my keys. Can you see ___? (object pronoun)', ['them']],
+        ['Lucas ___ (not / like) fish.', ['doesn’t like','does not like']],
+        ['My mom ___ (watch) the news every night.', ['watches']],
+        ['There ___ some bread on the table.', ['is']],
+        ['How ___ apples do we need?', ['many']],
+        ['___ your brother play the guitar? – Yes, he does.', ['Does']],
+        ['Listen! The baby ___ (cry).', ['is crying','’s crying']],
+        ['(NEAR · 2+) ___ shoes are new.', ['These']],
+        ['We have two ___. (box)', ['boxes']]
+      ] }
+  ]
+}
+];
+
+const HOMEWORK = [
+  { id: 'h1', t: 'Times and dates', sub: 'clock times, ordinals, on / at', steps: [
+    { id: 'h1a', type: 'choose', t: 'Choose the correct option', ins: 'Read carefully.', pt: 'Leia com atenção.',
+      items: [
+        { q: '4:30', o: ['half past four','half past five','four past half'], a: 0 },
+        { q: '9:15', o: ['quarter past nine','quarter to nine','nine past quarter'], a: 0 },
+        { q: '11:45', o: ['quarter to twelve','quarter past eleven','quarter to eleven'], a: 0 },
+        { q: '1:10', o: ['ten past one','ten to one','one past ten'], a: 0 },
+        { q: 'My test is ___ Wednesday.', o: ['on','at','in'], a: 0 },
+        { q: 'I get up ___ 6:45.', o: ['at','on','in'], a: 0 },
+        { q: 'The 3rd day of the month is the…', o: ['third','three','thirdth'], a: 0 },
+        { q: 'Halloween is on October ___.', o: ['31st','31th','31nd'], a: 0 }
+      ] } ] },
+  { id: 'h2', t: 'can and object pronouns', sub: 'Unit 1', steps: [
+    { id: 'h2a', type: 'choose', t: 'Choose the correct option', ins: 'Choose the correct word or sentence.', pt: 'Escolha a palavra ou frase correta.',
+      items: [
+        { q: 'My grandpa ___ use a computer. He’s learning!', o: ['can’t','doesn’t can','not can'], a: 0 },
+        { q: '___ you ride a bike? – Yes, I ___.', o: ['Can … can','Do … can','Can … do'], a: 0 },
+        { q: 'She can ___ three languages.', o: ['speak','speaks','to speak'], a: 0 },
+        { q: 'I love these songs. I listen to ___ every day.', o: ['them','it','they'], a: 0 },
+        { q: 'Where is Paulo? I need to talk to ___.', o: ['him','he','his'], a: 0 },
+        { q: 'Our teacher always helps ___.', o: ['us','we','our'], a: 0 },
+        { q: 'This is Ana. Do you know ___?', o: ['her','she','him'], a: 0 }
+      ] } ] },
+  { id: 'h3', t: 'Party food', sub: 'there is / are, some / any, How much / How many', steps: [
+    { id: 'h3a', type: 'gap', t: 'Our class party', ins: 'Complete with the words in the box. You can use them more than once.', pt: 'Complete com as palavras do quadro. Pode usar mais de uma vez.',
+      bank: ['there is','there are','there isn’t','there aren’t','some','any','How much','How many','an','a'],
+      text: 'Teacher: OK, class! What do we have for the party? Lia: [[There are]] twenty cookies and [[there is]] a big cake. Teacher: Great! Is there [[any]] juice? Lia: No, [[there isn’t]] any juice. We need [[some]] juice! Teacher: [[How much]] juice do we need? Lia: Four bottles. And [[there aren’t]] any cups. Teacher: [[How many]] cups do we need? Lia: Twenty-five! Oh, and I want [[an]] orange cake next time, not [[a]] chocolate cake!' } ] },
+  { id: 'h4', t: 'Uncle Beto, the baker', sub: 'Simple Present: he / she, negatives, frequency words', steps: [
+    { id: 'h4a', type: 'gap', t: 'Complete the text', ins: 'Use the verbs in brackets in the Simple Present.', pt: 'Use os verbos entre parênteses no Simple Present.', bank: false,
+      text: 'My uncle Beto is a baker. He (work) [[works]] at night, so he (not / sleep) [[doesn’t sleep|does not sleep]] at night like us. He (go) [[goes]] to the bakery at 3:00 in the morning. He (usually / make) [[usually makes]] bread and cakes. He (never / eat) [[never eats]] cake for breakfast! In the afternoon, he (watch) [[watches]] TV and (have) [[has]] a nap. My cousins (not / see) [[don’t see|do not see]] him at breakfast, but they (always / have) [[always have]] dinner together.' } ] },
+  { id: 'h5', t: 'Routine or now?', sub: 'Simple Present × Present Continuous', steps: [
+    { id: 'h5a', type: 'choose', t: 'Choose the correct form', ins: 'Is it a routine or is it happening now?', pt: 'É rotina ou está acontecendo agora?',
+      items: [
+        { q: 'I ___ my teeth three times a day.', o: ['brush','’m brushing'], a: 0 },
+        { q: 'Listen! Someone ___ the piano.', o: ['is playing','plays'], a: 0 },
+        { q: 'My dad ___ to work by car every day.', o: ['goes','is going'], a: 0 },
+        { q: 'Look at the dog! It ___ my shoe!', o: ['’s eating','eats'], a: 0 },
+        { q: 'They ___ soccer on Tuesdays.', o: ['play','are playing'], a: 0 },
+        { q: 'Today it’s cold, so I ___ a jacket.', o: ['’m wearing','wear'], a: 0 },
+        { q: 'Where’s Mom? – She ___ in the kitchen.', o: ['’s cooking','cooks'], a: 0 }
+      ] } ] },
+  { id: 'h6', t: 'Writing: my day and my birthday', sub: 'full sentences · 50–80 words', steps: [
+    { id: 'h6a', type: 'write', t: 'Write about you', min: 50, max: 80,
+      ins: 'Write about your routine on a school day and about your birthday.',
+      check: ['What time you get up and go to bed (at …)','Three or more things you do every day (Simple Present)','Two frequency words (always, usually, sometimes, never)','When your birthday is (on + month + ordinal: on May 2nd)','One sentence with because','Capital letters and full stops (.)'] } ] },
+  { id: 'h7', t: 'Final review: grammar', sub: 'all the grammar together · do this one last', final: true, color: '#583F84', steps: [
+    { id: 'h7a', type: 'choose', t: '1 · Questions and to be', ent: '<b>What, Where, When, Who, Why, How, How old, How many, What time</b>. Com to be: <i>Where <b>is</b> she from?</i>', ins: 'Choose the correct question.', pt: 'Escolha a pergunta correta.',
+      items: [
+        { q: '→ I’m from Brazil.', o: ['Where are you from?','Where you are from?','Where do you from?'], a: 0 },
+        { q: '→ He’s ten.', o: ['How old is he?','How many old is he?','How old he is?'], a: 0 },
+        { q: '→ At 8 o’clock.', o: ['What time do you start school?','When time do you start school?','What time you start school?'], a: 0 },
+        { q: '→ Because I’m tired.', o: ['Why are you sad?','Who are you sad?','Why you are sad?'], a: 0 },
+        { q: '→ Three brothers.', o: ['How many brothers do you have?','How much brothers do you have?','How many brothers you have?'], a: 0 }
+      ] },
+    { id: 'h7b', type: 'choose', t: '2 · can, pronouns, this / these', ent: '<b>can + verbo</b> (sem to, sem -s). Object pronouns: <b>me, you, him, her, it, us, them</b>. Perto: <b>this / these</b> · longe: <b>that / those</b>.', ins: 'Choose the correct option.', pt: 'Escolha a opção correta.',
+      items: [
+        { q: 'My sister can ___ the violin.', o: ['play','plays','to play'], a: 0 },
+        { q: 'I like Mr. Reis. I talk to ___ after class.', o: ['him','he','her'], a: 0 },
+        { q: '(NEAR · 2+) ___ cookies are delicious!', o: ['These','This','Those'], a: 0 },
+        { q: '(FAR · 1) Who is ___ girl over there?', o: ['that','this','those'], a: 0 },
+        { q: 'Can your parents speak English? – No, they ___.', o: ['can’t','don’t','aren’t'], a: 0 }
+      ] },
+    { id: 'h7c', type: 'choose', t: '3 · Food grammar', ent: '<b>There is</b> + um/incontável · <b>There are</b> + plural. <b>some</b> (afirmativa) · <b>any</b> (pergunta/negativa). <b>How much</b> + incontável · <b>How many</b> + plural.', ins: 'Choose the correct option.', pt: 'Escolha a opção correta.',
+      items: [
+        { q: 'There ___ some rice in the bowl.', o: ['is','are','aren’t'], a: 0 },
+        { q: 'There aren’t ___ bananas.', o: ['any','some','a'], a: 0 },
+        { q: '___ water do you drink every day?', o: ['How much','How many','How old'], a: 0 },
+        { q: 'I eat ___ egg every morning.', o: ['an','a','some'], a: 0 },
+        { q: 'There are ___ people at the party – about 60!', o: ['a lot of','any','a'], a: 0 }
+      ] },
+    { id: 'h7d', type: 'gap', t: '4 · Simple Present and Present Continuous', ent: 'Rotina → <b>Simple Present</b> (he/she + -s; don’t/doesn’t). Agora → <b>am/is/are + -ing</b>.', ins: 'Complete Rui’s message with the verbs in brackets.', pt: 'Complete a mensagem do Rui com os verbos entre parênteses.', bank: false,
+      text: 'Hi Tati! I usually (stay) [[stay]] at home on Sundays, but today I (visit) [[am visiting|’m visiting]] my aunt in Ouro Preto. Right now, my cousin (show) [[is showing|’s showing]] me the old churches. She (know) [[knows]] a lot about history! My aunt (not / have) [[doesn’t have|does not have]] a car, so we (walk) [[walk]] everywhere. (you / like) [[Do you like]] old cities?' },
+    { id: 'h7e', type: 'choose', t: '5 · Mistake hunter', ent: 'Uma palavra errada em cada frase. Confira: verbo + pessoa, do/does, can, there is/are, much/many, this/these.', ins: 'Find the wrong word.', pt: 'Encontre a palavra errada.',
+      items: [
+        { q: 'He don’t eat meat.', o: ['don’t','He','meat'], a: 0 },
+        { q: 'Do your mom work on Saturdays?', o: ['Do','mom','work'], a: 0 },
+        { q: 'They are play in the garden now.', o: ['play','They','now'], a: 0 },
+        { q: 'There is two dogs in the park.', o: ['is','two','park'], a: 0 },
+        { q: 'This apples are green.', o: ['This','apples','green'], a: 0 },
+        { q: 'My cat sleep on my bed.', o: ['sleep','cat','bed'], a: 0 }
+      ] }
+  ] }
+];
+
+const NOTES = `
+<h3>Gem Quest – how it works</h3>
+<ul>
+<li><b>Gold coins</b>: start with 5. Correct first try = <b>+2</b>. A wrong answer locks; <b>Try again</b> costs <b>1 coin</b> and a correct retry gives <b>+1</b>. <b>Show answer</b> is free (no coins). The Diamond challenge pays double.</li>
+<li><b>Gems</b>: every finished step gives a gem of that mission (Sapphire, Ruby, Emerald, Amethyst, Topaz, Diamond). If every answer in the step was right on the first try, the gem is <b>shiny</b> (+3 bonus coins). A step finished only with “Show answer” (less than half right on the first try) gives no gem. Homework steps give gems too.</li>
+<li><b>Class Treasure (collaboration)</b>: everyone’s gems move the class ship along the map. There are 5 islands; you can write a class reward for each one in <b>Class treasure</b>. Students never see other students’ scores – only the crew and their badges.</li>
+<li><b>Team bonus</b>: when <u>all</u> the crew finish a mission, everyone gets <b>+${TEAM_BONUS} coins</b>. This encourages students to help each other finish.</li>
+<li><b>Badges</b> (friendly competition, no ranking): First gem, Shiny hunter, Mission complete, Homework hero, Coin saver, Gem collector.</li>
+<li><b>Translations</b>: in the vocabulary steps, tapping a word only plays the sound. The <b>?</b> button asks the student to guess the meaning first (3 options in Portuguese); the translation appears after the guess.</li>
+</ul>
+<h3>Content</h3>
+<p>Welcome Unit and Units 1–3 of Wider World 1 (American English) and the skills of the exam. No item reproduces the Written Exam 2: the calendar, texts, tables, listening and sentences are all new. There are no speaking steps, so everything can be done at home.</p>
+<h3>Suggested use</h3>
+<p>Start in class with “My world” to show how coins and gems work, then let students continue at home. Send the homework pack after the lesson; the Final review comes last.</p>`;
+
+/* ================= CONFIG ================= */
+const DB = 'https://educaecia-aulas-default-rtdb.firebaseio.com';
+const Q = new URLSearchParams(location.search);
+const slug = s => (s || '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+const SALA = slug(Q.get('sala')) || APP.sala;
+const PROF = !!Q.get('prof');
+const LOCAL = Q.get('local') === '1';
+const DBURL = Q.get('db') || DB; // ?db= only for testing with a local server
+const START_COINS = 5, FIRST = 2, AGAIN = 1, COST = 1, BONUS = 3;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const COIN = '<svg class="coin" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="11" fill="#E8B630"/><circle cx="12" cy="12" r="8.2" fill="#F6CF4E" stroke="#C99418" stroke-width="1.2"/><path d="M12 7.2l1.4 2.9 3.2.4-2.3 2.2.6 3.2L12 14.4l-2.9 1.5.6-3.2-2.3-2.2 3.2-.4z" fill="#C99418"/></svg>';
+const SPK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+
+/* ---------- answer matching ---------- */
+function base(s) {
+  return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘`´]/g, "'")
+    .replace(/[.!?,;:"“”()]/g, ' ').replace(/-/g, ' ').replace(/\s+/g, ' ').trim()
+    .replace(/\b(did|do|does|is|are|was|were|has|have|had|could|would|should)nt\b/g, "$1n't").replace(/\bcant\b/g, "can't").replace(/\bwont\b/g, "won't").replace(/\bim\b/g, "i'm").replace(/\bive\b/g, "i've").replace(/\b(you|they)re\b/g, "$1're").replace(/\bwhats\b/g, "what's").replace(/\bwon't\b/g, 'will not').replace(/\bcan't\b/g, 'cannot').replace(/\bcannot\b/g, 'can not')
+    .replace(/n't\b/g, ' not').replace(/'ve\b/g, ' have').replace(/'re\b/g, ' are').replace(/'m\b/g, ' am')
+    .replace(/'ll\b/g, ' will').replace(/'d\b/g, ' would').replace(/\blet's\b/g, 'let us').replace(/\s+/g, ' ').trim();
+}
+function variants(s) { const b = base(s); if (!/'s\b/.test(b)) return [b]; return [b.replace(/'s\b/g, ' has'), b.replace(/'s\b/g, ' is'), b]; }
+function match(given, answers) {
+  const g = variants(given); if (!g[0]) return false;
+  return answers.some(a => variants(a).some(v => g.includes(v)));
+}
+
+/* ---------- deterministic shuffle ---------- */
+function rng(seed) { let h = 1779033703 ^ seed.length; for (let i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
+function shuffle(arr, seed) { const r = rng(seed), a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* ---------- content helpers ---------- */
+const GAPRE = /\[\[(.+?)\]\]/g;
+function gaps(step) { return [...step.text.matchAll(GAPRE)].map(m => m[1].split('|')); }
+function nItems(step) {
+  if (step.type === 'gap') return gaps(step).length;
+  if (['choose', 'type', 'sort', 'order', 'read'].includes(step.type)) return step.items.length;
+  return 0;
+}
+function answerOf(step, i) {
+  const it = step.items ? step.items[i] : null;
+  switch (step.type) {
+    case 'choose': case 'read': return it.o[it.a];
+    case 'type': return it[1][0];
+    case 'sort': return step.cats[it[1]];
+    case 'order': return String(i + 1);
+    case 'gap': return gaps(step)[i][0];
+  }
+  return '';
+}
+function isRight(step, i, v) {
+  if (v === undefined || v === null || v === '') return false;
+  const it = step.items ? step.items[i] : null;
+  switch (step.type) {
+    case 'choose': case 'read': return v === it.o[it.a];
+    case 'type': return match(v, it[1]);
+    case 'sort': return +v === it[1];
+    case 'order': return +v === i + 1;
+    case 'gap': return match(v, gaps(step)[i]);
+  }
+  return false;
+}
+const ALLSETS = () => MISSIONS.map(m => ({ ...m, kind: 'm' })).concat(HOMEWORK.map(h => ({ ...h, kind: 'h' })));
+function findSet(id) { return ALLSETS().find(s => s.id === id); }
+function speakWord(text, rate = .9, voiceIdx = 0, pitch = 1, onend) {
+  try {
+    const u = new SpeechSynthesisUtterance(text.replace(/–/g, ',')); u.lang = 'en-US'; u.rate = rate; u.pitch = pitch;
+    const vs = speechSynthesis.getVoices().filter(v => /^en[-_]US/i.test(v.lang));
+    if (vs.length) u.voice = vs[voiceIdx % vs.length];
+    if (onend) u.onend = onend;
+    speechSynthesis.speak(u);
+  } catch (e) { if (onend) onend(); }
+}
+
+/* ================= STATE + SYNC (Firebase REST + SSE) ================= */
+let R = { students: {}, hw: {} };
+const url = p => `${DBURL}/aulas/${SALA}${p ? '/' + p : ''}.json`;
+function setPath(path, data, merge) {
+  const parts = path.split('/').filter(Boolean);
+  if (!parts.length) { if (merge) { R = Object.assign(R || {}, data); for (const x in data) if (data[x] === null) delete R[x]; } else R = data || {}; return; }
+  let o = R; for (let i = 0; i < parts.length - 1; i++) { if (typeof o[parts[i]] !== 'object' || o[parts[i]] === null) o[parts[i]] = {}; o = o[parts[i]]; }
+  const k = parts[parts.length - 1];
+  if (merge) { o[k] = Object.assign(typeof o[k] === 'object' && o[k] ? o[k] : {}, data); for (const x in data) if (data[x] === null) delete o[k][x]; }
+  else if (data === null || data === undefined) delete o[k]; else o[k] = data;
+}
+let queue = [];
+function put(path, val) { const v = val === undefined ? null : JSON.parse(JSON.stringify(val)); setPath(path, v, false); send('PUT', path, v); }
+function patch(path, obj) { const v = JSON.parse(JSON.stringify(obj)); setPath(path, v, true); send('PATCH', path, v); }
+function send(method, path, body) {
+  if (LOCAL) { localStorage.setItem('t6_' + SALA, JSON.stringify(R)); return; }
+  queue.push({ method, path, body }); flush();
+}
+let flushing = false;
+async function flush() {
+  if (flushing) return; flushing = true;
+  while (queue.length) {
+    const j = queue[0];
+    try { const r = await fetch(url(j.path), { method: j.method, body: JSON.stringify(j.body) }); if (!r.ok) throw 0; queue.shift(); net(false); }
+    catch (e) { net(true); await new Promise(r => setTimeout(r, 2500)); }
+  }
+  flushing = false;
+}
+function net(bad) { const n = $('#net'); if (n) n.style.display = bad ? 'block' : 'none'; }
+function listen(prefix, onFirst) {
+  if (LOCAL) { try { R = JSON.parse(localStorage.getItem('t6_' + SALA)) || R; } catch (e) { } R.students = R.students || {}; R.hw = R.hw || {}; onFirst && onFirst(); schedule();
+    window.addEventListener('storage', e => { if (e.key === 't6_' + SALA) { try { R = JSON.parse(e.newValue) || R; } catch (x) { } schedule(); } }); return; }
+  let first = true;
+  const es = new EventSource(url(prefix));
+  const apply = (d, merge) => { const p = (prefix ? prefix + '/' : '') + (d.path === '/' ? '' : d.path.replace(/^\//, '')); setPath(p.replace(/\/$/, ''), d.data, merge); if (first) { first = false; onFirst && onFirst(); } schedule(); };
+  es.addEventListener('put', e => apply(JSON.parse(e.data), false));
+  es.addEventListener('patch', e => apply(JSON.parse(e.data), true));
+  es.onerror = () => net(true);
+  es.onopen = () => { if (!queue.length) net(false); };
+}
+let rq = false;
+function schedule() { if (rq) return; rq = true; requestAnimationFrame(() => { rq = false; render(); }); }
+
+/* ================= WHO AM I ================= */
+let ME = PROF ? null : (localStorage.getItem('t6_me_' + SALA) || null);
+let UI = { hwf: { set: 'h1', to: 'all', note: '', due: '', title: '' }, view: 'dash', sel: null, together: true, key: true, local: { v: 'map' }, words: {}, confirm: null, playing: null, slow: false, script: {} };
+const stu = () => (R.students || {})[PROF ? UI.sel : ME] || null;
+const sid = () => PROF ? UI.sel : ME;
+const P = p => `students/${sid()}/${p}`;
+function pos() { if (PROF && !UI.together) return UI.local; const s = stu(); return (s && s.pos) || { v: 'map' }; }
+function go(p) {
+  if (PROF && !UI.together) { UI.local = p; render(); window.scrollTo(0, 0); return; }
+  put(P('pos'), p); render(); window.scrollTo(0, 0);
+}
+const itemSt = (stepId, i) => { const s = stu(); return (s && s.a && s.a[stepId] && s.a[stepId][i]) || {}; };
+const coins = () => { const s = stu(); return s ? (s.coins || 0) : 0; };
+function addCoins(n, el) {
+  put(P('coins'), Math.max(0, coins() + n));
+  const pill = document.querySelector('.coins'); if (!pill || !n) return;
+  const f = document.createElement('span'); f.className = 'float ' + (n > 0 ? 'up' : 'down'); f.textContent = (n > 0 ? '+' : '') + n;
+  pill.appendChild(f); setTimeout(() => f.remove(), 1200);
+}
+let toastT;
+function toast(t) { const el = $('#toast'); el.innerHTML = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 3200); }
+
+/* ================= ACTIONS ================= */
+function setOf(id) { return findSet(id); }
+function stepCtx(setId, idx) { const set = setOf(setId); return { set, step: set.steps[idx] }; }
+function mult(set) { return set && set.x2 ? 2 : 1; }
+
+function evaluate(set, step, i, v) {
+  const cur = itemSt(step.id, i);
+  if (cur.st === 'ok' || cur.st === 'shown' || cur.st === 'bad') return;
+  const ok = isRight(step, i, v), m = mult(set);
+  const rec = { v: v, st: ok ? 'ok' : 'bad', t: Date.now() };
+  if (cur.f === undefined) rec.f = ok ? 1 : 0; else rec.f = cur.f;
+  put(P(`a/${step.id}/${i}`), rec);
+  if (ok) addCoins((cur.st === 'retry' ? AGAIN : FIRST) * m);
+  checkBonus(set, step);
+}
+function checkBonus(set, step) {
+  const n = nItems(step); if (!n) return; const s = stu(); if (!s || (s.gems && s.gems[step.id] !== undefined)) return;
+  let all = true, first = 0;
+  for (let i = 0; i < n; i++) { const st = itemSt(step.id, i); if (!(st.st === 'ok' || st.st === 'shown')) all = false; if (st.f === 1) first++; }
+  if (!all) return;
+  const perfect = first === n, g = perfect ? 2 : (first >= n / 2 ? 1 : 0);
+  put(P(`gems/${step.id}`), g);
+  if (perfect) put(P(`bonus/${step.id}`), 1);
+  setTimeout(() => {
+    if (perfect) addCoins(BONUS * mult(set));
+    const gs = gemOf(set);
+    if (g) gemPop(gs, g === 2, perfect ? `+${BONUS * mult(set)} bonus coins` : '');
+    else toast('Step finished! Next time, try to get more answers right on the first try to win a gem.');
+  }, 350);
+}
+function gemOf(set) { if (set && set.gem) return { name: set.gem, color: set.color }; return { name: 'Homework gem', color: '#E0703A' }; }
+function gemSvg(color, state, size = 34) {
+  // state 0 = empty slot, 1 = gem, 2 = shiny gem
+  const s = size;
+  if (!state) return `<svg class="gem empty" width="${s}" height="${s}" viewBox="0 0 40 40"><path d="M12 6h16l8 10-16 19L4 16z" fill="none" stroke="#D7D0E2" stroke-width="2" stroke-dasharray="3 3"/></svg>`;
+  return `<svg class="gem ${state === 2 ? 'shiny' : ''}" width="${s}" height="${s}" viewBox="0 0 40 40"><path d="M12 6h16l8 10-16 19L4 16z" fill="${color}"/><path d="M4 16h32L20 35z" fill="#000" opacity=".16"/><path d="M12 6l4 10h8l4-10z" fill="#fff" opacity=".35"/><path d="M16 16l4 19 4-19z" fill="#fff" opacity=".18"/>${state === 2 ? '<path d="M33 2l1.4 3.6L38 7l-3.6 1.4L33 12l-1.4-3.6L28 7l3.6-1.4z" fill="#FFD84D"/><path d="M6 27l.9 2.1L9 30l-2.1.9L6 33l-.9-2.1L3 30l2.1-.9z" fill="#FFD84D"/>' : ''}</svg>`;
+}
+function gemPop(gs, shiny, extra) {
+  const el = $('#gempop'); if (!el) return;
+  el.innerHTML = `<div class="gp">${gemSvg(gs.color, shiny ? 2 : 1, 86)}<b>${shiny ? 'Shiny ' : ''}${esc(gs.name)}!</b><span>${shiny ? 'Perfect step – every answer right on the first try!' : 'You found a gem!'}</span>${extra ? `<span class="gx">${COIN} ${extra}</span>` : ''}</div>`;
+  el.classList.add('on'); clearTimeout(gemPop.t); gemPop.t = setTimeout(() => el.classList.remove('on'), 2600);
+}
+const SCORED = s => s.steps.filter(st => nItems(st) || st.type === 'write');
+function gemsOf(s) { let n = 0; Object.values((s && s.gems) || {}).forEach(v => n += (v > 0 ? 1 : 0)); return n; }
+function shinyOf(s) { let n = 0; Object.values((s && s.gems) || {}).forEach(v => n += (v === 2 ? 1 : 0)); return n; }
+function missionDone(s, m) { return SCORED(m).every(st => s && s.gems && s.gems[st.id] !== undefined); }
+function crew() { return Object.entries(R.students || {}).filter(([k, v]) => v && v.name).sort((a, b) => a[1].name.localeCompare(b[1].name)); }
+function badgesOf(id) {
+  const s = (R.students || {})[id] || {}; const g = gemsOf(s), sh = shinyOf(s);
+  const hw = myHomework(id).filter(([k, h]) => hwDone(id, k, h)).length;
+  const md = MISSIONS.filter(m => missionDone(s, m)).length;
+  const full = MISSIONS.filter(m => SCORED(m).every(st => s.gems && s.gems[st.id] > 0)).length;
+  return [
+    { k: 'first', n: 'First gem', d: 'Find your first gem', ok: g >= 1, c: '#2F6FD6' },
+    { k: 'shiny', n: 'Shiny hunter', d: 'Find 5 shiny gems', ok: sh >= 5, c: '#E8B630' },
+    { k: 'mission', n: 'Mission complete', d: 'Finish a whole mission', ok: md >= 1, c: '#1F9D63' },
+    { k: 'collector', n: 'Gem collector', d: 'Get every gem in a mission', ok: full >= 1, c: '#7B4FC9' },
+    { k: 'hw', n: 'Homework hero', d: 'Finish 3 homework activities', ok: hw >= 3, c: '#E0703A' },
+    { k: 'saver', n: 'Coin saver', d: 'Have 40 coins at the same time', ok: (s.coins || 0) >= 40 || (s.maxc || 0) >= 40, c: '#B8860B' }
+  ];
+}
+function badgeSvg(b, size = 30) { return `<svg width="${size}" height="${size}" viewBox="0 0 40 40" class="bdg ${b.ok ? '' : 'off'}"><circle cx="20" cy="20" r="17" fill="${b.ok ? b.c : '#EEE9F5'}"/><path d="M20 9l3.2 6.6 7.2 1-5.2 5 1.3 7.1L20 25.3l-6.5 3.4 1.3-7.1-5.2-5 7.2-1z" fill="${b.ok ? '#fff' : '#D7D0E2'}"/></svg>`; }
+function classTotals() {
+  const c = crew(); let gems = 0; c.forEach(([id, s]) => gems += gemsOf(s));
+  const per = MISSIONS.reduce((n, m) => n + SCORED(m).length, 0);
+  const max = Math.max(1, per * Math.max(1, c.length));
+  const isl = [0.15, 0.35, 0.55, 0.75, 0.95].map(f => Math.max(1, Math.round(f * max)));
+  return { gems, max, isl, crew: c };
+}
+const ISLANDS = ['Coral Cove', 'Parrot Point', 'Volcano Rock', 'Mermaid Bay', 'Treasure Island'];
+function rewardText(i) { const r = (R.cfg && R.cfg.rewards && R.cfg.rewards[i]) || ''; return r || 'A surprise from the teacher!'; }
+function renderClassMap() {
+  const T = classTotals(); const pct = Math.min(1, T.gems / T.isl[4]);
+  const W = 760, xs = T.isl.map((v, i) => 70 + i * 150);
+  const shipX = (() => { let prev = 0, px = 20; for (let i = 0; i < 5; i++) { if (T.gems <= T.isl[i]) { const f = (T.gems - prev) / (T.isl[i] - prev || 1); return px + f * (xs[i] - px); } prev = T.isl[i]; px = xs[i]; } return xs[4]; })();
+  let svg = `<svg class="cmap" viewBox="0 0 ${W} 170"><rect x="0" y="0" width="${W}" height="170" rx="20" fill="#DDF1FA"/><path d="M20 110 C 120 60, 180 150, 290 100 S 470 60, 520 110 S 680 150, 740 100" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>`;
+  T.isl.forEach((v, i) => { const got = T.gems >= v; svg += `<g transform="translate(${xs[i]},${i % 2 ? 72 : 112})"><ellipse rx="44" ry="20" fill="${got ? '#F4D58D' : '#EADFC2'}"/><ellipse rx="30" ry="12" cy="-5" fill="${got ? '#7CC46B' : '#BFD3B5'}"/>${i === 4 ? '<rect x="-10" y="-30" width="20" height="14" rx="3" fill="#B8860B"/><rect x="-10" y="-30" width="20" height="5" fill="#8A6510"/>' : `<path d="M-2 -10 v-22 l14 6 -14 6" fill="${got ? '#E0703A' : '#C9C1D6'}" stroke="#6E6680" stroke-width="1.2"/>`}<text y="36" text-anchor="middle" font-size="12" font-weight="600" fill="#2A2238">${ISLANDS[i]}</text><text y="50" text-anchor="middle" font-size="11" fill="#6E6680">${v} gems</text></g>`; });
+  svg += `<g transform="translate(${shipX},${95})"><path d="M-22 0 h44 l-8 12 h-28z" fill="#8A5A2B"/><rect x="-1.5" y="-30" width="3" height="30" fill="#5B3A1A"/><path d="M1.5 -28 l18 14 h-18z" fill="#fff" stroke="#583F84" stroke-width="1.5"/><path d="M-1.5 -24 l-14 12 h14z" fill="#F3EFF9" stroke="#583F84" stroke-width="1.2"/></g></svg>`;
+  const next = T.isl.findIndex(v => T.gems < v);
+  return `<div class="card"><div class="row between" style="margin:0"><h3 class="ct">Class Treasure</h3><span class="muted sm">The whole class together: <b>${T.gems}</b> gem${T.gems === 1 ? '' : 's'}</span></div>${svg}
+  <p class="sm" style="margin:8px 0 0">${next < 0 ? '<b>The crew found the Treasure Island!</b> ' + esc(rewardText(4)) : `Next island: <b>${ISLANDS[next]}</b> – ${T.isl[next] - T.gems} more gems from the crew. Reward: <i>${esc(rewardText(next))}</i>`}</p></div>`;
+}
+function renderTreasure() {
+  const id = sid(); const s = stu(); const g = gemsOf(s), sh = shinyOf(s);
+  let h = `<section class="intro"><h1>Treasure</h1><p>Finish a step to find a gem. Get every answer right on the first try and it’s a <b>shiny</b> gem!</p></section>`;
+  h += `<div class="stats"><div class="stat">${gemSvg('#2F6FD6', 1, 30)}<b>${g}</b><small>gems</small></div><div class="stat">${gemSvg('#E8B630', 2, 30)}<b>${sh}</b><small>shiny gems</small></div><div class="stat"><span>${COIN}</span><b>${coins()}</b><small>gold coins</small></div></div>`;
+  h += renderClassMap();
+  h += `<div class="card"><h3 class="ct">My gem collection</h3>`;
+  MISSIONS.forEach(m => { const done = missionDone(s, m); const c = crew(); const fin = c.filter(([cid, cs]) => missionDone(cs, m)).length;
+    h += `<div class="album"><span class="an" style="color:${m.color}">${esc(m.gem)} · ${esc(m.t)}</span><span class="slots">${SCORED(m).map(st => gemSvg(m.color, (s.gems && s.gems[st.id]) || 0, 30)).join('')}</span><span class="muted sm tb">Team bonus: ${fin}/${c.length} of the crew finished${(s.tb && s.tb[m.id]) ? ` · <b class="ok">+${TEAM_BONUS} ${COIN} received</b>` : ''}</span></div>`; });
+  const hwSets = HOMEWORK.filter(x => myHomework(id).some(([k, hw]) => hw.set === x.id));
+  if (hwSets.length) h += `<div class="album"><span class="an" style="color:#E0703A">Homework gems</span><span class="slots">${hwSets.map(x => SCORED(x).map(st => gemSvg('#E0703A', (s.gems && s.gems[st.id]) || 0, 30)).join('')).join('')}</span></div>`;
+  h += `</div><div class="card"><h3 class="ct">My badges</h3><div class="badges">${badgesOf(id).map(b => `<div class="bd ${b.ok ? 'on' : ''}">${badgeSvg(b, 40)}<b>${esc(b.n)}</b><small>${esc(b.d)}</small></div>`).join('')}</div></div>`;
+  h += `<div class="card"><h3 class="ct">The crew</h3><p class="muted sm">Everyone’s gems help the class ship. Finish missions together to get the team bonus!</p><div class="crew">${crew().map(([cid, cs]) => `<div class="cm ${cid === id ? 'me' : ''}"><b>${esc(cs.name)}</b><span>${badgesOf(cid).filter(b => b.ok).map(b => badgeSvg(b, 20)).join('') || '<small class="muted">no badges yet</small>'}</span></div>`).join('')}</div></div>`;
+  return h;
+}
+function claimTeam() {
+  if (PROF || !ME) return; const s = stu(); if (!s) return; const c = crew(); if (c.length < 1) return;
+  MISSIONS.forEach(m => { if (s.tb && s.tb[m.id]) return; if (c.every(([cid, cs]) => missionDone(cs, m))) { put(P(`tb/${m.id}`), 1); addCoins(TEAM_BONUS); toast(`${COIN} <b>Team bonus!</b> The whole crew finished “${esc(m.t)}”. +${TEAM_BONUS} coins for everyone!`); } });
+  if ((s.coins || 0) > (s.maxc || 0)) put(P('maxc'), s.coins);
+}
+function retry(step, i, free) {
+  if (!free) {
+    if (coins() < COST) { toast('Not enough coins. Use <b>Show answer</b> or ask your teacher for a free retry.'); return; }
+    addCoins(-COST);
+  }
+  const cur = itemSt(step.id, i);
+  put(P(`a/${step.id}/${i}`), { v: step.type === 'choose' || step.type === 'read' || step.type === 'sort' ? '' : cur.v, st: 'retry', f: cur.f === undefined ? 0 : cur.f, t: Date.now() });
+}
+function showAns(step, i) {
+  const cur = itemSt(step.id, i);
+  put(P(`a/${step.id}/${i}`), { v: step.type === 'sort' ? String(step.items[i][1]) : answerOf(step, i), st: 'shown', f: cur.f === undefined ? 0 : cur.f, t: Date.now() });
+  const p = pos(); checkBonus(findSet(p.m), step);
+}
+function checkStep(set, step) {
+  const n = nItems(step); let any = false;
+  for (let i = 0; i < n; i++) {
+    const st = itemSt(step.id, i);
+    if (st.st === 'ok' || st.st === 'shown' || st.st === 'bad') continue;
+    const el = document.querySelector(`[data-k="${step.id}:${i}"]`);
+    const v = el ? el.value : st.v;
+    if (v === undefined || v === '' || v === null) continue;
+    any = true; evaluate(set, step, i, v);
+  }
+  if (!any) toast('Write your answers first, then click <b>Check</b>.');
+}
+function showAll(step) { for (let i = 0; i < nItems(step); i++) { const st = itemSt(step.id, i); if (st.st !== 'ok' && st.st !== 'shown') showAns(step, i); } }
+
+let typeT = {};
+function onType(el) {
+  const [stepId, i] = el.dataset.k.split(':');
+  clearTimeout(typeT[el.dataset.k]);
+  typeT[el.dataset.k] = setTimeout(() => {
+    const cur = itemSt(stepId, i);
+    put(P(`a/${stepId}/${i}`), Object.assign({}, cur, { v: el.value, t: Date.now() }));
+  }, 350);
+}
+
+/* ================= PROGRESS ================= */
+function setStats(set) {
+  let n = 0, done = 0, first = 0, tried = 0;
+  set.steps.forEach(st => { const k = nItems(st); n += k; for (let i = 0; i < k; i++) { const s = itemSt(st.id, i); if (s.st === 'ok' || s.st === 'shown') done++; if (s.f !== undefined) { tried++; if (s.f === 1) first++; } } });
+  return { n, done, first, tried, pct: n ? Math.round(done / n * 100) : 0 };
+}
+function stuStats(s) {
+  const saveSel = UI.sel, saveMe = ME; if (PROF) UI.sel = s; else ME = s;
+  let n = 0, done = 0, first = 0, tried = 0; MISSIONS.forEach(m => { const x = setStats(m); n += x.n; done += x.done; first += x.first; tried += x.tried; });
+  if (PROF) UI.sel = saveSel; else ME = saveMe;
+  return { n, done, first, tried, pct: n ? Math.round(done / n * 100) : 0, fpct: tried ? Math.round(first / tried * 100) : null };
+}
+function myHomework(id) {
+  return Object.entries(R.hw || {}).filter(([k, h]) => h && (h.to === 'all' || h.to === id)).sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0));
+}
+
+/* ================= RENDER ================= */
+function header() {
+  const s = stu();
+  let right = '';
+  if (s) right = `<div class="coins" title="Gold coins">${COIN}<b>${coins()}</b></div>`;
+  return `<header class="top"><div class="logo"><img class="li" src="${LOGO_I}" alt=""><div><img class="lw" src="${LOGO_W}" alt="Educa&amp;Cia"><small>${esc(APP.sub)}</small></div></div>${right}</header>`;
+}
+function tabs() {
+  const p = pos(); const id = sid();
+  const hwN = id ? myHomework(id).filter(([k, h]) => !hwDone(id, k, h)).length : 0;
+  const t = (v, label, extra = '') => `<button class="tab ${p.v === v || (v === 'map' && p.v === 'm') || (v === 'hw' && p.v === 'h') ? 'on' : ''}" data-act="tab" data-v="${v}">${label}${extra}</button>`;
+  return `<nav class="tabs">${t('map', 'Missions')}${t('gem', 'Treasure')}${t('hw', 'Homework', hwN ? `<span class="badge">${hwN}</span>` : '')}${t('res', 'Results')}</nav>`;
+}
+function hwDone(id, key, h) {
+  const s = (R.students || {})[id]; if (!s) return false;
+  if (h.set === 'custom') return !!(s.hwdone && s.hwdone[key]);
+  const set = findSet(h.set); if (!set) return false;
+  return set.steps.every(st => { const k = nItems(st); if (st.type === 'write') return !!(s.w && s.w[st.id] && s.w[st.id].sent); for (let i = 0; i < k; i++) { const x = (s.a && s.a[st.id] && s.a[st.id][i]) || {}; if (!(x.st === 'ok' || x.st === 'shown')) return false; } return true; });
+}
+
+let claimT;
+function render() {
+  if (!PROF && ME && stu()) { clearTimeout(claimT); claimT = setTimeout(claimTeam, 800); }
+  const app = $('#app');
+  // keep focus
+  const ae = document.activeElement; let keep = null;
+  if (ae && ae.dataset && ae.dataset.k) keep = { k: ae.dataset.k, v: ae.value, s: ae.selectionStart, e: ae.selectionEnd };
+  if (ae && ae.dataset && ae.dataset.keep) keep = { keep: ae.dataset.keep, v: ae.value, s: ae.selectionStart, e: ae.selectionEnd };
+  let html = '';
+  if (PROF) html = renderTeacher();
+  else if (!ME) html = header() + renderLogin();
+  else if (!stu()) html = header() + `<main class="wrap"><p class="muted">Loading…</p></main>`;
+  else html = header() + msgBanner() + tabs() + `<main class="wrap">${renderPos()}</main>`;
+  app.innerHTML = html;
+  if (keep) {
+    const el = keep.k ? document.querySelector(`[data-k="${keep.k}"]`) : document.querySelector(`[data-keep="${keep.keep}"]`);
+    if (el && !el.disabled) { el.value = keep.v; el.focus(); try { el.setSelectionRange(keep.s, keep.e); } catch (e) { } }
+  }
+}
+function msgBanner() {
+  const s = stu(); if (!s || !s.msg || !s.msg.t) return '';
+  const seen = +localStorage.getItem('t6_msg_' + SALA + ME) || 0; if (s.msg.ts <= seen) return '';
+  return `<div class="msg"><b>Message from your teacher:</b> ${esc(s.msg.t)} <button class="btn sm" data-act="msgok" data-ts="${s.msg.ts}">OK</button></div>`;
+}
+function renderLogin() {
+  return `<main class="wrap narrow"><section class="card hero"><h1>${esc(APP.title)}</h1><p>${APP.login}</p>
+  <label class="lbl" for="nm">Your first name</label><div class="row"><input id="nm" data-keep="nm" class="inp" placeholder="e.g. Ana" autocomplete="off"><button class="btn" data-act="login">Start</button></div>
+  <p class="muted sm">Use the same name every time: your coins and progress are saved.</p></section></main>`;
+}
+function renderPos() {
+  const p = pos();
+  if (p.v === 'hw') return renderHwList();
+  if (p.v === 'res') return renderResults();
+  if (p.v === 'gem') return renderTreasure();
+  if (p.v === 'm' || p.v === 'h') { const set = findSet(p.m); if (set) return renderSet(set, p); }
+  return renderMap();
+}
+function renderMap() {
+  const s = stu();
+  let h = `<section class="intro"><h1>Hi, ${esc(s.name)}!</h1><p>Choose a mission. <span class="nowrap">${COIN} +${FIRST}</span> for a correct first answer · a new try costs ${COST} coin · finish a step = a gem · perfect step = a <b>shiny</b> gem + ${BONUS} coins.</p></section><div class="grid">`;
+  MISSIONS.forEach((m, i) => {
+    const st = setStats(m);
+    h += `<button class="mcard" style="--c:${m.color}" data-act="open" data-m="${m.id}" data-kind="m"><span class="mn">Mission ${i + 1}${m.x2 ? ' · ×2' : ''}</span><b>${esc(m.t)}</b><small>${esc(m.sub)}</small><span class="slots sm">${SCORED(m).map(x => gemSvg(m.color, (s.gems && s.gems[x.id]) || 0, 24)).join('')}</span><span class="mp">${esc(m.gem)} · ${st.done}/${st.n} answers${st.pct === 100 ? ' · done' : ''}</span></button>`;
+  });
+  return h + '</div>';
+}
+function renderHwList() {
+  const id = sid(); const list = myHomework(id);
+  let h = `<section class="intro"><h1>Homework</h1><p>Extra practice from your teacher to study for the exam. Coins work here too.</p></section>`;
+  if (!list.length) return h + `<div class="card muted">No homework yet. When your teacher sends an activity, it appears here.</div>`;
+  h += '<div class="grid">';
+  list.forEach(([k, hw]) => {
+    const done = hwDone(id, k, hw);
+    if (hw.set === 'custom') {
+      h += `<div class="mcard hwc ${done ? 'dn' : ''}" style="--c:#E0703A"><span class="mn">From your teacher${hw.due ? ' · due ' + esc(fmtDate(hw.due)) : ''}</span><b>${esc(hw.title || 'Task')}</b>${hw.note ? `<small>${esc(hw.note)}</small>` : ''}<button class="btn sm ${done ? 'ghost' : ''}" data-act="hwdone" data-k="${k}">${done ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>`;
+      return;
+    }
+    const set = findSet(hw.set); if (!set) return; const st = setStats(set);
+    h += `<button class="mcard ${done ? 'dn' : ''} ${set.final ? 'final' : ''}" style="--c:${set.final ? '#583F84' : '#E0703A'}" data-act="open" data-m="${set.id}" data-kind="h"><span class="mn">${set.final ? 'Final review' : 'Homework'}${hw.due ? ' · due ' + esc(fmtDate(hw.due)) : ''}${done ? ' · done' : ''}</span><b>${esc(set.t)}</b><small>${esc(hw.note || set.sub)}</small>${st.n ? `<span class="bar"><i style="width:${st.pct}%"></i></span><span class="mp">${st.done}/${st.n} answers</span>` : ''}</button>`;
+  });
+  return h + '</div>';
+}
+function fmtDate(d) { const [y, m, dd] = String(d).split('-'); return dd && m ? `${dd}/${m}` : d; }
+
+function renderSet(set, p) {
+  const idx = Math.min(p.s || 0, set.steps.length - 1); const step = set.steps[idx];
+  const kind = set.kind || (MISSIONS.includes(set) ? 'm' : 'h');
+  let pills = set.steps.map((st, i) => {
+    const n = nItems(st); let cls = '';
+    if (n) { let d = 0; for (let j = 0; j < n; j++) { const x = itemSt(st.id, j); if (x.st === 'ok' || x.st === 'shown') d++; } if (d === n) cls = 'full'; else if (d) cls = 'part'; }
+    return `<button class="pill ${i === idx ? 'on' : ''} ${cls}" data-act="step" data-s="${i}" title="${esc(st.t)}">${i + 1}</button>`;
+  }).join('');
+  const back = p.v === 'h' ? 'hw' : 'map';
+  let h = `<div class="sethead" style="--c:${set.color || '#E0703A'}"><button class="link" data-act="tab" data-v="${back}">← ${p.v === 'h' ? 'Homework' : 'Missions'}</button><h2>${esc(set.t)}${set.x2 ? ' <span class="x2">×2 coins</span>' : ''}</h2><div class="pills">${pills}</div></div>`;
+  h += `<section class="card step" style="--c:${set.color || '#E0703A'}"><div class="stitle"><span class="sn">Step ${idx + 1} of ${set.steps.length}</span><h3>${esc(step.t)}</h3></div>`;
+  if (step.ent) h += `<details class="ent" ${nItems(step) && stepTouched(step) ? '' : 'open'}><summary>Entenda</summary><div>${step.ent}</div></details>`;
+  if (step.ins) h += `<p class="ins">${esc(step.ins)}${step.pt ? `<span class="pt">${esc(step.pt)}</span>` : ''}</p>`;
+  h += renderStep(set, step);
+  h += `</section><div class="nav"><button class="btn ghost" data-act="step" data-s="${idx - 1}" ${idx === 0 ? 'disabled' : ''}>← Back</button>${idx < set.steps.length - 1 ? `<button class="btn" data-act="step" data-s="${idx + 1}">Next →</button>` : `<button class="btn" data-act="tab" data-v="${back}">Finish ✓</button>`}</div>`;
+  return h;
+}
+function stepTouched(step) { for (let i = 0; i < nItems(step); i++) if (itemSt(step.id, i).f !== undefined) return true; return false; }
+
+function itemTools(step, i) {
+  const st = itemSt(step.id, i); let h = '';
+  if (st.st === 'ok') h += `<span class="mk ok">✓</span>`;
+  if (st.st === 'shown') h += `<span class="mk sh">answer shown</span>`;
+  if (st.st === 'bad') h += `<span class="mk bad">✗</span><button class="mini" data-act="retry" data-st="${step.id}" data-i="${i}">Try again · ${COST} ${COIN}</button><button class="mini ghost" data-act="show" data-st="${step.id}" data-i="${i}">Show answer</button>${PROF ? `<button class="mini tch" data-act="free" data-st="${step.id}" data-i="${i}">Free retry</button>` : ''}`;
+  if (st.st === 'retry') h += `<span class="mk rt">try again</span>`;
+  if (PROF && UI.key) h += `<span class="key">${esc(keyText(step, i))}</span>`;
+  return h;
+}
+function keyText(step, i) {
+  if (step.type === 'type') return step.items[i][1].join(' / ');
+  if (step.type === 'gap') return gaps(step)[i].join(' / ');
+  return answerOf(step, i);
+}
+const locked = st => st.st === 'ok' || st.st === 'shown' || st.st === 'bad';
+function stCls(st) { return st.st ? 's-' + st.st : ''; }
+
+function renderStep(set, step) {
+  const seed = (sid() || '') + step.id;
+  let h = '';
+  if (step.audio || step.audioRef) h += renderAudio(step.audio ? step : findStep(step.audioRef));
+  switch (step.type) {
+    case 'words': {
+      const allPt = [].concat(...step.groups.map(g => g.w.map(w => w[1])));
+      h += step.groups.map((g, gi) => `<div class="wgroup"><h4>${esc(g.g)}</h4><div class="chips">${g.w.map((w, wi) => {
+        const k = `${step.id}-${gi}-${wi}`; const st = UI.words[k];
+        let extra = '';
+        if (st === 'ask') { const pool = (g.w.length >= 3 ? g.w.map(x => x[1]) : allPt).filter(x => x !== w[1]); const opts = shuffle([w[1]].concat(shuffle(pool, k).slice(0, 2)), k + 'o'); extra = `<span class="guess"><small>What does it mean?</small>${opts.map(o => `<button class="mini ghost" data-act="wguess" data-k="${k}" data-ok="${o === w[1] ? 1 : 0}">${esc(o)}</button>`).join('')}<button class="mini ghost" data-act="wguess" data-k="${k}" data-ok="0">I don’t know</button></span>`; }
+        else if (st === 'right') extra = `<span class="tr ok">✓ ${esc(w[1])}</span>`;
+        else if (st === 'wrong') extra = `<span class="tr">${esc(w[1])}</span>`;
+        return `<span class="wchip ${st && st !== 'ask' ? 'on' : ''}"><button class="chip" data-act="word" data-say="${esc(w[0])}">${SPK}<b>${esc(w[0])}</b></button>${st ? '' : `<button class="qm" data-act="wask" data-k="${k}" title="Not sure? Guess the meaning">?</button>`}${extra}</span>`;
+      }).join('')}</div></div>`).join('');
+      break;
+    }
+    case 'choose': h += renderChoose(set, step, step.items, seed); break;
+    case 'read': h += `<div class="readwrap"><article class="text">${step.text}</article><div>${renderChoose(set, step, step.items, seed)}</div></div>`; break;
+    case 'sort': {
+      const order = shuffle(step.items.map((x, i) => i), seed);
+      h += `<div class="sort">${order.map(i => { const it = step.items[i]; const st = itemSt(step.id, i); return `<div class="srow ${stCls(st)}"><span class="sw">${esc(it[0])}</span><span class="opts">${step.cats.map((c, ci) => `<button class="opt ${String(st.v) === String(ci) ? (st.st === 'bad' ? 'wrong' : 'sel') : ''} ${st.st === 'ok' && +st.v === ci ? 'right' : ''} ${(st.st === 'shown') && it[1] === ci ? 'right' : ''}" data-act="pick" data-st="${step.id}" data-i="${i}" data-v="${ci}" ${locked(st) ? 'disabled' : ''}>${esc(c)}</button>`).join('')}</span>${itemTools(step, i)}</div>`; }).join('')}</div>`;
+      break;
+    }
+    case 'type': {
+      if (step.bank) h += `<div class="bank">${shuffle(step.bank, seed + 'b').map(w => `<span>${esc(w)}</span>`).join('')}</div>`;
+      h += `<ol class="tlist">${step.items.map((it, i) => { const st = itemSt(step.id, i); return `<li class="${stCls(st)}"><span class="tq">${esc(it[0])}</span><span class="tin"><input class="inp" data-k="${step.id}:${i}" value="${esc(st.v || '')}" ${locked(st) ? 'disabled' : ''} autocomplete="off" autocapitalize="off" spellcheck="false">${itemTools(step, i)}</span></li>`; }).join('')}</ol>`;
+      h += checkBar(step);
+      break;
+    }
+    case 'gap': {
+      let bank = step.bank === false ? null : (step.bank || gaps(step).map(g => g[0])).concat(step.extra || []);
+      if (bank) h += `<div class="bank">${shuffle(bank, seed + 'b').map(w => `<span>${esc(w)}</span>`).join('')}</div>`;
+      let i = -1;
+      const txt = esc(step.text).replace(/\[\[(.+?)\]\]/g, () => { i++; const st = itemSt(step.id, i); const w = Math.max(6, Math.max(...gaps(step)[i].map(x => x.length)) + 3); return `<span class="gapw ${stCls(st)}"><sup>${i + 1}</sup><input class="gin" style="width:14ch" data-k="${step.id}:${i}" value="${esc(st.v || '')}" ${locked(st) ? 'disabled' : ''} autocomplete="off" autocapitalize="off" spellcheck="false"></span>`; });
+      h += `<div class="gaptext">${txt}</div>`;
+      const n = nItems(step); let tools = '';
+      for (let j = 0; j < n; j++) { const st = itemSt(step.id, j); if (st.st === 'bad' || (PROF && UI.key) || st.st === 'shown') tools += `<div class="gtool"><b>${j + 1}</b> ${itemTools(step, j)}${st.st === 'shown' ? ` <i>${esc(gaps(step)[j][0])}</i>` : ''}</div>`; }
+      if (tools) h += `<div class="gtools">${tools}</div>`;
+      h += checkBar(step);
+      break;
+    }
+    case 'order': {
+      const order = shuffle(step.items.map((x, i) => i), seed); const n = step.items.length;
+      h += `<ul class="olist">${order.map(i => { const st = itemSt(step.id, i); return `<li class="${stCls(st)}"><select class="sel" data-k="${step.id}:${i}" ${locked(st) ? 'disabled' : ''}><option value="">–</option>${Array.from({ length: n }, (x, j) => `<option ${String(st.v) === String(j + 1) ? 'selected' : ''}>${j + 1}</option>`).join('')}</select><span>${esc(step.items[i])}</span>${itemTools(step, i)}</li>`; }).join('')}</ul>`;
+      h += checkBar(step);
+      break;
+    }
+    case 'speak': {
+      const s = stu(); const c = s.card && s.card[step.id]; const idx = c ? c.i : -1;
+      h += `<div class="speak">${idx >= 0 ? `<div class="bigcard">${esc(step.cards[idx])}</div>` : `<div class="bigcard muted">Draw a card to start.</div>`}
+      <div class="row center"><button class="btn" data-act="draw" data-st="${step.id}">Draw a card</button><span class="muted sm">${c ? (c.used || []).length + ' of ' + step.cards.length + ' cards used' : ''}</span></div>
+      <p class="muted sm center">Speak in full sentences. Your teacher can give you coins for great answers.</p></div>`;
+      if (PROF) h += `<div class="tbox"><b>Listen for:</b> ${esc(step.listen || '')}<br><b>All cards:</b><ol>${step.cards.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>`;
+      break;
+    }
+    case 'write': {
+      const s = stu(); const w = (s.w && s.w[step.id]) || {}; const words = (w.text || '').trim().split(/\s+/).filter(Boolean).length;
+      h += `<ul class="check">${step.check.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+      <textarea class="wtext" data-keep="w-${step.id}" data-act-input="write" data-st="${step.id}" placeholder="Write your email here…" ${w.sent && !PROF ? 'disabled' : ''}>${esc(w.text || '')}</textarea>
+      <div class="row between"><span class="muted sm"><span id="wc">${words}</span> words (${step.min}–${step.max})</span>${w.sent ? `<span class="mk ok">Sent to your teacher ✓</span>${PROF ? ` <button class="mini" data-act="unsend" data-st="${step.id}">Let her edit again</button>` : ''}` : `<button class="btn" data-act="sendw" data-st="${step.id}">Send to my teacher</button>`}</div>`;
+      if (PROF) h += `<div class="tbox"><b>Your feedback</b> (she sees it under her text)<textarea class="wtext sm" data-keep="fb-${step.id}" data-act-input="fb" data-st="${step.id}" placeholder="Two stars and a wish…">${esc(w.fb || '')}</textarea></div>`;
+      else if (w.fb) h += `<div class="fb"><b>Teacher’s feedback</b><p>${esc(w.fb)}</p></div>`;
+      break;
+    }
+  }
+  if (nItems(step) && step.type !== 'gap' && step.type !== 'type' && step.type !== 'order') h += checkBar(step, true);
+  return h;
+}
+function findStep(id) { for (const s of ALLSETS()) for (const st of s.steps) if (st.id === id) return st; return null; }
+function renderChoose(set, step, items, seed) {
+  return `<ol class="clist">${items.map((it, i) => {
+    const st = itemSt(step.id, i); const opts = shuffle(it.o, seed + i);
+    return `<li class="${stCls(st)}"><p class="cq">${esc(it.q).replace(/___/g, '<span class="blank">___</span>')}</p><div class="opts">${opts.map(o => { const right = o === it.o[it.a]; let c = ''; if (st.v === o) c = st.st === 'ok' ? 'right' : (st.st === 'bad' ? 'wrong' : 'sel'); if (st.st === 'shown' && right) c = 'right'; return `<button class="opt ${c}" data-act="pick" data-st="${step.id}" data-i="${i}" data-v="${esc(o)}" ${locked(st) ? 'disabled' : ''}>${esc(o)}</button>`; }).join('')}</div><div class="tools">${itemTools(step, i)}</div></li>`;
+  }).join('')}</ol>`;
+}
+function checkBar(step, noCheck) {
+  const n = nItems(step); let done = 0; for (let i = 0; i < n; i++) { const s = itemSt(step.id, i); if (s.st === 'ok' || s.st === 'shown') done++; }
+  const c = UI.confirm === step.id;
+  return `<div class="checkbar">${noCheck ? '' : `<button class="btn" data-act="check" data-st="${step.id}" ${done === n ? 'disabled' : ''}>Check</button>`}<span class="muted sm">${done}/${n} done</span><span class="sp"></span>${done < n ? `<button class="btn ghost sm" data-act="showall" data-st="${step.id}">${c ? 'Sure? No coins for these. Click again' : 'Show answers'}</button>` : ''}</div>`;
+}
+function renderAudio(step) {
+  const playing = UI.playing === step.id; const done = nItems(step) && (() => { for (let i = 0; i < nItems(step); i++) { const s = itemSt(step.id, i); if (!(s.st === 'ok' || s.st === 'shown')) return false; } return true; })();
+  const showScript = PROF || (done && UI.script[step.id]);
+  return `<div class="audio"><button class="btn" data-act="play" data-st="${step.id}">${playing ? '■ Stop' : '▶ Listen'}</button><label class="sm"><input type="checkbox" data-act="slow" ${UI.slow ? 'checked' : ''}> slower</label>${!PROF && done ? `<button class="btn ghost sm" data-act="script" data-st="${step.id}">${UI.script[step.id] ? 'Hide' : 'Show'} script</button>` : ''}${!PROF && !done ? '<span class="muted sm">The script appears when you finish.</span>' : ''}
+  ${showScript ? `<div class="script">${PROF ? '<b>Script</b> (teacher only)' : ''}${step.audio.lines.map(l => `<p><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join('')}</div>` : ''}</div>`;
+}
+function play(step) {
+  speechSynthesis.cancel();
+  if (UI.playing === step.id) { UI.playing = null; render(); return; }
+  UI.playing = step.id; render();
+  const names = [...new Set(step.audio.lines.map(l => l[0]))];
+  let i = 0;
+  const next = () => {
+    if (UI.playing !== step.id) return;
+    if (i >= step.audio.lines.length) { UI.playing = null; render(); return; }
+    const [who, t] = step.audio.lines[i++]; const vi = names.indexOf(who);
+    speakWord(t, UI.slow ? .72 : .92, vi, vi === 0 ? 1.12 : .88, () => setTimeout(next, 350));
+  };
+  next();
+}
+
+function renderResults() {
+  const s = stu(); const all = stuStats(sid());
+  let h = `<section class="intro"><h1>Results</h1><p>First-try score = answers you got right the first time.</p></section>
+  <div class="stats"><div class="stat"><span>${COIN}</span><b>${coins()}</b><small>gold coins</small></div><div class="stat"><b>${all.fpct === null ? '–' : all.fpct + '%'}</b><small>first-try score</small></div><div class="stat"><b>${all.pct}%</b><small>review done</small></div></div><div class="card"><table class="tbl"><tr><th>Mission</th><th>Done</th><th>First try</th><th>Review again</th></tr>`;
+  const rows = set => {
+    const st = setStats(set); const weak = set.steps.filter(x => { const n = nItems(x); for (let i = 0; i < n; i++) if (itemSt(x.id, i).f === 0) return true; return false; }).map(x => x.t);
+    return `<tr><td>${esc(set.t)}</td><td>${st.done}/${st.n}</td><td>${st.tried ? Math.round(st.first / st.tried * 100) + '%' : '–'}</td><td class="sm">${weak.length ? esc(weak.join(' · ')) : (st.tried ? '<span class="ok">All good!</span>' : '')}</td></tr>`;
+  };
+  MISSIONS.forEach(m => h += rows(m));
+  const hw = myHomework(sid()).map(([k, x]) => findSet(x.set)).filter(x => x && nItems(x.steps[0]));
+  if (hw.length) { h += `<tr><th colspan="4">Homework</th></tr>`; [...new Set(hw)].forEach(x => h += rows(x)); }
+  return h + '</table></div>';
+}
+
+/* ================= TEACHER ================= */
+function renderTeacher() {
+  const studs = Object.entries(R.students || {}).filter(([k, v]) => v && v.name).sort((a, b) => a[1].name.localeCompare(b[1].name));
+  let h = `<header class="top"><div class="logo"><img class="li" src="${LOGO_I}" alt=""><div><img class="lw" src="${LOGO_W}" alt="Educa&amp;Cia"><small>${esc(APP.sub)} · Teacher</small></div></div>${UI.view === 'student' && stu() ? `<div class="coins">${COIN}<b>${coins()}</b></div>` : ''}</header>`;
+  h += `<nav class="tabs tt"><button class="tab ${UI.view === 'dash' ? 'on' : ''}" data-act="tview" data-v="dash">Students</button><button class="tab ${UI.view === 'hwm' ? 'on' : ''}" data-act="tview" data-v="hwm">Send homework</button><button class="tab ${UI.view === 'ctr' ? 'on' : ''}" data-act="tview" data-v="ctr">Class treasure</button><button class="tab ${UI.view === 'notes' ? 'on' : ''}" data-act="tview" data-v="notes">Teacher’s notes & key</button>${UI.view === 'student' && stu() ? `<button class="tab on">${esc(stu().name)}</button>` : ''}</nav>`;
+  if (UI.view === 'student' && stu()) {
+    const s = stu(); const online = Date.now() - (s.seen || 0) < 45000;
+    h += `<div class="tbar"><span class="dot ${online ? 'on' : ''}"></span><b>${esc(s.name)}</b>
+      <span class="grp"><span class="muted sm">Coins</span><button class="mini" data-act="give" data-n="1">+1</button><button class="mini" data-act="give" data-n="2">+2</button><button class="mini" data-act="give" data-n="3">+3</button><button class="mini ghost" data-act="give" data-n="-1">−1</button></span>
+      <label class="sm"><input type="checkbox" data-act="together" ${UI.together ? 'checked' : ''}> Move together</label>
+      <label class="sm"><input type="checkbox" data-act="key" ${UI.key ? 'checked' : ''}> Answer key</label>
+      <span class="grp"><input class="inp sm" data-keep="msg" placeholder="Message to ${esc(s.name)}…"><button class="mini" data-act="sendmsg">Send</button></span>
+      <button class="mini ghost" data-act="reset">${UI.confirm === 'reset' ? 'Click again to erase all her progress' : 'Start over'}</button></div>`;
+    h += tabs() + `<main class="wrap">${renderPos()}</main>`;
+    return h;
+  }
+  if (UI.view === 'hwm') return h + `<main class="wrap">${renderHwManager(studs)}</main>`;
+  if (UI.view === 'notes') return h + `<main class="wrap">${renderNotes()}</main>`;
+  if (UI.view === 'ctr') return h + `<main class="wrap">${renderCtr(studs)}</main>`;
+  // dashboard
+  h += `<main class="wrap"><section class="intro"><h1>Students</h1><p>Student link: <a href="${studentLink()}" target="_blank">${esc(studentLink())}</a> · Each student types her first name and does the review individually. Click a name to see her screen live.</p></section>`;
+  if (!studs.length) return h + `<div class="card muted">No students yet. When a student opens the link and types her name, she appears here.</div></main>`;
+  h += `<div class="card"><table class="tbl"><tr><th></th><th>Student</th><th>Coins</th><th>Gems</th><th>Now on</th><th>Review done</th><th>First try</th><th>Homework</th><th></th></tr>`;
+  studs.forEach(([id, s]) => {
+    const st = stuStats(id); const online = Date.now() - (s.seen || 0) < 45000;
+    const p = s.pos || { v: 'map' }; let now = { map: 'Missions', hw: 'Homework list', res: 'Results' }[p.v] || '';
+    if (p.v === 'm' || p.v === 'h') { const set = findSet(p.m); if (set) now = `${set.t} · step ${(p.s || 0) + 1}`; }
+    const hw = myHomework(id); const hwd = hw.filter(([k, x]) => hwDone(id, k, x)).length;
+    h += `<tr><td><span class="dot ${online ? 'on' : ''}"></span></td><td><button class="link b" data-act="opens" data-id="${id}">${esc(s.name)}</button></td><td>${COIN} ${s.coins || 0}</td><td>${gemsOf(s)}</td><td class="sm">${esc(now)}</td><td><span class="bar sm"><i style="width:${st.pct}%"></i></span> ${st.pct}%</td><td>${st.fpct === null ? '–' : st.fpct + '%'}</td><td>${hw.length ? hwd + '/' + hw.length : '–'}</td><td><button class="mini ghost" data-act="del" data-id="${id}">${UI.confirm === 'del' + id ? 'Click again to remove' : 'Remove'}</button></td></tr>`;
+  });
+  return h + `</table></div><p class="muted sm">Green dot = online now. Removing a student erases her coins and answers.</p>${livePanel(studs)}</main>`;
+}
+let STEPMAP = null;
+function stepInfo(id) {
+  if (!STEPMAP) { STEPMAP = {}; ALLSETS().forEach(set => set.steps.forEach((st, i) => STEPMAP[st.id] = { set, st, i })); }
+  return STEPMAP[id];
+}
+function ago(t) { const s = Math.max(0, Math.round((Date.now() - t) / 1000)); if (s < 60) return s + 's ago'; if (s < 3600) return Math.round(s / 60) + ' min ago'; if (s < 86400) return Math.round(s / 3600) + ' h ago'; return Math.round(s / 86400) + ' d ago'; }
+function shortAns(info, i, v) {
+  if (v === undefined || v === null || v === '') return '…';
+  if (info.st.type === 'sort') return info.st.cats[+v] || v;
+  if (info.st.type === 'order') return '#' + v + ' ' + String(info.st.items[i]).slice(0, 40);
+  return String(v);
+}
+function livePanel(studs) {
+  if (!studs.length) return '';
+  let h = `<h3 class="lh">Live overview</h3><p class="muted sm">What each student is doing right now and her latest answers. Updates automatically.</p><div class="live">`;
+  studs.forEach(([id, s]) => {
+    const online = Date.now() - (s.seen || 0) < 45000;
+    const p = s.pos || { v: 'map' }; let where = { map: 'Missions page', hw: 'Homework list', res: 'Results' }[p.v] || '', bar = '';
+    const save = UI.sel; UI.sel = id;
+    if (p.v === 'm' || p.v === 'h') { const set = findSet(p.m); if (set) { const st = set.steps[Math.min(p.s || 0, set.steps.length - 1)]; where = `<b>${esc(set.t)}</b> · step ${(p.s || 0) + 1}: ${esc(st.t)}`; const x = setStats(set); bar = `<span class="bar"><i style="width:${x.pct}%"></i></span><span class="mp">${x.done}/${x.n} answers in this ${p.v === 'h' ? 'homework' : 'mission'}</span>`; } }
+    UI.sel = save;
+    const ev = [];
+    Object.entries(s.a || {}).forEach(([stepId, items]) => { const info = stepInfo(stepId); if (!info || !items) return; Object.entries(items).forEach(([i, r]) => { if (r && r.t) ev.push({ t: r.t, info, i: +i, r }); }); });
+    Object.entries(s.w || {}).forEach(([stepId, w]) => { const info = stepInfo(stepId); if (info && w && w.sent) ev.push({ t: w.sent, info, w: true }); });
+    ev.sort((a, b) => b.t - a.t);
+    const rows = ev.slice(0, 6).map(e => {
+      if (e.w) return `<li><span class="mk ok">✉</span> sent her writing <span class="muted">· ${esc(e.info.set.t)}</span><span class="ago">${ago(e.t)}</span></li>`;
+      const st = e.r.st; const mk = st === 'ok' ? '<span class="mk ok">✓</span>' : st === 'bad' ? '<span class="mk bad">✗</span>' : st === 'shown' ? '<span class="mk sh">shown</span>' : st === 'retry' ? '<span class="mk rt">retry</span>' : '<span class="mk sh">typing</span>';
+      return `<li>${mk} <b>${esc(shortAns(e.info, e.i, e.r.v))}</b> <span class="muted">· ${esc(e.info.st.t)} #${e.i + 1}</span><span class="ago">${ago(e.t)}</span></li>`;
+    }).join('');
+    h += `<div class="lcard"><div class="row between" style="margin:0"><span><span class="dot ${online ? 'on' : ''}"></span> <b>${esc(s.name)}</b> <span class="muted sm">${COIN} ${s.coins || 0}</span></span><button class="mini" data-act="opens" data-id="${id}">Watch her screen</button></div><p class="sm" style="margin:8px 0 4px">${where}</p>${bar}<ul class="feed">${rows || '<li class="muted">No answers yet.</li>'}</ul></div>`;
+  });
+  return h + '</div>';
+}
+function renderCtr(studs) {
+  let h = `<section class="intro"><h1>Class treasure</h1><p>Students see this map in their Treasure tab. Write the reward for each island (students see it).</p></section>` + renderClassMap();
+  const T = classTotals();
+  h += `<div class="card form">${ISLANDS.map((n, i) => `<label class="lbl">${i + 1}. ${n} – ${T.isl[i]} gems</label><input class="inp w" data-rw="${i}" data-keep="rw${i}" value="${esc((R.cfg && R.cfg.rewards && R.cfg.rewards[i]) || '')}" placeholder="A surprise from the teacher!">`).join('')}<div class="row"><button class="btn" data-act="saverw">Save rewards</button><span class="muted sm">The islands grow with the number of students (${T.crew.length} now).</span></div></div>`;
+  h += `<div class="card"><table class="tbl"><tr><th>Student</th><th>Gems</th><th>Shiny</th><th>Coins</th><th>Badges</th></tr>${studs.map(([id, s]) => `<tr><td>${esc(s.name)}</td><td>${gemsOf(s)}</td><td>${shinyOf(s)}</td><td>${s.coins || 0}</td><td>${badgesOf(id).filter(b => b.ok).map(b => badgeSvg(b, 20)).join('')}</td></tr>`).join('')}</table></div>`;
+  return h;
+}
+function studentLink() { return location.origin + location.pathname + (SALA !== APP.sala ? '?sala=' + SALA : ''); }
+function renderHwManager(studs) {
+  const F = UI.hwf; const so = (v, cur) => v === cur ? 'selected' : '';
+  let h = `<section class="intro"><h1>Send homework</h1><p>Students see it in their <b>Homework</b> tab on the same link.</p></section><div class="card form">
+  <label class="lbl">Activity</label><select class="sel w" id="hwset" data-f="set">${HOMEWORK.map(x => `<option value="${x.id}" ${so(x.id, F.set)}>${esc(x.t)} – ${esc(x.sub)}</option>`).join('')}<option value="custom" ${so('custom', F.set)}>Custom task (write your own)</option></select>
+  <div id="hwcustom" class="${F.set === 'custom' ? '' : 'hide'}"><label class="lbl">Task title</label><input class="inp w" id="hwtitle" data-f="title" data-keep="hwtitle" value="${esc(F.title)}" placeholder="e.g. Workbook page 14, exercises 2 and 3"></div>
+  <label class="lbl">Send to</label><select class="sel w" id="hwto" data-f="to"><option value="all">All students</option>${studs.map(([id, s]) => `<option value="${id}" ${so(id, F.to)}>${esc(s.name)}</option>`).join('')}</select>
+  <label class="lbl">Note (optional)</label><input class="inp w" id="hwnote" data-f="note" data-keep="hwnote" value="${esc(F.note)}" placeholder="e.g. Do it before Thursday’s class">
+  <label class="lbl">Due date (optional)</label><input class="inp" type="date" id="hwdue" data-f="due" value="${esc(F.due)}">
+  <div class="row"><button class="btn" data-act="sendhw">Send homework</button><button class="btn ghost" data-act="sendpack">Send the whole pack (${HOMEWORK.length} activities, in order, ending with the Final review)</button></div></div>`;
+  const list = Object.entries(R.hw || {}).sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0));
+  const dups = dupKeys();
+  h += `<div class="row between"><h3>Sent (${list.length})</h3>${list.length ? `<button class="mini ghost" data-act="delallhw">${UI.confirm === 'allhw' ? 'Click again to delete ALL sent homework' : 'Delete all sent'}</button>` : ''}</div>`;
+  if (dups.length) h += `<div class="card dupbox"><b>${dups.length} repeated homework found.</b> The same activity was sent more than once to the same students. Removing the repeated ones keeps the first one you sent, and <u>students don’t lose any answers or coins</u>.<div class="row"><button class="btn" data-act="deldups">${UI.confirm === 'dups' ? 'Click again to confirm' : 'Remove repeated (' + dups.length + ')'}</button></div></div>`;
+  if (!list.length) h += `<div class="card muted">Nothing sent yet.</div>`;
+  list.forEach(([k, x]) => {
+    const isDup = dups.includes(k);
+    const set = x.set === 'custom' ? null : findSet(x.set);
+    const targets = x.to === 'all' ? studs : studs.filter(([id]) => id === x.to);
+    h += `<div class="card hwrow ${isDup ? 'dup' : ''}"><div class="row between"><div>${isDup ? '<span class="duptag">Repeated</span> ' : ''}<b>${esc(set ? set.t : (x.title || 'Custom task'))}</b> <span class="muted sm">→ ${x.to === 'all' ? 'all students' : esc((R.students[x.to] || {}).name || x.to)}${x.due ? ' · due ' + esc(fmtDate(x.due)) : ''}</span>${x.note ? `<div class="sm">${esc(x.note)}</div>` : ''}</div><button class="mini ghost" data-act="delhw" data-k="${k}">${UI.confirm === 'hw' + k ? 'Click again to delete' : 'Delete'}</button></div>
+    <div class="chips">${targets.map(([id, s]) => { const d = hwDone(id, k, x); let extra = ''; if (set) { const save = UI.sel; UI.sel = id; const st = setStats(set); UI.sel = save; extra = st.n ? ` ${st.done}/${st.n}` : ''; } return `<button class="chip ${d ? 'on' : ''}" data-act="openhw" data-id="${id}" data-m="${set ? set.id : ''}">${esc(s.name)}${extra}${d ? ' ✓' : ''}</button>`; }).join('')}</div></div>`;
+  });
+  return h;
+}
+function dupKeys() {
+  // a homework is repeated when the same activity already reached the same student(s) in an earlier send
+  const list = Object.entries(R.hw || {}).filter(([k, x]) => x).sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0));
+  const seen = {}, out = [];
+  list.forEach(([k, x]) => {
+    const act = x.set === 'custom' ? 'custom:' + (x.title || '').trim().toLowerCase() : x.set;
+    const all = seen[act + '|all'];
+    if (all || seen[act + '|' + x.to]) { out.push(k); return; }
+    seen[act + '|' + x.to] = 1;
+  });
+  return out;
+}
+function renderNotes() {
+  let h = `<div class="card notes">${NOTES}</div><div class="card notes"><h3>Answer key</h3>`;
+  const keyOf = st => {
+    const n = nItems(st);
+    if (st.type === 'words') return '<span class="muted">Vocabulary presentation.</span>';
+    if (st.type === 'speak') return `<span class="muted">Speaking. Listen for: ${esc(st.listen)}</span>`;
+    if (st.type === 'write') return `<span class="muted">Writing (${st.min}–${st.max} words). Checklist: ${esc(st.check.join(' · '))}</span>`;
+    let out = '<ol>';
+    for (let i = 0; i < n; i++) out += `<li>${st.type === 'order' ? esc(st.items[i]) : esc(keyText(st, i))}</li>`;
+    return out + '</ol>' + (st.type === 'order' ? '<span class="muted sm">(correct order)</span>' : '');
+  };
+  ALLSETS().forEach(set => {
+    h += `<h4>${set.kind === 'h' ? 'Homework' : 'Mission'} · ${esc(set.t)}</h4>`;
+    set.steps.forEach((st, i) => { h += `<div class="krow"><b>${i + 1}. ${esc(st.t)}</b>${keyOf(st)}${st.audio ? `<details><summary>Audio script</summary>${st.audio.lines.map(l => `<p><b>${esc(l[0])}:</b> ${esc(l[1])}</p>`).join('')}</details>` : ''}</div>`; });
+  });
+  return h + '</div>';
+}
+
+/* ================= EVENTS ================= */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b || b.tagName === 'INPUT' && b.type !== 'checkbox') return;
+  const a = b.dataset.act; const d = b.dataset;
+  if (!['showall', 'reset', 'del', 'delhw', 'deldups', 'delallhw'].includes(a)) UI.confirm = null;
+  const p = pos();
+  const curSet = () => findSet(p.m);
+  const stepById = id => findStep(id);
+  switch (a) {
+    case 'login': { const v = $('#nm').value.trim(); if (!v) return; const id = slug(v.split(/\s+/)[0]) || slug(v); if (!id) return; localStorage.setItem('t6_me_' + SALA, id); localStorage.setItem('t6_nm_' + SALA, v.split(/\s+/)[0]); ME = id; startStudent(); render(); break; }
+    case 'tab': go({ v: d.v }); break;
+    case 'open': go({ v: d.kind === 'h' ? 'h' : 'm', m: d.m, s: 0 }); break;
+    case 'step': { const set = curSet(); const s = +d.s; if (!set || s < 0 || s >= set.steps.length) return; go({ v: p.v, m: p.m, s }); break; }
+    case 'word': { speechSynthesis.cancel(); speakWord(d.say); break; }
+    case 'wask': UI.words[d.k] = 'ask'; render(); break;
+    case 'wguess': UI.words[d.k] = d.ok === '1' ? 'right' : 'wrong'; render(); break;
+    case 'pick': { const set = curSet(); const step = stepById(d.st); const i = +d.i; const st = itemSt(step.id, i); if (locked(st)) return; evaluate(set, step, i, d.v); render(); break; }
+    case 'check': { checkStep(curSet(), stepById(d.st)); render(); break; }
+    case 'retry': retry(stepById(d.st), +d.i, false); render(); break;
+    case 'free': retry(stepById(d.st), +d.i, true); render(); break;
+    case 'show': showAns(stepById(d.st), +d.i); render(); break;
+    case 'showall': if (UI.confirm === d.st) { UI.confirm = null; showAll(stepById(d.st)); } else UI.confirm = d.st; render(); break;
+    case 'play': play(stepById(d.st)); break;
+    case 'slow': UI.slow = b.checked; break;
+    case 'script': UI.script[d.st] = !UI.script[d.st]; render(); break;
+    case 'draw': { const step = stepById(d.st); const s = stu(); const c = (s.card && s.card[step.id]) || { i: -1, used: [] }; let used = (c.used || []).slice(); if (used.length >= step.cards.length) used = []; const left = step.cards.map((x, i) => i).filter(i => !used.includes(i)); const i = left[Math.floor(Math.random() * left.length)]; used.push(i); put(P(`card/${step.id}`), { i, used }); render(); break; }
+    case 'sendw': { const step = stepById(d.st); const ta = document.querySelector(`[data-keep="w-${step.id}"]`); const text = ta ? ta.value : ''; const n = text.trim().split(/\s+/).filter(Boolean).length; if (n < 20) { toast('Write your email first.'); return; } patch(P(`w/${step.id}`), { text, sent: Date.now() }); if (!(stu().gems && stu().gems[step.id] !== undefined)) { put(P(`gems/${step.id}`), 1); setTimeout(() => gemPop(gemOf(findSet(pos().m)), false, ''), 300); } toast('Sent! Your teacher will read it and give you feedback.'); render(); break; }
+    case 'unsend': patch(P(`w/${d.st}`), { sent: null }); render(); break;
+    case 'msgok': localStorage.setItem('t6_msg_' + SALA + ME, d.ts); render(); break;
+    case 'hwdone': { const s = stu(); const cur = s.hwdone && s.hwdone[d.k]; put(P(`hwdone/${d.k}`), cur ? null : 1); render(); break; }
+    // teacher
+    case 'tview': UI.view = d.v; render(); break;
+    case 'opens': UI.sel = d.id; UI.view = 'student'; UI.local = { v: 'map' }; render(); window.scrollTo(0, 0); break;
+    case 'openhw': UI.sel = d.id; UI.view = 'student'; if (d.m) { if (UI.together) put(P('pos'), { v: 'h', m: d.m, s: 0 }); else UI.local = { v: 'h', m: d.m, s: 0 }; } render(); break;
+    case 'give': addCoins(+d.n); render(); break;
+    case 'together': UI.together = b.checked; if (!UI.together) UI.local = JSON.parse(JSON.stringify((stu() && stu().pos) || { v: 'map' })); render(); break;
+    case 'key': UI.key = b.checked; render(); break;
+    case 'sendmsg': { const el = document.querySelector('[data-keep="msg"]'); const t = el.value.trim(); if (!t) return; put(P('msg'), { t, ts: Date.now() }); el.value = ''; toast('Message sent.'); break; }
+    case 'reset': if (UI.confirm === 'reset') { UI.confirm = null; const s = stu(); put(`students/${sid()}`, { name: s.name, coins: START_COINS, joined: s.joined || Date.now(), seen: s.seen || 0, pos: { v: 'map' } }); } else UI.confirm = 'reset'; render(); break;
+    case 'del': if (UI.confirm === 'del' + d.id) { UI.confirm = null; put(`students/${d.id}`, null); } else UI.confirm = 'del' + d.id; render(); break;
+    case 'sendhw': {
+      const F = UI.hwf; const set = F.set, to = F.to, note = F.note.trim(), due = F.due, title = set === 'custom' ? F.title : '';
+      if (set === 'custom' && !title.trim()) { toast('Write the task title.'); return; }
+      const k = 'hw' + Date.now().toString(36);
+      put(`hw/${k}`, { set, to, note, due, title: title.trim(), ts: Date.now() });
+      F.note = ''; F.title = '';
+      toast('Homework sent.'); render(); break;
+    }
+    case 'sendpack': {
+      const F = UI.hwf; const t0 = Date.now();
+      HOMEWORK.forEach((x, n) => put(`hw/hw${(t0 + n).toString(36)}`, { set: x.id, to: F.to, note: x.final ? (F.note.trim() || 'Do this last, before the exam.') : F.note.trim(), due: F.due, title: '', ts: t0 + n }));
+      toast('Homework pack sent.'); render(); break;
+    }
+    case 'deldups': if (UI.confirm === 'dups') { UI.confirm = null; const d = dupKeys(); d.forEach(k => put(`hw/${k}`, null)); toast(d.length + ' repeated homework removed.'); } else UI.confirm = 'dups'; render(); break;
+    case 'delallhw': if (UI.confirm === 'allhw') { UI.confirm = null; put('hw', null); toast('All sent homework deleted.'); } else UI.confirm = 'allhw'; render(); break;
+    case 'saverw': { const r = {}; document.querySelectorAll('[data-rw]').forEach(el => { r[el.dataset.rw] = el.value.trim(); }); put('cfg/rewards', r); toast('Rewards saved.'); render(); break; }
+    case 'delhw': if (UI.confirm === 'hw' + d.k) { UI.confirm = null; put(`hw/${d.k}`, null); } else UI.confirm = 'hw' + d.k; render(); break;
+  }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.f) { UI.hwf[t.dataset.f] = t.value; if (t.id === 'hwset') { const c = $('#hwcustom'); if (c) c.classList.toggle('hide', t.value !== 'custom'); } }
+  if (t.matches('select[data-k]')) { const [stepId, i] = t.dataset.k.split(':'); const cur = itemSt(stepId, i); put(P(`a/${stepId}/${i}`), Object.assign({}, cur, { v: t.value, t: Date.now() })); }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.matches('input[data-k]')) onType(t);
+  if (t.dataset.f) UI.hwf[t.dataset.f] = t.value;
+  if (t.dataset.actInput === 'write') { const n = t.value.trim().split(/\s+/).filter(Boolean).length; const wc = $('#wc'); if (wc) wc.textContent = n; clearTimeout(typeT.w); typeT.w = setTimeout(() => patch(P(`w/${t.dataset.st}`), { text: t.value }), 500); }
+  if (t.dataset.actInput === 'fb') { clearTimeout(typeT.fb); typeT.fb = setTimeout(() => patch(P(`w/${t.dataset.st}`), { fb: t.value }), 500); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const t = e.target;
+  if (t.id === 'nm') { $('[data-act="login"]').click(); return; }
+  if (t.matches('input[data-k]')) { e.preventDefault(); const stepId = t.dataset.k.split(':')[0]; const btn = document.querySelector(`[data-act="check"][data-st="${stepId}"]`); if (btn) btn.click(); }
+  if (t.dataset.keep === 'msg') $('[data-act="sendmsg"]').click();
+});
+
+/* ================= START ================= */
+function startStudent() {
+  listen('', () => {
+    if (!stu()) { const nm = localStorage.getItem('t6_nm_' + SALA) || ME; put(`students/${ME}`, { name: nm.charAt(0).toUpperCase() + nm.slice(1), coins: START_COINS, joined: Date.now(), seen: Date.now(), pos: { v: 'map' } }); }
+  });
+  const beat = () => { if (stu()) put(P('seen'), Date.now()); };
+  setTimeout(beat, 1500); setInterval(beat, 20000);
+}
+if (PROF) { listen(''); setInterval(() => { if (UI.view === 'dash') schedule(); }, 5000); }
+else if (ME) startStudent();
+render();
+if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => { };
+</script></body></html>
