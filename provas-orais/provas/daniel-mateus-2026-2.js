@@ -48,14 +48,13 @@ EXAMS.push({
     fonte: 'esl-lounge.com · My Favourite Season',
     video: 'https://drive.google.com/file/d/1LlLf_AOQvHjQvygtM7-qNDXBHMhMnAbb/view',
     instrucao: 'Listen to Anna talk about her favorite season. Choose the correct answer.',
-    /* gabarito ainda não informado: a professora marca Certo/Errado em cada questão */
     itens: [
-      { q: "What is Anna's favorite season?", op: ['Summer', 'Spring', 'Winter', 'Autumn'] },
-      { q: 'Why does she like that season?', op: ['Because she can play in the snow', 'Because the weather is warm and the flowers bloom', 'Because she can go to the beach every day', "Because it's her birthday"] },
-      { q: 'What does she say about the weather in her favorite season?', op: ['It is very cold', 'It rains every day', "It's warm and sometimes windy", 'It snows a lot'] },
-      { q: 'What does she usually do during her favorite season?', op: ['Stay inside and watch movies', 'Visit her grandparents', 'Build a snowman', 'Go jogging in the park'] },
-      { q: 'How often does she go outside in this season?', op: ['Never', 'Sometimes', 'Often', 'Always'] },
-      { q: 'What is she doing right now in the audio?', op: ['Talking about her favorite season', 'Watching TV', 'Playing outside', 'Cooking lunch'] }
+      { q: "What is Anna's favorite season?", op: ['Summer', 'Spring', 'Winter', 'Autumn'], c: 1 },
+      { q: 'Why does she like that season?', op: ['Because she can play in the snow', 'Because the weather is warm and the flowers bloom', 'Because she can go to the beach every day', "Because it's her birthday"], c: 1 },
+      { q: 'What does she say about the weather in her favorite season?', op: ['It is very cold', 'It rains every day', "It's warm and sometimes windy", 'It snows a lot'], c: 2 },
+      { q: 'What does she usually do during her favorite season?', op: ['Stay inside and watch movies', 'Visit her grandparents', 'Build a snowman', 'Go jogging in the park'], c: 3 },
+      { q: 'How often does she go outside in this season?', op: ['Never', 'Sometimes', 'Often', 'Always'], c: 2 },
+      { q: 'What is she doing right now in the audio?', op: ['Talking about her favorite season', 'Watching TV', 'Playing outside', 'Cooking lunch'], c: 0 }
     ]
   }
 });
