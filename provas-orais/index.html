@@ -112,6 +112,13 @@ details.cod summary::-webkit-details-marker{display:none}details.cod summary:aft
 .vctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#f1f7ea;border-radius:12px;padding:10px 12px;margin:0 0 10px}
 .bank{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;border:1.5px solid var(--p);border-radius:12px;padding:8px 12px;margin:0 0 12px;font-weight:700}.bank span:not(:last-child):after{content:' ·';color:var(--mut);font-weight:400}
 .gapl{display:flex;gap:10px;align-items:baseline;margin:8px 0;font-size:16px}.gapl b{color:var(--cw)}.gapl select{width:auto;display:inline-block;margin:0 6px;padding:6px 8px;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:10px 0}
+.cardx{border:1.5px solid #d9cfe8;border-radius:16px;padding:14px 16px;background:#fff;text-align:left;font-family:inherit;color:var(--ink);font-size:15px;cursor:pointer}
+.cardx h3{margin:0 0 6px;font-size:17px;color:var(--p)}.cardx .fr{font-style:italic;color:var(--mut);margin-top:6px}.cardx.sel{border-color:var(--p);box-shadow:0 0 0 3px #e6ddf2}.cardx.dim{opacity:.4}
+.tmr{font-size:44px;font-weight:700;color:var(--p);text-align:center;margin:10px 0 0}.tmr small{display:block;font-size:14px;font-weight:600;color:var(--mut);letter-spacing:1px;text-transform:uppercase}
+.c-spk{color:#7a4fb0}.c-sp{color:#c9504b}
+.ord{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ord button{border:1.5px solid #d9cfe8;background:#fff;border-radius:10px;padding:8px 12px;font-size:16px;font-family:inherit;color:var(--ink)}.ord button:disabled{opacity:.3}
+.built{min-height:46px;border:1.5px dashed var(--cw);border-radius:12px;padding:10px 12px;font-size:17px;font-weight:600;margin:6px 0}
 .aud{display:flex;align-items:center;gap:14px;background:#f1f7ea;border-radius:16px;padding:18px 20px;margin:0 0 14px}.aud .ic{width:46px;height:46px;border-radius:50%;background:var(--cw);flex:none;display:flex;align-items:center;justify-content:center}.aud .ic:before{content:'';border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}.aud.on .ic:before{border:0;width:14px;height:16px;border-left:5px solid #fff;border-right:5px solid #fff;margin:0;box-sizing:border-box}.aud b{display:block}.aud audio{width:100%}
 .vid{position:relative;width:100%;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;margin:0 0 14px}.vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
@@ -127,6 +134,9 @@ details.cod summary::-webkit-details-marker{display:none}details.cod summary:aft
 <script src="provas/kids8-2026-2.js"></script>
 <script src="provas/kids7-2026-2.js"></script>
 <script src="provas/teens6-2026-2.js"></script>
+<script src="provas/isadora-2026-2.js"></script>
+<script src="provas/helena-2026-2.js"></script>
+<script src="provas/daniel-mateus-2026-2.js"></script>
 
 <script>
 /* ================= CONFIG ================= */
@@ -182,10 +192,21 @@ function videoSrc(u) {
   if (/\.(mp4|webm|ogg|mov|m4v)(\?|$)/i.test(u)) return u;
   return null; // YouTube: sem controle pela professora
 }
+function ytId(u) { const m = (u || '').match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{6,})/); return m ? m[1] : null; }
+function loadYT() { return new Promise(res => { if (window.YT && YT.Player) return res(); const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { if (prev) prev(); res(); }; if (!document.getElementById('ytapi')) { const sc = document.createElement('script'); sc.id = 'ytapi'; sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc); } }); }
 const cleanW = w => w.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, '');
 function readWords(R) { const rw = R.rw || {}; return Object.keys(rw).sort((a, b) => { const [p1, w1] = a.split('-').map(Number), [p2, w2] = b.split('-').map(Number); return p1 - p2 || w1 - w2; }).map(k => rw[k]).filter((w, i, a) => a.indexOf(w) === i); }
 const mmss = n => { n = Math.max(0, Math.round(n)); return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`; };
 function awayInfo(aw, now) { aw = aw || {}; const cur = aw.s ? (now - aw.s) / 1000 : 0; return { n: (aw.n || 0) + (aw.s ? 1 : 0), total: (aw.t || 0) / 1000 + cur, cur, out: !!aw.s }; }
+function tmText(tm) { if (!tm) return ''; const left = Math.max(0, (tm.end - Date.now()) / 1000); return left > 0 ? `${tm.ph === 'prep' ? 'Preparation time' : 'Speaking time'}|${mmss(Math.ceil(left))}` : `${tm.ph === 'prep' ? 'Preparation' : 'Speaking'} time is over|0:00`; }
+function tmTick() {
+  clearInterval(tmTick.t);
+  const upd = () => {
+    const tt = $('#tmt'); if (tt) { const x = tmText(LIVE.v && LIVE.v.tm); tt.textContent = x ? x.replace('Preparation time is over', 'Preparação acabou').replace('Speaking time is over', 'Fala acabou').replace('Preparation time', 'Preparação').replace('Speaking time', 'Fala').replace('|', ' · ') : ''; }
+    const st = $('#stmr'); if (st) { const x = tmText(SL.v && SL.v.tm); st.innerHTML = x ? `<small>${x.split('|')[0]}</small>${x.split('|')[1]}` : ''; }
+  };
+  upd(); tmTick.t = setInterval(upd, 500);
+}
 function newCode() { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; let s = ''; for (let i = 0; i < 5; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
 
 /* ================= FIREBASE (REST + SSE) ================= */
@@ -228,6 +249,7 @@ const VAL = { ok: 1, half: .5, no: 0, skip: 0 };
 function finalMark(R, key) { const m2 = (R.m2 || {})[key]; if (m2) return m2; return (R.m || {})[key] || ''; }
 function calc(E, R) {
   const m = R.m || {};
+  const nS = E.spelling ? E.spelling.palavras.length : 0;
   const nQ = E.perguntas.length, nR = E.reading ? E.reading.perguntas.length : 0, L = E.listening, nW = L ? L.itens.reduce((a, it) => a + (it.gaps ? it.gaps.length : 1), 0) : 0;
   let q = { ok: 0, half: 0, no: 0, skip: 0, pend: 0, pts: 0 };
   for (let i = 0; i < nQ; i++) { const v = finalMark(R, 'q' + i); if (!v) q.pend++; else { q[v]++; q.pts += VAL[v]; } }
@@ -235,18 +257,22 @@ function calc(E, R) {
   for (let i = 0; i < nR; i++) { const v = m['r' + i]; if (!v) r.pend++; else { r[v]++; r.pts += VAL[v]; } }
   let w = { ok: 0, pend: 0, pts: 0 };
   if (L) L.itens.forEach((it, i) => {
-    if (it.op) { const a = (R.w || {})[i]; if (a === undefined || a === null || a === '') w.pend++; else if (+a === it.c) { w.ok++; w.pts++; } }
+    if (it.op && (it.c === undefined || it.c === null)) { const v = m['w' + i]; if (!v) w.pend++; else { w.pts += VAL[v]; if (v === 'ok') w.ok++; } }
+    else if (it.op) { const a = (R.w || {})[i]; if (a === undefined || a === null || a === '') w.pend++; else if (+a === it.c) { w.ok++; w.pts++; } }
+    else if (it.parts) { const a = (R.w || {})[i]; if (!a) w.pend++; else if (String(a) === it.ans.join(',')) { w.ok++; w.pts++; } }
     else if (it.gaps) { const a = (R.w || {})[i] || {}; it.gaps.forEach((g, j) => { const v = a[j]; if (!v) w.pend++; else if (normA(v) === normA(it.ans[j])) { w.ok++; w.pts++; } }); }
     else { const v = m['w' + i]; if (!v) w.pend++; else { w.pts += VAL[v]; if (v === 'ok') w.ok++; } }
   });
-  const total = nQ + nR + nW, pts = q.pts + r.pts + w.pts;
+  let sp = { ok: 0, half: 0, no: 0, pend: 0, pts: 0 };
+  for (let i = 0; i < nS; i++) { const v = m['s' + i]; if (!v) sp.pend++; else { sp[v]++; sp.pts += VAL[v]; } }
+  const total = nQ + nR + nW + nS, pts = q.pts + r.pts + w.pts + sp.pts;
   const itens = total ? pts / total * 100 : 0;
   const cv = Object.values(R.c || {}).filter(x => x !== null && x !== undefined);
   const crit = cv.length ? cv.reduce((a, b) => a + b, 0) / cv.length : 0;
   const final = Math.round((itens * PESO_ITENS + crit * PESO_CRIT) * 10) / 10;
   const help = Object.keys(R.h || {}).filter(k => R.h[k]).length;
   const retried = (R.retry || []).length;
-  return { nQ, nR, nW, q, r, w, total, pts, itens, crit, critN: cv.length, final, help, retried };
+  return { nQ, nR, nW, nS, sp, q, r, w, total, pts, itens, crit, critN: cv.length, final, help, retried };
 }
 
 /* ================= FEEDBACK (rascunho automático) ================= */
@@ -266,6 +292,7 @@ function draftFeedback(E, R) {
   const rws = readWords(R);
   if (E.reading && rws.length) p.push(`Na leitura em voz alta, precisa praticar a pronúncia de: ${rws.join(', ')}.`);
   if (E.reading) p.push(`Na leitura do texto "${E.reading.titulo}", respondeu corretamente a ${s.r.ok} de ${s.nR} perguntas de compreensão${s.r.half ? ` (e parcialmente a ${s.r.half})` : ''}.`);
+  if (E.spelling) p.push(`No spelling bee, soletrou corretamente ${s.sp.ok} de ${s.nS} palavras.`);
   if (E.listening) p.push(`No ${E.listening.tipo.toLowerCase()}, acertou ${s.w.ok} de ${s.nW} questões.`);
   const c = R.c || {};
   const fortes = CRITERIOS.filter((t, i) => c[i] >= 75).map(t => t.charAt(0).toLowerCase() + t.slice(1));
@@ -384,7 +411,9 @@ function buildSteps() {
   E.perguntas.forEach((q, i) => s.push({ k: 'q', i, t: `Pergunta ${i + 1}`, sec: 'q' }));
   (R.retry || []).forEach(i => s.push({ k: 'retry', i, t: `Nova tentativa · ${i + 1}`, sec: 'q' }));
   if (E.picture) s.push({ k: 'pic', t: 'Picture', sec: 'pic' });
+  if (E.speaking) s.push({ k: 'spk', t: 'Independent speaking', sec: 'spk' });
   if (E.reading) { s.push({ k: 'read', t: 'Reading · leitura', sec: 'read' }); E.reading.perguntas.forEach((q, i) => s.push({ k: 'rq', i, t: `Reading · pergunta ${i + 1}`, sec: 'read' })); }
+  if (E.spelling) E.spelling.palavras.forEach((w, i) => s.push({ k: 'sp', i, t: `Spelling · ${i + 1}`, sec: 'sp' }));
   if (E.listening) s.push({ k: 'watch', t: E.listening.tipo, sec: 'w' });
   s.push({ k: 'end', t: 'Encerrar para o aluno' });
   s.push({ k: 'crit', t: 'Critérios', sec: 'crit' });
@@ -419,6 +448,7 @@ function onLive() {
   const aw = LIVE.v.aw || {}; if ((aw.n || 0) !== ((R.aw || {}).n || 0) || (aw.t || 0) !== ((R.aw || {}).t || 0)) setR('aw', { n: aw.n || 0, t: aw.t || 0 });
   renderSide();
   if (STEPS[R.step] && STEPS[R.step].k === 'watch') renderMainWatchLive();
+  if (STEPS[R.step] && STEPS[R.step].k === 'spk' && LIVE.v.card !== onLive.lastCard) { onLive.lastCard = LIVE.v.card; renderMain(); }
 }
 function cur() { return STEPS[Math.min(R.step || 0, STEPS.length - 1)]; }
 function studentViewFor(st) {
@@ -449,7 +479,8 @@ function stepMark(st) {
   if (st.k === 'q') return R.m['q' + st.i] || '';
   if (st.k === 'retry') return R.m2['q' + st.i] || '';
   if (st.k === 'rq') return R.m['r' + st.i] || '';
-  if (st.k === 'watch') return E.listening.itens.every((it, i) => it.op ? (R.w[i] !== undefined && R.w[i] !== '') : it.gaps ? it.gaps.every((g, j) => (R.w[i] || {})[j]) : R.m['w' + i]) ? 'vis' : '';
+  if (st.k === 'sp') return R.m['s' + st.i] || '';
+  if (st.k === 'watch') return E.listening.itens.every((it, i) => (it.op && (it.c === undefined || it.c === null)) ? R.m['w' + i] : it.op || it.parts ? (R.w[i] !== undefined && R.w[i] !== '') : it.gaps ? it.gaps.every((g, j) => (R.w[i] || {})[j]) : R.m['w' + i]) ? 'vis' : '';
   if (st.k === 'crit') return Object.keys(R.c).length === CRITERIOS.length ? 'vis' : '';
   if (st.k === 'report') return R.status === 'aprovado' ? 'ok' : R.status === 'rascunho' ? 'vis' : '';
   return '';
@@ -481,15 +512,16 @@ function renderSide() {
     stl.onscroll = () => { stepsScroll = stl.scrollTop; };
   }
 }
-function marksHtml(sel, skip) {
+function marksHtml(sel, skip, two) {
   const b = (k, t, sub) => `<button class="mk ${k} ${sel === k ? 'sel' : ''}" data-mk="${k}">${t}<small>${sub}</small></button>`;
+  if (two) return `<div class="marks" style="grid-template-columns:1fr 1fr">${b('ok', 'Certo', 'vale 1')}${b('no', 'Errado', 'vale 0')}</div>`;
   return `<div class="marks ${skip ? '' : 'three'}">${b('ok', 'Certo', 'vale 1')}${b('half', 'Mais ou menos', 'vale 0,5')}${b('no', 'Errado', 'vale 0')}${skip ? b('skip', 'Pular', 'volta no final') : ''}</div>`;
 }
 function noteHtml(key, label) { return `<label class="lb">${label || 'Anotações'}</label><textarea data-note="${key}" placeholder="Erros, pronúncia, observações…">${esc(R.n[key] || '')}</textarea>`; }
-function noteKey(st) { return st.k === 'q' || st.k === 'retry' ? 'q' + st.i : st.k === 'rq' ? 'r' + st.i : st.k === 'pic' ? 'pic' : st.k === 'read' ? 'read' : st.k === 'watch' ? 'w' : null; }
+function noteKey(st) { return st.k === 'q' || st.k === 'retry' ? 'q' + st.i : st.k === 'rq' ? 'r' + st.i : st.k === 'sp' ? 's' + st.i : st.k === 'spk' ? 'spk' : st.k === 'pic' ? 'pic' : st.k === 'read' ? 'read' : st.k === 'watch' ? 'w' : null; }
 function renderNotes() {
   const el = $('#notes'); if (!el) return; const st = cur(), k = noteKey(st);
-  const lab = st.k === 'read' ? 'Pronúncia e entonação' : st.k === 'pic' ? 'Anotações sobre a descrição' : k ? `Anotações · ${st.t}` : '';
+  const lab = st.k === 'sp' ? 'O que o aluno disse' : st.k === 'read' ? 'Pronúncia e entonação' : st.k === 'pic' ? 'Anotações sobre a descrição' : k ? `Anotações · ${st.t}` : '';
   el.innerHTML = `<div class="card">${k ? `<label class="lb" style="margin-top:0">${esc(lab)}</label><textarea data-note="${k}" placeholder="Erros, pronúncia, observações…">${esc(R.n[k] || '')}</textarea>` : ''}
     <label class="lb" ${k ? '' : 'style="margin-top:0"'}>Observações gerais</label><textarea class="g" data-note="geral" placeholder="Entram no fim do feedback">${esc(R.n.geral || '')}</textarea>
     <div class="tiny">Tudo é salvo automaticamente.</div></div>`;
@@ -548,10 +580,24 @@ function renderMain() {
       <div class="qbig">${esc(it[0])}</div>${it[1] ? `<div class="hint"><b>Resposta esperada:</b> ${esc(it[1])}</div>` : ''}
       <label class="tog"><input type="checkbox" id="show" ${R.h[key] ? 'checked' : ''}> Mostrar a pergunta na tela do aluno (apoio)</label>
       ${marksHtml(R.m[key], false)}${navHtml()}</div>`;
+  } else if (st.k === 'sp') {
+    const w = E.spelling.palavras[st.i];
+    h = `<div class="card"><div class="sec c-sp">Spelling Bee</div>
+      <div class="mut">Palavra ${st.i + 1} de ${E.spelling.palavras.length}. Diga a palavra e depois a frase; o aluno soletra.</div>
+      <div class="qbig" style="font-size:30px">${esc(w[0])}</div><div class="hint">${esc(w[1])}</div>
+      ${marksHtml(R.m['s' + st.i], false, true)}${navHtml()}</div>`;
+  } else if (st.k === 'spk') {
+    const S = E.speaking, ch = LIVE.v.card, tm = LIVE.v.tm;
+    h = `<div class="card"><div class="sec c-spk">Independent Speaking</div>
+      <div class="mut">${esc(S.instrucao)}</div>
+      <div class="cards">${S.cards.map((c, i) => `<div class="cardx ${ch === i ? 'sel' : (ch !== undefined && ch !== null ? 'dim' : '')}"><h3>${i + 1} · ${esc(c.t)}</h3>${esc(c.p)}<div class="fr">${esc(c.f)}</div>${c.qs ? `<div class="tiny" style="margin-top:6px"><b>Perguntas extras:</b> ${esc(c.qs)}</div>` : ''}</div>`).join('')}</div>
+      <div class="tiny">${ch !== undefined && ch !== null ? `O aluno escolheu o cartão ${ch + 1}.` : 'O aluno escolhe o cartão na tela dele.'} <button class="btn sm sec2" id="spkreset">Limpar escolha</button></div>
+      <div class="vctl" style="margin-top:12px"><b style="color:#7a4fb0">Cronômetro</b><button class="btn sm" data-tm="prep">Preparação ${mmss(S.prep || 120)}</button><button class="btn sm" data-tm="talk">Fala ${mmss(S.talk || 60)}</button><button class="btn sm sec2" data-tm="stop">Parar</button><span class="tiny" id="tmt"></span></div>
+      <div class="hint">Esta parte não vale ponto: avalie nos critérios.</div>${navHtml()}</div>`;
   } else if (st.k === 'watch') {
     h = `<div class="card"><div class="sec c-w">${esc(L.tipo)} · ${esc(L.titulo)}</div>
       <div class="mut">${esc(L.fonte)}. Coloque o vídeo/áudio para o aluno. Ele clica nas respostas na tela dele; você acompanha aqui.</div>
-      ${L.video ? `${videoSrc(L.video) ? `<div class="vctl"><b style="color:var(--cw)">${L.audio ? 'Áudio' : 'Vídeo'}</b><button class="btn sm" data-vc="play">Play</button><button class="btn sm sec2" data-vc="pause">Pause</button><button class="btn sm sec2" data-vc="back">Voltar 10 s</button><button class="btn sm sec2" data-vc="restart">Do início</button><span class="tiny" id="vst"></span></div>
+      ${L.video ? `${videoSrc(L.video) || ytId(L.video) ? `<div class="vctl"><b style="color:var(--cw)">${L.audio ? 'Áudio' : 'Vídeo'}</b><button class="btn sm" data-vc="play">Play</button><button class="btn sm sec2" data-vc="pause">Pause</button><button class="btn sm sec2" data-vc="back">Voltar 10 s</button><button class="btn sm sec2" data-vc="restart">Do início</button><span class="tiny" id="vst"></span></div>
       <label class="tog"><input type="checkbox" id="vfree" ${LIVE.v.vfree ? 'checked' : ''}> Deixar o aluno controlar o ${L.audio ? 'áudio' : 'vídeo'}</label>` : ''}<label class="tog"><input type="checkbox" id="vshow" ${LIVE.v.vid !== false ? 'checked' : ''}> Mostrar o ${L.tipo === 'Listening' ? 'áudio' : 'vídeo'} na tela do aluno</label>` : `<div class="hint">Esta prova ainda não tem o ${L.tipo === 'Listening' ? 'áudio' : 'vídeo'} incluído: coloque-o para o aluno pelo seu computador.</div>`}
       <div id="wlive"></div>
       <label class="tog"><input type="checkbox" id="wlock" ${LIVE.v.wlock ? 'checked' : ''}> Travar as respostas do aluno</label>
@@ -574,10 +620,13 @@ function renderMain() {
   const sh = $('#show');
   if (sh) sh.onchange = () => { const key = (st.k === 'rq' ? 'r' : 'q') + st.i; setR('h/' + key, sh.checked || null); if (R.status === 'andamento') setL('v/show', sh.checked); renderSide(); };
   el.querySelectorAll('[data-mk]').forEach(b => b.onclick = () => {
-    const k = b.dataset.mk, key = (st.k === 'rq' ? 'r' : 'q') + st.i;
+    const k = b.dataset.mk, key = (st.k === 'rq' ? 'r' : st.k === 'sp' ? 's' : 'q') + st.i;
     setR((st.k === 'retry' ? 'm2/' : 'm/') + key, k);
     renderMain(); renderSide(); setTimeout(() => go(R.step + 1), 250);
   });
+  el.querySelectorAll('[data-tm]').forEach(b => b.onclick = () => { const S = E.speaking, k = b.dataset.tm; setL('tm', k === 'stop' ? null : { ph: k, end: Date.now() + 1000 * (k === 'prep' ? (S.prep || 120) : (S.talk || 60)) }); tmTick(); });
+  const sr = $('#spkreset'); if (sr) sr.onclick = () => { setL('card', null); renderMain(); };
+  if (st.k === 'spk') tmTick();
   el.querySelectorAll('[data-pg]').forEach(im => im.onclick = () => { setL('v/page', +im.dataset.pg); renderMain(); });
   el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { setR('c/' + b.dataset.c, +b.dataset.v); renderMain(); renderSide(); });
   el.querySelectorAll('[data-wd]').forEach(w => w.onclick = () => { const k = w.dataset.wd; if (R.rw[k]) { setR('rw/' + k, null); w.classList.remove('bad'); } else { setR('rw/' + k, w.dataset.c); w.classList.add('bad'); } const l = readWords(R); $('#rwl').textContent = l.length ? 'Marcadas: ' + l.join(', ') : 'Nenhuma palavra marcada.'; renderSide(); });
@@ -596,9 +645,11 @@ function renderMain() {
 function renderMainWatchLive() {
   const vst = $('#vst');
   if (vst) { const x = LIVE.v.vs; const fresh = x && Date.now() - (x.at || 0) < 8000; const mmss = n => `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, '0')}`;
-    vst.innerHTML = !fresh ? 'Aguardando a tela do aluno…' : x.e === 1 ? '<b style="color:var(--no)">O vídeo não carregou no player: o aluno vê o player do Drive e controla sozinho.</b>' : x.e === 2 ? 'O navegador do aluno bloqueou o play: peça para ele tocar no botão da tela.' : (x.en ? '<b style="color:var(--cw)">O vídeo terminou</b>' : `${x.p ? '<b style="color:var(--cw)">Tocando</b>' : 'Pausado'} · ${mmss(x.t || 0)}${x.d ? ' de ' + mmss(x.d) : ''}`) + (x.hd ? ' · <b style="color:var(--no)">o aluno saiu da página</b>' : '') + (typeof x.q === 'number' ? ` · aluno na pergunta ${x.q + 1}` : '') + (x.d ? `<span class="vbar"><i style="width:${Math.min(100, Math.round((x.en ? x.d : x.t || 0) / x.d * 100))}%"></i></span>` : ''); }
+    vst.innerHTML = !fresh ? 'Aguardando a tela do aluno…' : x.e === 1 ? '<b style="color:var(--no)">O vídeo/áudio não carregou no player da prova: coloque-o pelo seu computador.</b>' : x.e === 2 ? 'O navegador do aluno bloqueou o play: peça para ele tocar no botão da tela.' : (x.en ? '<b style="color:var(--cw)">O vídeo terminou</b>' : `${x.p ? '<b style="color:var(--cw)">Tocando</b>' : 'Pausado'} · ${mmss(x.t || 0)}${x.d ? ' de ' + mmss(x.d) : ''}`) + (x.hd ? ' · <b style="color:var(--no)">o aluno saiu da página</b>' : '') + (typeof x.q === 'number' ? ` · aluno na pergunta ${x.q + 1}` : '') + (x.d ? `<span class="vbar"><i style="width:${Math.min(100, Math.round((x.en ? x.d : x.t || 0) / x.d * 100))}%"></i></span>` : ''); }
   const el = $('#wlive'); if (!el) return; const L = E.listening;
   el.innerHTML = `<div class="wgrid">${L.itens.map((it, i) => {
+    if (it.op && (it.c === undefined || it.c === null)) { const a = R.w[i]; const has = a !== undefined && a !== null && a !== ''; return `<div class="wcell">${i + 1}<b>${has ? L3[+a] : '–'}</b><span class="tiny">sem gabarito: marque</span><div>${['ok', 'no'].map(k => `<button class="btn sm ${R.m['w' + i] === k ? '' : 'sec2'}" data-wm="${i}" data-k="${k}">${k === 'ok' ? 'C' : 'E'}</button>`).join(' ')}</div></div>`; }
+    if (it.parts) { const a = R.w[i]; const built = a ? String(a).split(',').map(x => it.parts[+x]).join(' ') : ''; const ok = a && String(a) === it.ans.join(','); return `<div class="wcell ${a ? (ok ? 'ok' : 'no') : ''}" style="grid-column:span 2;text-align:left">${i + 1}<div class="tiny">${esc(built) || '–'}</div>${a && !ok ? `<div class="tiny">gabarito: ${esc(it.ans.map(x => it.parts[x]).join(' '))}</div>` : ''}</div>`; }
     if (it.op) { const a = R.w[i]; const has = a !== undefined && a !== null && a !== ''; return `<div class="wcell ${has ? (+a === it.c ? 'ok' : 'no') : ''}">${i + 1}<b>${has ? L3[+a] : '–'}</b><span class="tiny">gabarito ${L3[it.c]}</span></div>`; }
     if (it.gaps) { const a = R.w[i] || {}; return `<div class="wcell" style="grid-column:span 2;text-align:left">${i + 1} (lacunas)${it.gaps.map((g, j) => { const v = a[j]; const ok = v && normA(v) === normA(it.ans[j]); return `<div class="tiny" style="color:${!v ? 'var(--mut)' : ok ? 'var(--ok)' : 'var(--no)'}">${L3[j]}: ${esc(v || '–')}${v && !ok ? ` (gabarito: ${esc(it.ans[j])})` : ''}</div>`; }).join('')}</div>`; }
     const t = (LIVE.v.wt || {})[i] || ''; return `<div class="wcell">${i + 1}<div class="tiny">${it.oral ? 'resposta oral' : (esc(t) || '–')}</div>${['ok', 'half', 'no'].map(k => `<button class="btn sm ${R.m['w' + i] === k ? '' : 'sec2'}" data-wm="${i}" data-k="${k}">${k === 'ok' ? 'C' : k === 'half' ? '½' : 'E'}</button>`).join(' ')}</div>`;
@@ -608,16 +659,17 @@ function renderMainWatchLive() {
 function reportHtml() {
   const s = calc(E, R);
   const notes = Object.entries(R.n).filter(([k, v]) => v && v.trim() && k !== 'geral').map(([k, v]) => {
-    const lab = k[0] === 'q' ? `Pergunta ${+k.slice(1) + 1}` : k[0] === 'r' && k !== 'read' ? `Reading ${+k.slice(1) + 1}` : k === 'read' ? 'Leitura' : k === 'pic' ? 'Picture' : k === 'w' ? E.listening.tipo : k;
+    const lab = k === 'spk' ? 'Independent speaking' : k[0] === 's' ? `Spelling ${+k.slice(1) + 1}` : k[0] === 'q' ? `Pergunta ${+k.slice(1) + 1}` : k[0] === 'r' && k !== 'read' ? `Reading ${+k.slice(1) + 1}` : k === 'read' ? 'Leitura' : k === 'pic' ? 'Picture' : k === 'w' ? E.listening.tipo : k;
     return `<li><b>${lab}:</b> ${esc(v)}</li>`;
   }).join('');
-  const pend = s.q.pend + s.r.pend + s.w.pend;
+  const pend = s.q.pend + s.r.pend + s.w.pend + s.sp.pend;
   return `<div class="card"><div class="sec c-crit">Nota e feedback</div>
     ${pend ? `<div class="hint">${pend} item(ns) sem marcação contam como zero. Use a lista ao lado para conferir.</div>` : ''}
     ${s.critN < CRITERIOS.length ? `<div class="hint">Faltam ${CRITERIOS.length - s.critN} critério(s). A média usa só os preenchidos.</div>` : ''}
     <div class="score">
       <div><b>${num(s.q.pts)} / ${s.nQ}</b><span>Perguntas</span></div>
       ${E.reading ? `<div><b>${num(s.r.pts)} / ${s.nR}</b><span>Reading</span></div>` : ''}
+      ${E.spelling ? `<div><b>${num(s.sp.pts)} / ${s.nS}</b><span>Spelling</span></div>` : ''}
       ${E.listening ? `<div><b>${num(s.w.pts)} / ${s.nW}</b><span>${esc(E.listening.tipo)}</span></div>` : ''}
       <div><b>${pct(s.itens)}</b><span>Itens (${PESO_ITENS * 100}%)</span></div>
       <div><b>${pct(s.crit)}</b><span>Critérios (${PESO_CRIT * 100}%)</span></div>
@@ -680,7 +732,7 @@ function studentRender() {
   if (!L || !L.exam) { app.innerHTML = `<div class="st narrow"><div class="card center"><h2>Code not found</h2><p class="mut">Check the code with your teacher.</p><a class="btn" href="${BASE}?aluno=1" style="text-decoration:none;display:inline-block">Try again</a></div></div>`; return; }
   const Ex = exam(L.exam); if (!Ex) return;
   const v = L.v || { k: 'welcome' };
-  const sig = JSON.stringify([v, L.wa, L.wlock, L.vid, L.vc, L.vfree, L.wt && v.k === 'watch' ? 1 : 0]);
+  const sig = JSON.stringify([v, L.card, L.tm, L.wa, L.wlock, L.vid, L.vc, L.vfree, L.wt && v.k === 'watch' ? 1 : 0]);
   if (sig === lastSig) return; lastSig = sig;
   const active = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.wt;
   if (active !== undefined && v.k === 'watch') return; // não redesenhar enquanto o aluno digita
@@ -695,11 +747,18 @@ function studentRender() {
   } else if (v.k === 'q' || v.k === 'retry') {
     h = `<div class="card"><div class="sec c-q">Questions</div><div class="qnum">${v.k === 'retry' ? "Let's try this one again" : `Question ${v.i + 1} of ${Ex.perguntas.length}`}</div>
       ${v.show ? `<div class="sq">${esc(Ex.perguntas[v.i])}</div>` : `<div class="listen">Listen to your teacher's question.</div>`}</div>`;
+  } else if (v.k === 'sp') {
+    h = `<div class="card"><div class="sec c-sp">Spelling Bee</div><div class="qnum">Word ${v.i + 1} of ${Ex.spelling.palavras.length}</div><div class="listen">${esc(Ex.spelling.instrucao || 'Listen to the word and the sentence. Then spell the word.')}</div></div>`;
+  } else if (v.k === 'spk') {
+    const S = Ex.speaking, ch = L.card;
+    h = `<div class="card"><div class="sec c-spk">Independent Speaking</div><p style="font-weight:600;margin-top:0">${esc(S.instrucao)}</p>
+      <div class="cards">${S.cards.map((c, i) => `<button class="cardx ${ch === i ? 'sel' : (ch !== undefined && ch !== null ? 'dim' : '')}" data-card="${i}"><h3>${i + 1} · ${esc(c.t)}</h3>${esc(c.p)}<div class="fr">${esc(c.f)}</div></button>`).join('')}</div>
+      <div class="tmr" id="stmr"></div></div>`;
   } else if (v.k === 'pic') {
     const pg = v.page || 0, n = Ex.picture.imgs.length;
-    h = `<div class="card"><div class="sec c-pic">Picture</div><div class="story">${esc(Ex.picture.backstory)}</div>
+    h = `<div class="card"><div class="sec c-pic">Picture</div>${Ex.picture.backstory ? `<div class="story">${esc(Ex.picture.backstory)}</div>` : ''}
       <img class="album" src="${Ex.picture.imgs[pg]}" alt="Photo album page ${pg + 1}">
-      <div class="pgs"><button class="btn sm sec2" data-p="-1" ${pg ? '' : 'disabled'}>Previous</button><span class="mut">Page ${pg + 1} of ${n}</span><button class="btn sm sec2" data-p="1" ${pg < n - 1 ? '' : 'disabled'}>Next</button></div></div>`;
+      <div class="pgs"><button class="btn sm sec2" data-p="-1" ${pg ? '' : 'disabled'}>Previous</button><span class="mut">${Ex.picture.label || 'Page'} ${pg + 1} of ${n}</span><button class="btn sm sec2" data-p="1" ${pg < n - 1 ? '' : 'disabled'}>Next</button></div></div>`;
   } else if (v.k === 'read' || v.k === 'rq') {
     const q = v.k === 'rq' ? `<div class="qbox"><div class="qnum">Question ${v.i + 1} of ${Ex.reading.perguntas.length}</div>${v.show ? `<div class="sq" style="font-size:24px">${esc(Ex.reading.perguntas[v.i][0])}</div>` : `<div class="listen" style="margin:8px 0 0">Listen to your teacher's question.</div>`}</div>` : '';
     h = `<div class="card"><div class="sec c-read">Reading</div>${v.k === 'read' ? '<p class="mut">Read the text aloud.</p>' : ''}${q}
@@ -717,6 +776,8 @@ function studentRender() {
   stopVideo();
   app.innerHTML = `<div class="st">${h}</div>`;
   app.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { if (SL.v.wlock) return; SL.v = setIn(SL.v, 'wa/' + b.dataset.q, +b.dataset.o, false); send('PUT', `po-${myCode}/wa/${b.dataset.q}`, +b.dataset.o); studentRender(); });
+  app.querySelectorAll('[data-card]').forEach(b => b.onclick = () => { SL.v = setIn(SL.v, 'card', +b.dataset.card, false); send('PUT', `po-${myCode}/card`, +b.dataset.card); lastSig = ''; studentRender(); });
+  if (v.k === 'spk') tmTick();
   app.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const np = Math.max(0, (v.page || 0) + +b.dataset.p); SL.v = setIn(SL.v, 'v/page', np, false); send('PUT', `po-${myCode}/v/page`, np); studentRender(); });
   app.querySelectorAll('[data-wt]').forEach(t => t.oninput = () => { clearTimeout(t._t); t._t = setTimeout(() => { SL.v = setIn(SL.v, 'wt/' + t.dataset.wt, t.value, false); send('PUT', `po-${myCode}/wt/${t.dataset.wt}`, t.value); }, 500); });
 }
@@ -738,12 +799,13 @@ function studentWatch(Ex, L) {
   if (VID) { VID.controls = !!L.vfree; if (!showV) VID.pause(); else applyCmd(L.vc); }
   WQI = Math.max(0, Math.min(n - 1, WQI));
   const it = Lx.itens[WQI], i = WQI;
-  const answered = k => { const x = Lx.itens[k]; if (x.op) return wa[k] !== undefined && wa[k] !== null && wa[k] !== ''; if (x.gaps) return x.gaps.every((g, j) => (wa[k] || {})[j]); if (x.oral) return false; return !!((L.wt || {})[k] || '').trim(); };
+  const answered = k => { const x = Lx.itens[k]; if (x.parts) return !!wa[k] && String(wa[k]).split(',').length === x.parts.length; if (x.op) return wa[k] !== undefined && wa[k] !== null && wa[k] !== ''; if (x.gaps) return x.gaps.every((g, j) => (wa[k] || {})[j]); if (x.oral) return false; return !!((L.wt || {})[k] || '').trim(); };
   $('#wqs').innerHTML = `<div class="wq" style="margin:0">
       <div class="wnav"><button class="btn sm sec2" data-wn="-1" ${i ? '' : 'disabled'} aria-label="Previous">&#8249;</button><span class="qnum">Question ${i + 1} of ${n}</span><button class="btn sm sec2" data-wn="1" ${i < n - 1 ? '' : 'disabled'} aria-label="Next">&#8250;</button></div>
       <p style="margin-top:12px">${esc(it.q)}</p>
       ${it.op ? it.op.map((o, j) => `<button class="opt ${String(wa[i]) === String(j) ? 'sel' : ''}" data-q="${i}" data-o="${j}" ${lk ? 'disabled' : ''}><b>${L3[j]}</b>${esc(o)}</button>`).join('')
         : it.gaps ? `<div class="bank">${it.bank.map(w => `<span>${esc(w)}</span>`).join('')}</div>${it.gaps.map((g, j) => { const v = (wa[i] || {})[j] || ''; const parts = g.split('{}'); return `<div class="gapl"><b>${L3[j]}</b><span>${esc(parts[0])}<select data-gq="${i}" data-gj="${j}" ${lk ? 'disabled' : ''}><option value="">choose…</option>${it.bank.map(w => `<option ${v === w ? 'selected' : ''}>${esc(w)}</option>`).join('')}</select>${esc(parts[1] || '')}</span></div>`; }).join('')}`
+        : it.parts ? (() => { const a = wa[i] ? String(wa[i]).split(',').map(Number) : []; return `<div class="built">${a.map(x => esc(it.parts[x])).join(' ') || '<span class="mut" style="font-weight:400">Tap the words in the correct order.</span>'}</div><div class="ord">${it.parts.map((p, j) => `<button data-oq="${i}" data-oj="${j}" ${a.includes(j) || lk ? 'disabled' : ''}>${esc(p)}</button>`).join('')}</div>${a.length && !lk ? `<button class="btn sm sec2" data-oclr="${i}">Clear</button>` : ''}`; })()
         : it.oral ? `<div class="listen" style="margin:6px 0 4px">Answer aloud to your teacher.</div>`
         : `<textarea data-wt="${i}" ${lk ? 'disabled' : ''}>${esc((L.wt || {})[i] || '')}</textarea>`}
       <div class="wdots">${Lx.itens.map((x, k) => `<button data-wj="${k}" class="${answered(k) ? 'ans' : ''} ${k === i ? 'cur' : ''}">${k + 1}</button>`).join('')}</div>
@@ -753,11 +815,37 @@ function studentWatch(Ex, L) {
   app.querySelectorAll('[data-wj]').forEach(b => b.onclick = () => goQ(+b.dataset.wj));
   app.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { if (SL.v.wlock) return; SL.v = setIn(SL.v, 'wa/' + b.dataset.q, +b.dataset.o, false); send('PUT', `po-${myCode}/wa/${b.dataset.q}`, +b.dataset.o); lastSig = ''; studentRender(); if (WQI < n - 1) setTimeout(() => goQ(WQI + 1), 350); });
   app.querySelectorAll('[data-wt]').forEach(t => t.oninput = () => { clearTimeout(t._t); t._t = setTimeout(() => { SL.v = setIn(SL.v, 'wt/' + t.dataset.wt, t.value, false); send('PUT', `po-${myCode}/wt/${t.dataset.wt}`, t.value); }, 500); });
+  app.querySelectorAll('[data-oq]').forEach(b => b.onclick = () => { if (SL.v.wlock) return; const q = +b.dataset.oq, cur = wa[q] ? String(wa[q]).split(',') : []; cur.push(b.dataset.oj); const val = cur.join(','); SL.v = setIn(SL.v, 'wa/' + q, val, false); send('PUT', `po-${myCode}/wa/${q}`, val); lastSig = ''; studentRender(); if (cur.length === Lx.itens[q].parts.length && WQI < n - 1) setTimeout(() => goQ(WQI + 1), 600); });
+  app.querySelectorAll('[data-oclr]').forEach(b => b.onclick = () => { const q = +b.dataset.oclr; SL.v = setIn(SL.v, 'wa/' + q, null, false); send('PUT', `po-${myCode}/wa/${q}`, null); lastSig = ''; studentRender(); });
   app.querySelectorAll('[data-gq]').forEach(sl => sl.onchange = () => { if (SL.v.wlock) return; const p = `wa/${sl.dataset.gq}/${sl.dataset.gj}`; SL.v = setIn(SL.v, p, sl.value || null, false); send('PUT', `po-${myCode}/${p}`, sl.value || null); lastSig = ''; studentRender(); });
 }
 function setupVideo(Lx) {
   const vb = $('#vbox'); if (!vb || !Lx.video) return;
-  const src = videoSrc(Lx.video);
+  const src = videoSrc(Lx.video), yid = ytId(Lx.video);
+  if (yid) {
+    vb.innerHTML = `<div class="vid"><div id="ytp"></div><div class="vtap" id="vtap" style="display:none"><button class="btn">Tap to start the video</button></div></div>`;
+    const ad = { _st: -1, _l: {}, controls: false,
+      play() { if (!this.p || !this.p.playVideo) return Promise.reject(); this.p.playVideo(); return new Promise((res, rej) => setTimeout(() => (this._st === 1 || this._st === 3) ? res() : rej(), 1800)); },
+      pause() { if (this.p && this.p.pauseVideo) this.p.pauseVideo(); },
+      get currentTime() { return this.p && this.p.getCurrentTime ? this.p.getCurrentTime() : 0; },
+      set currentTime(t) { if (this.p && this.p.seekTo) this.p.seekTo(t, true); },
+      get paused() { return this._st !== 1; }, get ended() { return this._st === 0; },
+      get duration() { return this.p && this.p.getDuration ? (this.p.getDuration() || NaN) : NaN; },
+      addEventListener(ev, fn) { (this._l[ev] = this._l[ev] || []).push(fn); }, _emit(ev) { (this._l[ev] || []).forEach(f => f()); } };
+    VID = ad; vErr = 0;
+    ['play', 'pause', 'loadedmetadata', 'ended'].forEach(ev => ad.addEventListener(ev, report));
+    loadYT().then(() => {
+      const pv = { rel: 0, playsinline: 1, controls: 0, modestbranding: 1, origin: location.origin };
+      if (Lx.inicio) pv.start = Lx.inicio; if (Lx.fim) pv.end = Lx.fim;
+      ad.p = new YT.Player('ytp', { videoId: yid, width: '100%', height: '100%', playerVars: pv, events: {
+        onReady: () => { ad._emit('loadedmetadata'); const vc = SL.v && SL.v.vc; if (vc && Date.now() - vc.n < 15000) { vLastN = null; applyCmd(vc); } },
+        onStateChange: e => { ad._st = e.data; if (e.data === 1) { vErr = 0; ad._emit('play'); } else if (e.data === 2) ad._emit('pause'); else if (e.data === 0) ad._emit('ended'); },
+        onError: () => { vErr = 1; report(); } } });
+    });
+    $('#vtap').onclick = () => { $('#vtap').style.display = 'none'; vErr = 0; VID.play().catch(() => { }); };
+    clearInterval(vTimer); vTimer = setInterval(report, 2000); report();
+    return;
+  }
   if (!src) { vb.innerHTML = embedHtml(Lx.video); vErr = 0; return; }
   if (Lx.audio) {
     vb.innerHTML = `<div class="aud" id="aud"><span class="ic"></span><div style="flex:1"><b>Audio</b><span class="mut" id="aust">Your teacher will play the audio.</span><audio preload="auto"></audio></div></div><div id="vtap" style="display:none;margin:-4px 0 14px"><button class="btn">Tap to start the audio</button></div>`;
