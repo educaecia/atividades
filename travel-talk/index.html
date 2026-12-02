@@ -496,12 +496,13 @@ let locked = () => nav().lock !== false;
 let localIdx = null, localQ = 0; // student free navigation
 const FREE = () => !PROF && !locked();
 const selfRev = {};
-function curIdx() { if (!PROF && !locked() && localIdx !== null) return localIdx; return Math.min(Math.max(nav().i || 0, 0), SCREENS.length - 1); }
+const maxRel = () => Math.max(nav().max || 0, nav().i || 0);
+function curIdx() { if (!PROF && !locked() && localIdx !== null) return Math.min(localIdx, maxRel()); return Math.min(Math.max(nav().i || 0, 0), SCREENS.length - 1); }
 function curQ() { if (!PROF && !locked() && localIdx !== null) return localQ; return nav().q || 0; }
 function goTo(i) {
   i = Math.max(0, Math.min(SCREENS.length - 1, i));
-  if (!PROF && !locked()) { localIdx = i; localQ = 0; render(true); window.scrollTo(0, 0); return; }
-  patch('nav', { i, q: 0, rv: false, sup: false }); render(true); window.scrollTo(0, 0);
+  if (!PROF && !locked()) { i = Math.min(i, maxRel()); localIdx = i; localQ = 0; render(true); window.scrollTo(0, 0); return; }
+  patch('nav', { i, q: 0, rv: false, sup: false, max: Math.max(nav().max || 0, i) }); render(true); window.scrollTo(0, 0);
 }
 function goQ(d) {
   const n = qList(SCREENS[curIdx()]).length; const q = Math.max(0, Math.min(n - 1, curQ() + d));
@@ -624,7 +625,7 @@ function stageBar(sc) {
 function studentNav() {
   if (PROF || locked()) return '';
   const i = curIdx();
-  return `<div class="snav"><button class="btn sec auto" onclick="goTo(${i - 1})" ${i ? '' : 'disabled'}>‹ Back</button><select class="inp sjump" onchange="goTo(+this.value)">${SCREENS.map((s, k) => `<option value="${k}" ${k === i ? 'selected' : ''}>${esc(s.t)}</option>`).join('')}</select><button class="btn auto" onclick="goTo(${i + 1})" ${i < SCREENS.length - 1 ? '' : 'disabled'}>Next ›</button></div>`;
+  return `<div class="snav"><button class="btn sec auto" onclick="goTo(${i - 1})" ${i ? '' : 'disabled'}>‹ Back</button><select class="inp sjump" onchange="goTo(+this.value)">${SCREENS.slice(0, maxRel() + 1).map((s, k) => `<option value="${k}" ${k === i ? 'selected' : ''}>${esc(s.t)}</option>`).join('')}</select><button class="btn auto" onclick="goTo(${i + 1})" ${i < maxRel() ? '' : 'disabled'}>Next ›</button></div>`;
 }
 
 function renderMain() {
@@ -874,10 +875,12 @@ function renderRoom() {
   const h = S.here && S.here.student; const on = h && Date.now() - h < 50000;
   el.innerHTML = `<div class="rhead"><h3>Live class</h3><span class="st ${on ? 'on' : ''}">${on ? 'Student online' : 'Student offline'}</span></div>
   <p class="tiny">She sees exactly what you see. Student link: <b>${esc(studentLink())}</b></p>
-  <div class="row"><button class="btn sm" id="cpS">Copy student link</button><button class="btn sm sec" id="rsB">Start over</button></div>
-  <label class="sw"><input type="checkbox" id="lockC" ${locked() ? 'checked' : ''}> Student follows my screen</label><p class="tiny">Untick to let her review all the activities on her own.</p>`;
+  <div class="row"><button class="btn sm" id="cpS">Copy student link</button><button class="btn sm sec" id="clB">Clear her answers</button><button class="btn sm sec" id="rsB">Start over</button></div>
+  <label class="sw"><input type="checkbox" id="lockC" ${locked() ? 'checked' : ''}> Student follows my screen</label><p class="tiny">Untick to let her review on her own, up to:</p><select class="inp" id="maxS">${SCREENS.map((s, k) => `<option value="${k}" ${k === maxRel() ? 'selected' : ''}>${k + 1}. ${esc(s.t)}</option>`).join('')}</select>`;
   $('#cpS').onclick = e => copy(studentLink(), e.target);
   $('#rsB').onclick = () => confirmBox('Start the lesson from the beginning? All answers, notes and feedback will be erased.', () => { put('', { nav: { i: 0, q: 0, lock: true } }); render(true); });
+  $('#clB').onclick = () => confirmBox('Erase all her answers so she can do the activities again? Your released screens and your notes stay.', () => { ['ans', 'chk', 'first', 'self', 'say', 'timer'].forEach(k => put(k, null)); localStorage.removeItem('tt_q_' + SALA); render(true); });
+  $('#maxS').onchange = e => { patch('nav', { max: +e.target.value }); render(true); };
   $('#lockC').onchange = e => { patch('nav', { lock: e.target.checked }); render(true); };
 }
 function renderPNav() {
