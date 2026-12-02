@@ -126,7 +126,7 @@ body.teacher .qarr{display:none}
 .fbgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px}.fbgrid>div{border-radius:16px;padding:14px;background:var(--pl)}.fbgrid .wish{background:var(--orl)}.fbgrid p{margin:0;font-size:15.5px}.fbgrid .wish h4{color:#a24b1d}
 .cqbox{background:var(--p);color:#fff;border-radius:18px;padding:14px 18px;margin-bottom:14px;font-size:22px;font-weight:600;box-shadow:0 4px 14px rgba(88,63,132,.3)}
 .cqbox .lbl{display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:.8;font-weight:600}
-.snav{display:flex;justify-content:space-between;align-items:center;margin:6px 0 30px}
+.snav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 30px}.sjump{max-width:320px;margin:0}
 /* teacher layout */
 .layout{display:grid;grid-template-columns:1fr 370px;gap:18px;padding:18px;max-width:1480px;margin:0 auto;align-items:start}
 .panel{position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto;display:flex;flex-direction:column;gap:12px;padding-bottom:20px}
@@ -494,6 +494,8 @@ function listen(onChange) {
 const nav = () => S.nav || {};
 let locked = () => nav().lock !== false;
 let localIdx = null, localQ = 0; // student free navigation
+const FREE = () => !PROF && !locked();
+const selfRev = {};
 function curIdx() { if (!PROF && !locked() && localIdx !== null) return localIdx; return Math.min(Math.max(nav().i || 0, 0), SCREENS.length - 1); }
 function curQ() { if (!PROF && !locked() && localIdx !== null) return localQ; return nav().q || 0; }
 function goTo(i) {
@@ -622,7 +624,7 @@ function stageBar(sc) {
 function studentNav() {
   if (PROF || locked()) return '';
   const i = curIdx();
-  return `<div class="snav"><button class="btn sec auto" onclick="goTo(${i - 1})" ${i ? '' : 'disabled'}>‹ Back</button><span class="mut">${i + 1} / ${SCREENS.length}</span><button class="btn auto" onclick="goTo(${i + 1})" ${i < SCREENS.length - 1 ? '' : 'disabled'}>Next ›</button></div>`;
+  return `<div class="snav"><button class="btn sec auto" onclick="goTo(${i - 1})" ${i ? '' : 'disabled'}>‹ Back</button><select class="inp sjump" onchange="goTo(+this.value)">${SCREENS.map((s, k) => `<option value="${k}" ${k === i ? 'selected' : ''}>${esc(s.t)}</option>`).join('')}</select><button class="btn auto" onclick="goTo(${i + 1})" ${i < SCREENS.length - 1 ? '' : 'disabled'}>Next ›</button></div>`;
 }
 
 function renderMain() {
@@ -728,7 +730,7 @@ function vExD() {
     <div class="example"><b>Example:</b> noun <i>hotel</i> · verb <i>stay / stayed</i> · adjective <i>expensive</i> → "Last year we stayed in an expensive hotel in Natal."</div></div>`;
 }
 function picBox(P, pi, withDots) {
-  const rev = (S.hs && S.hs['p' + pi]) || {};
+  const rev = Object.assign({}, (S.hs && S.hs['p' + pi]) || {}, FREE() && selfRev['hs' + pi] ? Object.fromEntries(P.hs.map((_, k) => [k, true])) : {});
   const dots = P.hs.map((h, k) => {
     const on = rev[k]; if (!withDots && !on) return '';
     return `<span class="dot ${on ? 'on' : ''}" style="left:${h[1]}%;top:${h[2]}%"><b>${k + 1}</b>${on ? `<em>${esc(h[0])}</em>` : ''}</span>`;
@@ -743,11 +745,12 @@ function qDots(n, q) { return `<div class="qdots">${Array.from({ length: n }, (_
 function qArrows(n, q) { return (PROF || !locked()) ? `<div class="qarr"><button class="btn sec auto" data-q="-1" ${q ? '' : 'disabled'}>‹</button><span>${q + 1} / ${n}</span><button class="btn auto" data-q="1" ${q < n - 1 ? '' : 'disabled'}>›</button></div>` : ''; }
 function vSee(sc) {
   const P = PICS[sc.p], L = P.see, q = Math.min(curQ(), L.length - 1), it = L[q];
-  const modelOn = S.model && S.model['p' + sc.p];
+  const modelOn = (S.model && S.model['p' + sc.p]) || (FREE() && selfRev['m' + sc.p]);
   return `<div class="card pcard2"><div class="kicker">Picture ${sc.p + 1} of 4 · Describe it</div>
   ${picBox(P, sc.p, !!it[3])}
   <div class="qcard"><span class="lv lv${it[0]}">${it[0]} · ${LVL[it[0]]}</span><div class="qq">${esc(it[1])}</div>${qDots(L.length, q)}${qArrows(L.length, q)}</div>
   ${supBox('see')}
+  ${FREE() ? `<div class="row wrapr"><button class="btn sm sec" data-rev="hs${sc.p}">${selfRev['hs' + sc.p] ? 'Hide the words' : 'Show the words in the picture'}</button><button class="btn sm sec" data-rev="m${sc.p}">${selfRev['m' + sc.p] ? 'Hide the description' : 'Show a model description'}</button></div>` : ''}
   ${modelOn ? `<div class="model"><h4>One possible description</h4><p>${esc(P.model)}</p><p class="tiny">Which words from this description did you use? Which are new?</p></div>` : ''}</div>`;
 }
 function vYou(sc) {
@@ -763,12 +766,13 @@ function vYou(sc) {
 }
 function vAsk(sc) {
   const P = PICS[sc.p], L = P.ask, q = Math.min(curQ(), L.length - 1), it = L[q];
-  const rv = !!nav().rv && (PROF || locked());
+  const rk = 'a' + sc.p + '_' + q; const rv = (!!nav().rv && (PROF || locked())) || (FREE() && !!selfRev[rk]);
   return `<div class="card"><div class="you">
   <div class="thumb"><img src="${IMGS[P.img]}" alt=""><span>${esc(P.theme)}</span></div>
   <div class="ybody"><div class="kicker">Your turn: interview your teacher</div>
   <p class="mut">Make the question with the words. Ask it, listen to the answer and ask one more question.</p>
   <div class="qcard ask"><div class="cue">${esc(it[0])}</div>${rv ? `<div class="target">${esc(it[1])}</div>` : ''}${qDots(L.length, q)}${qArrows(L.length, q)}</div>
+  ${FREE() ? `<div class="row"><button class="btn sm sec" data-rev="${rk}">${rv ? 'Hide the question' : 'Check the question'}</button></div>` : ''}
   ${supBox('ask')}</div></div></div>`;
 }
 const ALLW = () => [].concat(...VOCAB.nouns.map(g => g.w.map(w => w[0])), VOCAB.verbs.map(v => v[1]), ...VOCAB.adjs.map(g => g.w.map(w => w[0])));
@@ -849,6 +853,7 @@ function bindMain(sc) {
     if (first('exC')[i] === undefined) put(`first/exC/${i}`, o === EXC[i][3]);
     put(`ans/exC/${i}`, o); render(true);
   });
+  m.querySelectorAll('[data-rev]').forEach(b => b.onclick = () => { const k = b.dataset.rev; selfRev[k] = !selfRev[k]; render(true); });
   const dr = $('#draw'); if (dr) dr.onclick = drawCards;
   m.querySelectorAll('[data-self]').forEach(c => c.onchange = () => { put('self/' + c.dataset.self, c.checked); render(true); });
 }
@@ -870,7 +875,7 @@ function renderRoom() {
   el.innerHTML = `<div class="rhead"><h3>Live class</h3><span class="st ${on ? 'on' : ''}">${on ? 'Student online' : 'Student offline'}</span></div>
   <p class="tiny">She sees exactly what you see. Student link: <b>${esc(studentLink())}</b></p>
   <div class="row"><button class="btn sm" id="cpS">Copy student link</button><button class="btn sm sec" id="rsB">Start over</button></div>
-  <label class="sw"><input type="checkbox" id="lockC" ${locked() ? 'checked' : ''}> Student follows my screen</label>`;
+  <label class="sw"><input type="checkbox" id="lockC" ${locked() ? 'checked' : ''}> Student follows my screen</label><p class="tiny">Untick to let her review all the activities on her own.</p>`;
   $('#cpS').onclick = e => copy(studentLink(), e.target);
   $('#rsB').onclick = () => confirmBox('Start the lesson from the beginning? All answers, notes and feedback will be erased.', () => { put('', { nav: { i: 0, q: 0, lock: true } }); render(true); });
   $('#lockC').onchange = e => { patch('nav', { lock: e.target.checked }); render(true); };
