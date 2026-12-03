@@ -1,4 +1,4 @@
-/* Prova escrita online · aluna com menos tempo de aula · 2026/2 · nível A1–A2
+/* Prova escrita online · Ana Beatriz (menos tempo de aula) · 2026/2 · nível A1–A2
  * Conteúdo: vocabulário geral (comida, cores, objetos, família); Simple Present × Present Continuous;
  * Simple Past; used to; prefixos negativos (un-, dis-, im-); memórias de infância; hobbies, likes and dislikes.
  * Atividades reaproveitadas: Teens 6 – Written Exam 2 (V2, V3, G5) e Kids 7 – Written Exam 2 (G7, U13), adaptadas.
@@ -17,11 +17,11 @@
 
   EXAMS.push({
     id: 'aluna-a2-2026-2',
-    nome: 'Written Exam Online',
+    nome: 'Ana Beatriz',
     semestre: '2026/2',
     titulo: 'Written Exam',
     livro: 'A1–A2 · vocabulário geral, tempos presentes, Simple Past, used to, prefixos negativos, infância, hobbies',
-    alunos: [['ALUNA-A2', 'Aluna (nome a confirmar)']],
+    alunos: [['ANA-BEATRIZ', 'Ana Beatriz']],
     duracao: 90,
     fimAutomatico: true,
     intro: 'This exam has vocabulary, grammar, useful language, reading, watching and writing activities. Read the instructions carefully. You can go back to any activity and change your answers before you submit.',
@@ -210,18 +210,29 @@
         s: 'WT', atividades: [
           {
             tipo: 'mc',
-            instr: 'Watch the video. Choose the correct answer.',
-            video: 'https://drive.google.com/file/d/1flbvgxKENC_kuJgA2ok_W4R_Akef2XBp/view',
-            maxPlays: 2,
-            fonte: 'PROVISÓRIO · Wider World 1 · BBC Culture 3 · pages 94–95 · “A typical day?”',
-            nota: 'Vídeo provisório (rotina = Simple Present). Trocar quando o vídeo definitivo for escolhido.',
+            instr: 'Watch the video. Choose the correct answer. You can watch it as many times as you need.',
+            video: 'https://youtu.be/AHCOzc143Ec',
+            fonte: 'Crash Course Kids #1.2 · “Feed Me: Classifying Organisms” · YouTube · cerca de 3 min',
             itens: [
-              { q: 'Where are the children in the video from?', op: ['Brazil, Japan, the USA and Mexico', 'England, Japan, Wales and Papua New Guinea', 'England, China, Spain and Australia'], c: 1 },
-              { q: 'In the morning, the children get up, wash their face, brush their teeth and …', op: ['have breakfast.', 'have dinner.', 'do sports.'], c: 0 },
-              { q: 'How do the children go to school?', op: ['They all go by bus.', 'They all walk.', 'Some take the bus, some walk and some go by car.'], c: 2 },
-              { q: 'When can the students play with their friends at school?', op: ['in their classes', 'after dinner', 'in the breaks'], c: 2 },
-              { q: 'What do the children in Tokyo do after school?', op: ['They do karate.', 'They swim.', 'They play soccer.'], c: 0 },
-              { q: 'Some children help their parents. They help with …', op: ['homework and computers.', 'the car and the garden.', 'shopping and preparing food.'], c: 2 }
+              { q: 'According to the video, where does the energy for all living things start?', op: ['in the water', 'in the sun', 'in the ground'], c: 1 },
+              { q: 'Plants make their own food. What do they make with sunlight, air and water?', op: ['a kind of salt', 'a kind of meat', 'a kind of sugar'], c: 2 },
+              { q: 'What is an herbivore?', op: ['an animal that eats mostly plants', 'an animal that eats mostly meat', 'an animal that eats plants and meat'], c: 0 },
+              { q: 'What is an omnivore?', op: ['an animal that eats only insects', 'an animal that eats plants and animals', 'an animal that eats only fruit'], c: 1 },
+              { q: 'In the example with the apple tree, which animal is a carnivore?', op: ['the raccoon', 'the insects', 'the hawk'], c: 2 },
+              { q: 'At the end of the video, Sabrina goes to have lunch. What is she?', op: ['an omnivore', 'an herbivore', 'a carnivore'], c: 0 }
+            ]
+          },
+          {
+            tipo: 'escolha',
+            instr: 'Watch the video again. Are these animals herbivores, carnivores or omnivores?',
+            video: 'https://youtu.be/AHCOzc143Ec',
+            itens: [
+              'cow → [*herbivore / carnivore / omnivore]',
+              'tiger → [herbivore / *carnivore / omnivore]',
+              'bear → [herbivore / carnivore / *omnivore]',
+              'deer → [*herbivore / carnivore / omnivore]',
+              'hawk → [herbivore / *carnivore / omnivore]',
+              'human → [herbivore / carnivore / *omnivore]'
             ]
           }
         ]
