@@ -150,6 +150,7 @@ tr.pend td{background:#fffbea}
 
 <script>window.EXAMS = [];</script>
 <script src="provas/aluna-a2-2026-2.js"></script>
+<script src="provas/b1-final-2026-2.js"></script>
 <script src="provas/demo-2026-2.js"></script>
 
 <script>
@@ -273,8 +274,9 @@ const anyAns = (u, A) => u.parts.some(p => !blank(A[p.key]));
 function autoMark(E, u, A) {               // 1 certo · 0 errado · null = a professora corrige
   const a = E.acts[u.ai];
   if (!anyAns(u, A)) return 0;
-  if (a.tipo === 'aberta' || a.tipo === 'paragrafo') return null;
+  if (a.tipo === 'paragrafo') return null;
   const v = A[u.k];
+  if (a.tipo === 'aberta') { const ac = a.itens[u.ii].aceitas; return ac && ac.some(y => norm(y) === norm(v)) ? 1 : null; }   // igual ao gabarito = certa; diferente = professora corrige
   if (a.tipo === 'mc') return +v === a.itens[u.ii].c ? 1 : 0;
   if (a.tipo === 'tf') return (v === 'T') === !!a.itens[u.ii].c ? 1 : 0;
   if (a.tipo === 'ligar') return +v === a.itens[u.ii].c ? 1 : 0;
@@ -696,7 +698,7 @@ function preview(id) {
     return `<div class="gabk card" style="margin-top:-6px;border-top-left-radius:0;border-top-right-radius:0;background:#fbfafe">
       <div class="row"><b class="sp">Gabarito · ${a.code}</b><span class="chip">${a.units.length} resposta${a.units.length > 1 ? 's' : ''}</span></div>
       ${notes ? `<div class="tnote">${esc(notes)}</div>` : ''}
-      <table class="ct">${a.units.map(u => `<tr><td class="l">${u.lab}</td><td>${expText(E, u)}</td><td class="tiny" style="width:150px;white-space:nowrap">${autoMarkable(E, u) ? 'correção automática' : 'professora corrige'}</td></tr>`).join('')}</table></div>`;
+      <table class="ct">${a.units.map(u => `<tr><td class="l">${u.lab}</td><td>${expText(E, u)}</td><td class="tiny" style="width:150px;white-space:nowrap">${autoMarkable(E, u) === 'auto se igual' ? 'automática se igual ao gabarito' : autoMarkable(E, u) ? 'correção automática' : 'professora corrige'}</td></tr>`).join('')}</table></div>`;
   };
   app.innerHTML = `<div class="wrap mid">
     <div class="card noprint"><div class="row"><a class="btn sm sec2" href="#/">← Lista</a><span class="sp"></span>
@@ -708,7 +710,7 @@ function preview(id) {
   $('#gab').onchange = e => $$('.gabk').forEach(x => x.style.display = e.target.checked ? '' : 'none');
   $('#prt').onclick = () => print();
 }
-function autoMarkable(E, u) { const a = E.acts[u.ai]; if (a.tipo === 'aberta' || a.tipo === 'paragrafo') return false; return !u.parts.some(p => p.seg && p.seg.open); }
+function autoMarkable(E, u) { const a = E.acts[u.ai]; if (a.tipo === 'paragrafo') return false; if (a.tipo === 'aberta') return a.itens[u.ii].aceitas ? 'auto se igual' : false; return !u.parts.some(p => p.seg && p.seg.open); }
 
 /* ---- acompanhamento ao vivo + correção ---- */
 let M = null;
@@ -798,7 +800,7 @@ function expText(E, u) {
   if (a.tipo === 'mc') { const c = a.itens[u.ii].c; return `(${String.fromCharCode(97 + c)}) ${esc(a.itens[u.ii].op[c])}`; }
   if (a.tipo === 'tf') return a.itens[u.ii].c ? 'T' : 'F';
   if (a.tipo === 'ligar') { const c = a.itens[u.ii].c; return `${c} · ${esc(a.defs[c - 1])}`; }
-  if (a.tipo === 'aberta') return a.itens[u.ii].r ? esc(a.itens[u.ii].r) : '<span class="emp">a professora corrige</span>';
+  if (a.tipo === 'aberta') { const it = a.itens[u.ii]; return (it.r ? esc(it.r) : '<span class="emp">a professora corrige</span>') + (it.aceitas ? `<div class="tiny">Correção automática se for igual a: ${it.aceitas.map(esc).join(' · ')}</div>` : ''); }
   return u.parts.map(p => p.seg.b ? `<i>${esc(p.seg.ops[p.seg.c])}</i>` : p.seg.open ? 'resposta livre' : esc(p.seg.acc.join(' / '))).join(' · ');
 }
 function mkBtns(E, u, R) {
@@ -817,6 +819,7 @@ function corrCenter(E, R, sc) {
       const u = a.units[0], t = A[u.k] || '', w = words(t), note = (R.nt || {})[a.ai] || '';
       return `<div class="card"><div class="ah"><span class="cd" style="color:${a.cor}">${a.code}</span><b>${esc(a.instr)}</b></div>
         <div class="tiny">${w} palavras${a.min ? ` (pedido: ${a.min}–${a.max || '…'})` : ''} · ${u.conta ? 'conta como 1 resposta' : 'não entra na porcentagem'}</div>
+        ${a.nota ? `<div class="tnote">${esc(a.nota)}</div>` : ''}
         <div class="ptxt" style="margin:8px 0">${t ? esc(t) : '<span class="emp">sem resposta</span>'}</div>
         ${u.conta ? `<div class="row"><span class="sp"></span>${mkBtns(E, u, R)}</div>` : ''}
         <label class="lb">Comentário da professora</label><textarea class="inp" style="width:100%" rows="3" data-nt="${a.ai}">${esc(note)}</textarea></div>`;
