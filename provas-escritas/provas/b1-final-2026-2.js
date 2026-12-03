@@ -19,12 +19,12 @@
 
   EXAMS.push({
     id: 'b1-final-2026-2',
-    nome: 'B1 Final Exam',
+    nome: 'Guilherme · B1 Final Exam',
     semestre: '2026/2',
     titulo: 'Written Exam',
     livro: 'English File Pre-Intermediate · Files 1–10',
     alunos: [['GUILHERME', 'Guilherme']],
-    duracao: 90,
+    duracao: 60,
     fimAutomatico: true,
     intro: 'Read the instructions carefully. Answer in English. Do not use a dictionary, translator or notes.',
 
