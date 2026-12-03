@@ -161,12 +161,12 @@
             tipo: 'escolha',
             instr: 'Likes and dislikes. Choose the correct option.',
             itens: [
-              'I [*love / loves / loving] reading comics on the weekend.',
+              'I [loves / *love / loving] reading comics on the weekend.',
               "My sister can't stand [*getting up / get up / gets up] early.",
-              'A: Do you like soccer? B: [Yes, I like. / *Yes, I do. / Yes, I am.]',
-              "I don't mind [*helping / to helping / help] my mom in the kitchen.",
-              'My friends are really [*good at / good in / good on] video games.',
-              "A: I don't like spinach. B: [*Me neither. / Me too. / So do I.]"
+              'A: Do you like soccer? B: [Yes, I am. / Yes, I like. / *Yes, I do.]',
+              "I don't mind [help / *helping / to helping] my mom in the kitchen.",
+              'My friends are really [good in / good on / *good at] video games.',
+              "A: I don't like spinach. B: [Me too. / *Me neither. / So do I.]"
             ]
           }
         ]
@@ -191,7 +191,7 @@
             texto: TEXTO,
             itens: [
               { q: "What did Carla's grandmother use to make?", op: ['bread and jam', 'cheese and corn cake', 'pizza and pasta'], c: 1 },
-              { q: 'Why was Carla unhappy one summer?', op: ['She lost her favorite cards.', "She broke her arm and couldn't swim.", "Her cousins didn't visit the farm."], c: 1 },
+              { q: 'Why was Carla unhappy one summer?', op: ['She lost her favorite cards.', "Her cousins didn't visit the farm.", "She broke her arm and couldn't swim."], c: 2 },
               { q: 'What is Carla doing at the moment?', op: ['She is planning a trip to the farm.', 'She is learning to ride a horse.', 'She is moving to a small town.'], c: 0 }
             ]
           },
