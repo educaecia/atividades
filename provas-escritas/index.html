@@ -149,6 +149,7 @@ tr.pend td{background:#fffbea}
 <div class="toast" id="toast"></div>
 
 <script>window.EXAMS = [];</script>
+<script src="provas/aluna-a2-2026-2.js"></script>
 <script src="provas/demo-2026-2.js"></script>
 
 <script>
@@ -297,8 +298,7 @@ function answeredCount(E, A) { return E.units.filter(u => answered(u, A)).length
 // mode: 'st' (aluna, editável) · 'live' (professora, espelho somente leitura)
 function attrs(mode, key, foc) { return mode === 'st' ? `data-k="${key}"` : `disabled data-kk="${key}" ${foc && foc === key ? 'data-foc="1"' : ''}`; }
 function inputGap(seg, A, mode, foc) {
-  const len = Math.max(...(seg.acc || ['']).map(s => s.length), 6);
-  const sz = Math.min(Math.max(len + 4, 9), 34);
+  const sz = 20;   // tamanho igual em todas as lacunas, para não dar pista da resposta
   return `<input class="gp" type="text" size="${sz}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="${esc(A[seg.key] || '')}" ${attrs(mode, seg.key, foc)}>`;
 }
 function pills(seg, A, mode) {
