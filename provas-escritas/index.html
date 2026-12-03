@@ -149,9 +149,10 @@ tr.pend td{background:#fffbea}
 <div class="toast" id="toast"></div>
 
 <script>window.EXAMS = [];</script>
-<script src="provas/aluna-a2-2026-2.js"></script>
-<script src="provas/b1-final-2026-2.js"></script>
-<script src="provas/demo-2026-2.js"></script>
+<script>
+  // provas carregadas sempre na versão mais nova (evita o navegador mostrar uma versão antiga guardada)
+  ['aluna-a2-2026-2', 'b1-final-2026-2', 'demo-2026-2'].forEach(f => document.write('<script src="provas/' + f + '.js?v=' + Date.now() + '"><\/script>'));
+</script>
 
 <script>
 'use strict';
