@@ -616,6 +616,7 @@ function route() {
   if (!me()) return loginView();
   const h = location.hash.replace(/^#\/?/, '').split('/');
   if (h[0] === 'r' && h[1]) return monitor(decodeURIComponent(h[1]), h[2] || 'live');
+  if (h[0] === 'ver' && h[1]) return preview(decodeURIComponent(h[1]));
   home();
 }
 function loginView() {
@@ -653,7 +654,8 @@ function home() {
     app.innerHTML = `<div class="wrap mid">
       <div class="card"><label class="lb" style="margin-top:0">Prova</label>
         <select class="inp" id="ex">${EXAMS.map(x => `<option value="${x.id}" ${x.id === E.id ? 'selected' : ''}>${esc(x.nome)} · ${esc(x.titulo || 'Written Exam')} · ${esc(x.semestre)}</option>`).join('')}</select>
-        <p class="mut" style="margin:10px 0 0">${esc(E.livro || '')} · ${E.acts.length} atividades · ${E.nCount} respostas contadas${E.duracao ? ` · ${E.duracao} min` : ' · sem limite de tempo'}</p></div>
+        <p class="mut" style="margin:10px 0 0">${esc(E.livro || '')} · ${E.acts.length} atividades · ${E.nCount} respostas contadas${E.duracao ? ` · ${E.duracao} min` : ' · sem limite de tempo'}</p>
+        <a class="btn sm" style="margin-top:12px" href="#/ver/${encodeURIComponent(E.id)}">Ver prova completa e gabarito</a></div>
       <div class="card"><table class="t"><tr><th>Aluno(a)</th><th>Situação</th><th>Respondidas</th><th>Resultado</th><th></th></tr>${rows}</table>
       <p class="tiny" style="margin:12px 0 0">Cada aluno(a) recebe um link próprio. Envie o link na hora da prova e clique em “Acompanhar” para ver a tela dele(a) em tempo real.</p></div>
       <p class="center"><button class="btn sm sec2" id="out">Sair</button></p></div>`;
@@ -677,6 +679,36 @@ function home() {
   listen(`${ROOT}/r`, H, draw);
 }
 function copyLink(code) { const l = linkFor(code); (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(() => toast('Link copiado: ' + l), () => prompt('Copie o link:', l)); }
+
+/* ---- prova completa para a professora revisar (sem precisar de aluno) ---- */
+function preview(id) {
+  const E = exam(id); if (!E) { location.hash = '#/'; return; }
+  setTtl(`${E.nome} · ${E.semestre}`, 'Prova completa');
+  const vid = a => {
+    if (!a.video) return '';
+    const y = ytId(a.video), s = videoSrc(a.video);
+    return `<div class="vid">${y ? `<iframe src="https://www.youtube.com/embed/${y}?rel=0" allowfullscreen></iframe>` : s ? `<video controls preload="metadata" src="${esc(s)}"></video>` : ''}</div>
+      <div class="tiny" style="margin-top:6px">${a.maxPlays ? `A aluna pode assistir ${a.maxPlays} vez(es).` : 'Sem limite de vezes para a aluna.'}</div>`;
+  };
+  const gab = a => {
+    const notes = [a.fonte, a.nota].filter(Boolean).join(' · ');
+    if (a.tipo === 'paragrafo') return `<div class="gabk card" style="margin-top:-6px;border-top-left-radius:0;border-top-right-radius:0"><b>Correção</b><div class="tiny">${a.min ? `${a.min}–${a.max || '…'} palavras · ` : ''}${a.conta ? 'conta como 1 resposta' : 'não entra na porcentagem'}</div>${notes ? `<div class="tnote">${esc(notes)}</div>` : ''}</div>`;
+    return `<div class="gabk card" style="margin-top:-6px;border-top-left-radius:0;border-top-right-radius:0;background:#fbfafe">
+      <div class="row"><b class="sp">Gabarito · ${a.code}</b><span class="chip">${a.units.length} resposta${a.units.length > 1 ? 's' : ''}</span></div>
+      ${notes ? `<div class="tnote">${esc(notes)}</div>` : ''}
+      <table class="ct">${a.units.map(u => `<tr><td class="l">${u.lab}</td><td>${expText(E, u)}</td><td class="tiny" style="width:150px;white-space:nowrap">${autoMarkable(E, u) ? 'correção automática' : 'professora corrige'}</td></tr>`).join('')}</table></div>`;
+  };
+  app.innerHTML = `<div class="wrap mid">
+    <div class="card noprint"><div class="row"><a class="btn sm sec2" href="#/">← Lista</a><span class="sp"></span>
+      <label class="row tiny" style="gap:6px"><input type="checkbox" id="gab" checked> Mostrar gabarito</label>
+      <button class="btn sm sec2" id="prt">Imprimir</button></div>
+      <p class="mut" style="margin:10px 0 0">${E.acts.length} atividades · ${E.nCount} respostas contadas${E.duracao ? ` · ${E.duracao} min${E.fimAutomatico !== false ? ', com entrega automática' : ''}` : ' · sem limite de tempo'}. Esta é a prova exatamente como a aluna vê, só que sem poder responder.</p></div>
+    ${E.acts.map(a => `<div style="margin-bottom:22px">${renderAct(E, a, {}, 'live', null, { video: vid(a) })}${gab(a)}</div>`).join('')}
+  </div>`;
+  $('#gab').onchange = e => $$('.gabk').forEach(x => x.style.display = e.target.checked ? '' : 'none');
+  $('#prt').onclick = () => print();
+}
+function autoMarkable(E, u) { const a = E.acts[u.ai]; if (a.tipo === 'aberta' || a.tipo === 'paragrafo') return false; return !u.parts.some(p => p.seg && p.seg.open); }
 
 /* ---- acompanhamento ao vivo + correção ---- */
 let M = null;
