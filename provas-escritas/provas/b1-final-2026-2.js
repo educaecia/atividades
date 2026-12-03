@@ -23,7 +23,7 @@
     semestre: '2026/2',
     titulo: 'Written Exam',
     livro: 'English File Pre-Intermediate · Files 1–10',
-    alunos: [['B1-1', 'Aluno(a) B1 (nome a confirmar)']],
+    alunos: [['GUILHERME', 'Guilherme']],
     duracao: 90,
     fimAutomatico: true,
     intro: 'Read the instructions carefully. Answer in English. Do not use a dictionary, translator or notes.',
