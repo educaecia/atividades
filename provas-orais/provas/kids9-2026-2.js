@@ -61,7 +61,7 @@ EXAMS.push({
     audio: true,
     titulo: 'Hana and Daniel: Do you cook much?',
     fonte: 'elllo.org · Views #1450 · Hana and Daniel · Cooking (A2)',
-    video: '',
+    video: 'https://drive.google.com/file/d/1LbWPbhaAGCxHfD0rAhtaw_Lxqa5Mb5G1/view',
     instrucao: 'Listen to Hana and Daniel. Are the sentences True or False?',
     itens: [
       { q: 'Hana cooks often.', op: ['True', 'False'], c: 0 },
