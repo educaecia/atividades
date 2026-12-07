@@ -672,6 +672,8 @@ function home() {
     const aid = n.dataset.new, nome = E.alunos.find(a => a[0] === aid)[1], code = newCode(), id = ridOf(E, aid);
     const rec = { exam: E.id, aluno: { id: aid, nome }, code, criado: Date.now(), prof: me(), st: 'novo', ctl: { st: 'novo', extra: 0 } };
     try {
+      const ja = await get(`${ROOT}/r/${id}`);   // outra professora já criou o link? não sobrescrever
+      if (ja && ja.code) { copyLink(ja.code); return; }
       const a = await fetch(url(`${ROOT}/r/${id}`), { method: 'PUT', body: JSON.stringify(rec) });
       const b = await fetch(url(`${ROOT}/c/${code}`), { method: 'PUT', body: JSON.stringify(id) });
       if (!a.ok || !b.ok) throw 0;
