@@ -139,6 +139,28 @@ details.cod summary::-webkit-details-marker{display:none}details.cod summary:aft
 .gi.I{background:var(--okl,#e5f4ee);color:var(--ok)}.gi.P{background:#fff4dc;color:var(--half)}.gi.D{background:#fbe7e4;color:var(--no)}.gi.N{background:#ecebef;color:#6e6680}
 .gind{margin-top:5px}.gstot{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.gstot div{background:#faf8fd;border-radius:9px;padding:5px;text-align:center}.gstot b{display:block;font-size:17px;color:var(--p)}.gstot span{font-size:11px;color:var(--mut)}
 .gsp{margin-top:8px;padding-top:6px;border-top:1px solid #f1ecf7;font-size:13px}.gsm{display:flex;align-items:flex-start;gap:4px;margin:3px 0;font-size:12.5px}.gsn{font-size:12.5px;color:var(--mut);font-style:italic;margin-top:4px}
+
+.btn.xs{padding:4px 10px;font-size:12.5px;border-radius:8px}select.xs{padding:4px 8px;font-size:12.5px;width:auto}
+.gsticky{position:sticky;top:64px;z-index:15;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:0 6px 18px rgba(88,63,132,.08)}
+.gbar1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.gbar1 .gtmv{font-size:22px;min-width:0;margin-left:6px}
+.gctl{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.gsegnow{font-size:12.5px;color:var(--half);font-weight:600;margin:4px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:16px}
+.gintpop{position:relative}.gintpop summary{list-style:none;cursor:pointer}.gintpop summary::-webkit-details-marker{display:none}
+.gpop{position:absolute;right:0;top:34px;width:340px;max-height:60vh;overflow:auto;background:#fff;border:1.5px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(42,26,74,.18);padding:10px 14px;z-index:30}
+.gpop div{padding:4px 0;border-bottom:1px solid #f1ecf7;font-size:13px}
+.gmt{border-collapse:collapse;width:100%;font-size:13px}.gmt th{font-size:10.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.3px;padding:2px 3px;text-align:center;line-height:1.15;vertical-align:bottom}
+.gmt td{padding:3px 2px;text-align:center;border-top:1px solid #f1ecf7}.gmt .gsep{border-left:2px solid var(--line)}
+.gmt td.gsep{border-left:2px solid var(--line)}
+.gmn{text-align:left!important;white-space:nowrap;font-weight:600;padding-right:6px!important}
+.gmc{width:52px;height:38px;border-radius:10px;border:1.8px solid #d9cfe8;background:#fff;font-size:17px;font-weight:700;color:var(--ink)}
+.gmc.f{border-color:#8f7bb8}.gmc.q{border-color:#4f8a1f}.gmc.i{border-color:#1d7a89}.gmc.h{border-color:#b07a00}.gmc.pulse{background:var(--pl)}
+.gmu{width:30px;height:38px;border-radius:10px;border:1.5px solid #e6ddf2;background:#fff;color:var(--mut)}
+.gmr{width:38px;height:38px;border-radius:10px;border:1.5px solid #d9cfe8;background:#fff;font-weight:700}.gmr.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.gmx{min-width:56px;height:38px;border-radius:10px;border:1.5px solid #d9cfe8;background:#fff;font-weight:700;font-size:14px;color:#b3a9c4}
+.gmx.I{background:var(--ok);border-color:var(--ok);color:#fff}.gmx.P{background:var(--half);border-color:var(--half);color:#fff}.gmx.D{background:var(--no);border-color:var(--no);color:#fff}.gmx.N{background:#8a8199;border-color:#8a8199;color:#fff}
+.gleg{margin-top:5px}
+.gnotes4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.gnotes4 .gnote{min-height:62px;margin:0}
+@media(max-width:1100px){.gnotes4{grid-template-columns:1fr 1fr}}
 /* prova em grupo */
 .gbal{display:grid;grid-template-columns:16px 70px 1fr 24px;gap:6px;align-items:center;font-size:12.5px;margin:3px 0}.gbal .gbn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gbar{height:7px;background:#eee8f6;border-radius:4px;overflow:hidden}.gbar i{display:block;height:100%;background:var(--p)}
@@ -1227,8 +1249,7 @@ function gGo(i) {
   gRender(); window.scrollTo(0, 0);
 }
 function gRender() {
-  const three = gCur().k === 'part';
-  app.innerHTML = `<div class="wrap wide"><div class="run grp ${three ? '' : 'grp2'}"><div class="side" id="side"></div><div id="main"></div>${three ? '<div class="side notesp gqs" id="notes"></div>' : ''}</div></div>`;
+  app.innerHTML = `<div class="wrap wide"><div class="run grp grp2"><div class="side" id="side"></div><div id="main"></div></div></div>`;
   gMain(); gSide(); gNotes();
 }
 function gSide() {
@@ -1262,6 +1283,7 @@ function gMark(st) {
 let gIntOpen = false;
 function gNotes() {
   const el = $('#notes'); if (!el) return;
+  if (el) return;
   el.innerHTML = `<div class="card gquick"><label class="lb" style="margin-top:0">Registro rápido</label>
     ${gWs().map(w => { const t = GR[w].t || {}; return `<div class="gqrow"><div class="gqn"><span class="gl">${w}</span>${esc(GR[w].aluno.nome.split(' ')[0])}</div>
       <div class="gcnt">${G_CONT.map(([k, lab]) => `<button class="gc ${k}" data-gc="${w}" data-k="${k}" title="${lab}"><span>${lab === 'Perguntou' ? 'Pergunta' : lab}</span><b>${t[k] || 0}</b></button>`).join('')}<button class="gc undo" data-gu="${w}" title="Desfazer o último toque deste aluno">↶</button></div></div>`; }).join('')}
@@ -1307,7 +1329,9 @@ function gTick() {
   const el = $('#gtm'); if (!el) return;
   const ms = gTm(st.i), m = ms / 60000, p = E.partes[st.i];
   el.textContent = mmss(ms / 1000); el.classList.toggle('over', m > p.min);
-  $$('[data-seg]').forEach(s => { const [a, b] = s.dataset.seg.split('–').map(Number); s.classList.toggle('on', m >= a && m < b); });
+  let curTxt = '';
+  $$('[data-seg]').forEach(s => { const [a, b] = s.dataset.seg.split('–').map(Number); const on = m >= a && m < b; s.classList.toggle('on', on); if (on) curTxt = s.textContent.replace(/^(\S+ min)/, '$1 · '); });
+  const sg = $('#gseg'); if (sg) sg.textContent = curTxt ? 'Agora: ' + curTxt : (m >= p.min ? 'Tempo da parte esgotado' : '');
 }
 function gTimer(i, act) {
   const t = Object.assign({ a: 0, s: null }, (G.tm || {})[i] || {});
@@ -1335,31 +1359,49 @@ function gMain() {
       <b>I</b> = independente · <b>P</b> = com apoio · <b>D</b> = dificuldade · <b>N/O</b> = não observado (não é o mesmo que D).</div>
       <div class="hint">Materiais impressos: os 4 cartões da Part 2 (entregar só na Part 2) e o seu cartão do balcão. Os alunos não recebem nada antes.</div>${nav}</div>`;
   } else if (st.k === 'part') {
-    const p = E.partes[st.i], t = (G.tm || {})[st.i] || {}, lv = GLIVE.v.v || {};
-    let ctrl = '', apoio = '';
+    const p = E.partes[st.i], t = (G.tm || {})[st.i] || {}, lv = GLIVE.v.v || {}, cor = G_COR[p.cor] || 'var(--p)';
+    const ms = p.marcas || [], sh = p.curtas || ms;
+    let ctrl = '', extra = '';
     if (p.imprevistos) {
-      ctrl = `<div class="vctl"><b>Tela da sala</b>${Object.entries(p.imprevistos).map(([k, x]) => `<button class="btn sm ${lv.tw === k ? '' : 'sec2'}" data-tw="${k}">Revelar: ${esc(x.t)}</button>`).join('')}<button class="btn sm sec2" data-tw="">Esconder imprevisto</button></div>`;
-      apoio = `<details class="gdet" open><summary>Cartões dos alunos (o que cada um tem)</summary><div class="gcards">${gWs().map(w => `<div><b>${w} · ${esc(GR[w].aluno.nome.split(' ')[0])}</b><ul>${(p.cartoes[w] || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></details>
+      ctrl = `<span class="gctl"><span class="tiny">TV:</span>${Object.entries(p.imprevistos).map(([k, x]) => `<button class="btn xs ${lv.tw === k ? '' : 'sec2'}" data-tw="${lv.tw === k ? '' : k}">${lv.tw === k ? 'Esconder: ' : ''}${esc(x.t)}</button>`).join('')}</span>`;
+      extra = `<details class="gdet"><summary>Cartões dos alunos</summary><div class="gcards">${gWs().map(w => `<div><b>${w} · ${esc(GR[w].aluno.nome.split(' ')[0])}</b><ul>${(p.cartoes[w] || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></details>
         <details class="gdet"><summary>Seu papel no balcão de informações</summary><div class="hint"><b>${esc(p.balcao.abre)}</b><br>${esc(p.balcao.regra)}</div><table class="t">${p.balcao.info.map(([a, b]) => `<tr><td style="width:170px"><b>${esc(a)}</b></td><td>${esc(b)}</td></tr>`).join('')}</table></details>
-        <details class="gdet"><summary>Chave: soluções possíveis (só para você)</summary>${p.chave.map(x => `<p style="font-size:14px">${esc(x)}</p>`).join('')}</details>`;
+        <details class="gdet"><summary>Chave: soluções possíveis</summary>${p.chave.map(x => `<p style="font-size:14px">${esc(x)}</p>`).join('')}</details>`;
     }
     if (p.temas) {
       const tp = lv.tema || gTopic, T = p.temas[tp];
-      ctrl = `<div class="vctl"><b>Tela da sala</b><button class="btn sm ${lv.st === 'stmt' ? '' : 'sec2'}" data-p3="stmt">Mostrar a frase</button><button class="btn sm ${lv.st === 'stmt' ? 'sec2' : ''}" data-p3="">Só instruções</button>
-        <span class="sp"></span><select id="gtopic" style="width:auto">${Object.entries(p.temas).map(([k, x]) => `<option value="${k}" ${tp === k ? 'selected' : ''}>${esc(x.nome)}</option>`).join('')}</select></div>
-        <div class="hint"><b>${esc(T.frase)}</b><div class="tiny" style="margin-top:4px">${esc(T.cena)}</div></div>`;
-      apoio = `<details class="gdet"><summary>Estímulos (um de cada vez, só se a conversa parar)</summary><ul>${T.estimulos.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`;
+      ctrl = `<span class="gctl"><span class="tiny">TV:</span><button class="btn xs ${lv.st === 'stmt' ? '' : 'sec2'}" data-p3="${lv.st === 'stmt' ? '' : 'stmt'}">${lv.st === 'stmt' ? 'Esconder a frase' : 'Mostrar a frase'}</button>
+        <select id="gtopic" class="xs">${Object.entries(p.temas).map(([k, x]) => `<option value="${k}" ${tp === k ? 'selected' : ''}>${esc(x.nome)}</option>`).join('')}</select></span>`;
+      extra = `<div class="hint"><b>${esc(T.frase)}</b><div class="tiny" style="margin-top:4px">${esc(T.cena)}</div></div>
+        <details class="gdet" open><summary>Estímulos (um de cada vez, só se a conversa parar)</summary><ul>${T.estimulos.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`;
     }
-    if (p.apoio) apoio = `<details class="gdet"><summary>Apoio: escada de intervenção</summary><ol>${p.apoio.escada.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>
+    if (p.apoio) extra = `<details class="gdet"><summary>Apoio: escada de intervenção</summary><ol>${p.apoio.escada.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>
       <details class="gdet"><summary>Perguntas de reserva (último recurso)</summary><table class="t">${p.apoio.reserva.map(([a, b]) => `<tr><td style="width:160px" class="tiny">${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</table></details>`;
-    h = `<div class="card"><div class="sec" style="color:${G_COR[p.cor] || 'var(--p)'}">Part ${st.i + 1} · ${esc(p.t)}<span class="sp"></span><span class="tiny">${p.min} min</span></div>
-      <div class="mut" style="margin:-4px 0 10px">${esc(p.objetivo)}</div>
-      <div class="gtmr"><span id="gtm" class="gtmv">0:00</span><span class="tiny">de ${p.min}:00</span>
-        ${t.s ? `<button class="btn sm sec2" data-tm="pause">Pausar</button>` : `<button class="btn sm" data-tm="play">${gTm(st.i) ? 'Continuar' : 'Iniciar'}</button>`}<button class="btn sm sec2" data-tm="reset">Zerar</button></div>
+    const evLab = { I: 'I', P: 'P', D: 'D', N: 'N/O' };
+    const rows = gWs().map(w => {
+      const R = GR[w], tt = R.t || {};
+      return `<tr><td class="gmn"><span class="gl">${w}</span>${esc(R.aluno.nome.split(' ')[0])}</td>
+        ${G_CONT.map(([k]) => `<td><button class="gmc ${k}" data-gc="${w}" data-k="${k}">${tt[k] || 0}</button></td>`).join('')}
+        <td><button class="gmu" data-gu="${w}" title="Desfazer o último toque">↶</button></td>
+        ${p.rodadas ? G_RD.map(([k], ri) => `<td class="${ri === 0 ? 'gsep' : ''}"><button class="gmr ${R.rd[k] ? 'on' : ''}" data-grd="${w}" data-k="${k}">${R.rd[k] ? '✓' : ''}</button></td>`).join('') : ''}
+        ${ms.map((m, j) => { const v = R.e[`${st.i}_${j}`] || ''; return `<td class="${j === 0 ? 'gsep' : ''}"><button class="gmx ${v}" data-gx="${w}" data-k="${st.i}_${j}" title="${esc(m)}">${v ? evLab[v] : '–'}</button></td>`; }).join('')}</tr>`;
+    }).join('');
+    h = `<div class="gsticky"><div class="gbar1"><b style="color:${cor}">Part ${st.i + 1} · ${esc(p.t)}</b>
+        <span id="gtm" class="gtmv">0:00</span><span class="tiny">/ ${p.min}:00</span>
+        ${t.s ? `<button class="btn xs sec2" data-tm="pause">Pausar</button>` : `<button class="btn xs" data-tm="play">${gTm(st.i) ? 'Continuar' : 'Iniciar'}</button>`}
+        <span class="sp"></span>${ctrl}
+        <details class="gintpop"><summary class="btn xs sec2">Frases</summary><div class="gpop">${(E.intervencoes || []).map(([a, f]) => `<div><span class="tiny">${esc(a)}</span><div>${esc(f)}</div></div>`).join('')}</div></details></div>
+      <div id="gseg" class="gsegnow"></div>
+      <div class="gscroll"><table class="gmt"><thead><tr><th></th><th>Falou</th><th>Pergunta</th><th>Iniciou</th><th>Apoio</th><th></th>
+        ${p.rodadas ? `<th class="gsep">R1 resp.</th><th>R1 perg.</th><th>R2 resp.</th><th>R2 perg.</th>` : ''}
+        ${sh.map((x, j) => `<th class="${j === 0 ? 'gsep' : ''}" title="${esc(ms[j])}">${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="tiny gleg">Toque nos números para somar. Nas marcas, cada toque alterna: – → <b>I</b> independente → <b>P</b> com apoio → <b>D</b> dificuldade → <b>N/O</b> não observado.</div></div>
+      <div class="gnotes4">${gWs().map(w => `<textarea class="gnote" data-gn="${w}" data-k="p${st.i}" placeholder="${w} · ${esc(GR[w].aluno.nome.split(' ')[0])}: evidências, frases ditas">${esc(GR[w].n['p' + st.i] || '')}</textarea>`).join('')}</div>
+      <div class="card" style="margin-top:12px"><div class="mut" style="margin:0 0 8px">${esc(p.objetivo)}</div>
       <div class="gsegs">${p.segmentos.map(([a, b]) => `<div data-seg="${a}"><b>${a} min</b><span>${esc(b)}</span></div>`).join('')}</div>
       ${p.roteiro.map(([a, b]) => `<div class="gread"><span class="tiny">${esc(a)}</span><div>${esc(b)}</div></div>`).join('')}
-      ${ctrl}${apoio}
-      <div class="ggrid">${gWs().map(w => gStudentCard(w, st.i)).join('')}</div>${nav}</div>`;
+      ${extra}
+      <div class="row" style="margin-top:8px"><span class="tiny">Cronômetro desta parte:</span><button class="btn xs sec2" data-tm="reset">Zerar</button></div>${nav}</div>`;
   } else if (st.k === 'end') {
     h = `<div class="card"><div class="sec c-p">Encerrar a prova</div><p>A tela da sala mostra a mensagem de encerramento da turma. Depois você preenche os critérios dos alunos e revisa os feedbacks, agora ou mais tarde.</p>
       ${R0.status !== 'andamento' ? '<div class="hint">A prova já foi encerrada.</div>' : ''}
@@ -1393,7 +1435,10 @@ function gMain() {
   el.innerHTML = h; gTick();
   const bk = $('#bk'), nx = $('#nx'); if (bk) bk.onclick = () => gGo(G.step - 1); if (nx) nx.onclick = () => gGo(G.step + 1);
   el.querySelectorAll('[data-tm]').forEach(b => b.onclick = () => gTimer(st.i, b.dataset.tm));
-  el.querySelectorAll('[data-grd]').forEach(b => b.onclick = () => { const w = b.dataset.grd, k = b.dataset.k, v = !GR[w].rd[k]; gSet(w, 'rd/' + k, v || null); b.classList.toggle('on', v); });
+  el.querySelectorAll('[data-grd]').forEach(b => b.onclick = () => { const w = b.dataset.grd, k = b.dataset.k, v = !GR[w].rd[k]; gSet(w, 'rd/' + k, v || null); b.classList.toggle('on', v); b.textContent = v ? '✓' : ''; });
+  el.querySelectorAll('[data-gx]').forEach(b => b.onclick = () => { const w = b.dataset.gx, k = b.dataset.k, cyc = ['', 'I', 'P', 'D', 'N'], lab = { I: 'I', P: 'P', D: 'D', N: 'N/O' }; const v = cyc[(cyc.indexOf(GR[w].e[k] || '') + 1) % cyc.length]; gSet(w, 'e/' + k, v || null); b.className = 'gmx ' + v; b.textContent = v ? lab[v] : '–'; });
+  el.querySelectorAll('[data-gc]').forEach(b => b.onclick = () => { const w = b.dataset.gc, k = b.dataset.k, n = ((GR[w].t || {})[k] || 0) + 1; gSet(w, 't/' + k, n); (GR[w].ul = GR[w].ul || []).push(k); b.textContent = n; b.classList.add('pulse'); setTimeout(() => b.classList.remove('pulse'), 250); gSide(); });
+  el.querySelectorAll('[data-gu]').forEach(b => b.onclick = () => { const w = b.dataset.gu, lg = GR[w].ul || []; const k = lg.pop(); if (!k) return toast('Nada para desfazer'); const n = Math.max(0, ((GR[w].t || {})[k] || 0) - 1); gSet(w, 't/' + k, n); const x = el.querySelector(`[data-gc="${w}"][data-k="${k}"]`); if (x) x.textContent = n; gSide(); });
   el.querySelectorAll('[data-ge]').forEach(b => b.onclick = () => { const w = b.dataset.ge, k = b.dataset.k, v = GR[w].e[k] === b.dataset.v ? null : b.dataset.v; gSet(w, 'e/' + k, v); b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x.dataset.v === v)); gSide(); });
   el.querySelectorAll('[data-gn]').forEach(t => t.oninput = () => { clearTimeout(t._t); t._t = setTimeout(() => gSet(t.dataset.gn, 'n/' + t.dataset.k, t.value), 500); });
   el.querySelectorAll('[data-tw]').forEach(b => b.onclick = () => { gSetL('v/tw', b.dataset.tw || null); gMain(); });
