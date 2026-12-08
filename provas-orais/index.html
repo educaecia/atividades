@@ -76,6 +76,7 @@ details.cod summary::-webkit-details-marker{display:none}details.cod summary:aft
 .tog input{width:20px;height:20px;accent-color:var(--p)}
 .hint{background:#f7f4fc;border-left:4px solid var(--p2);border-radius:10px;padding:9px 13px;font-size:14px;margin:0 0 12px}
 .navb{display:flex;gap:10px;margin-top:14px}
+.swbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fbf6e8;border-radius:12px;padding:8px 12px;margin:10px 0}.swv{font-size:30px;font-weight:700;color:var(--p);min-width:86px}.swv.over{color:var(--no)}.ponde{background:#fbf6e8;border-left:4px solid var(--cpic);border-radius:8px;padding:6px 12px;margin:8px 0;font-weight:600}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.thumbs img{height:70px;border-radius:8px;border:3px solid transparent;cursor:pointer}.thumbs img.on{border-color:var(--cpic)}
 .wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
 .wcell{border:1.5px solid var(--line);border-radius:12px;padding:8px;text-align:center;font-size:13px}.wcell b{display:block;font-size:20px}
@@ -305,6 +306,11 @@ function tmTick() {
   };
   upd(); tmTick.t = setInterval(upd, 500);
 }
+/* cronômetro simples (conta para cima): estado {a: ms acumulados, s: início ou null} */
+function swMs(t) { t = t || {}; return (t.a || 0) + (t.s ? Date.now() - t.s : 0); }
+function swNext(t, act) { t = t || {}; if (act === 'play') return t.s ? t : { a: t.a || 0, s: Date.now() }; if (act === 'pause') return { a: swMs(t), s: null }; return { a: 0, s: null }; }
+function swHtml(t, alvo) { t = t || {}; const ms = swMs(t); return `<div class="swbox"><b style="color:var(--cpic)">Cronômetro</b><span class="swv ${alvo && ms / 1000 > alvo ? 'over' : ''}" id="swv">${mmss(ms / 1000)}</span>${t.s ? '<button class="btn sm sec2" data-sw="pause">Pausar</button>' : `<button class="btn sm" data-sw="play">${ms ? 'Continuar' : 'Iniciar'}</button>`}<button class="btn sm sec2" data-sw="reset">Zerar</button>${alvo ? `<span class="tiny">referência: ${mmss(alvo)}</span>` : ''}</div>`; }
+function swTick(get, alvo) { clearInterval(swTick.t); swTick.t = setInterval(() => { const el = $('#swv'); if (!el) return clearInterval(swTick.t); const ms = swMs(get()); el.textContent = mmss(ms / 1000); el.classList.toggle('over', !!alvo && ms / 1000 > alvo); }, 500); }
 function newCode() { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; let s = ''; for (let i = 0; i < 5; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
 
 /* ================= FIREBASE (REST + SSE) ================= */
@@ -647,6 +653,7 @@ function dMain() {
     const p = E.partes[st.i], foto = (DLIVE.v.v && DLIVE.v.v.foto) || 'A';
     h = `<div class="card"><div class="sec" style="color:${DUO_COR[p.cor] || 'var(--p)'}">Part ${st.i + 1} · ${esc(p.t)} <span class="chip" style="margin-left:8px">${esc(p.modo || '')}</span><span class="sp"></span><span class="tiny">${p.min ? p.min + ' min' : ''}</span></div>
       ${p.guia ? `<div class="hint">${p.guia}</div>` : ''}
+      ${p.tela && p.tela.fotos ? swHtml((D.pt || {})[st.i], 60) : ''}
       ${p.tela && p.tela.fotos ? `<div class="vctl"><b style="color:var(--cpic)">Tela da sala</b>${DP.map(w => [w, 'Foto ' + w]).concat([['AB', DP.length === 3 ? 'As três' : 'As duas']]).map(([k, t]) => `<button class="btn sm ${foto === k ? '' : 'sec2'}" data-foto="${k}">${t}</button>`).join('')}</div>
         <div class="${grid}">${DP.map(w => `<img src="${p.tela.fotos[w]}" style="width:100%;border-radius:10px">`).join('')}</div>` : ''}
       ${p.tela && p.tela.texto ? `<div class="mut" style="margin:8px 0 4px">Clique nas palavras lidas com erro: elas vão para a aluna que leu aquele trecho.</div><div class="rtext small"><h2>${esc(p.tela.texto.titulo)}</h2>${p.tela.texto.paras.map(([w, t], pi) => { let wi = 0; return `<p><span class="chip" style="margin-right:6px">${w}</span>${t.split(/(\s+)/).map(tok => { if (!tok.trim()) return tok; const k = `${st.i}-${pi}-${wi++}`, c = cleanW(tok); return c ? `<span class="wd ${dR(w).rw[k] ? 'bad' : ''}" data-dw="${w}" data-k="${k}" data-c="${esc(c)}">${esc(tok)}</span>` : esc(tok); }).join('')}</p>`; }).join('')}</div>` : ''}
@@ -677,6 +684,8 @@ function dMain() {
   const bk = $('#bk'), nx = $('#nx'); if (bk) bk.onclick = () => dGo(D.step - 1); if (nx) nx.onclick = () => dGo(D.step + 1);
   el.querySelectorAll('[data-it]').forEach(b => b.onclick = () => { dSet(b.dataset.w, 'm/' + b.dataset.it, b.dataset.k); dMain(); dSide(); });
   el.querySelectorAll('[data-foto]').forEach(b => b.onclick = () => { dSetL('v/foto', b.dataset.foto); dMain(); });
+  el.querySelectorAll('[data-sw]').forEach(b => b.onclick = () => { dSetD('pt/' + st.i, swNext((D.pt || {})[st.i], b.dataset.sw)); dMain(); });
+  if (st.k === 'part' && E.partes[st.i].tela && E.partes[st.i].tela.fotos) swTick(() => (D.pt || {})[st.i], 60);
   el.querySelectorAll('[data-dw]').forEach(w => w.onclick = () => { const R = dR(w.dataset.dw), k = w.dataset.k; if (R.rw[k]) { dSet(w.dataset.dw, 'rw/' + k, null); w.classList.remove('bad'); } else { dSet(w.dataset.dw, 'rw/' + k, w.dataset.c); w.classList.add('bad'); } });
   el.querySelectorAll('[data-cw]').forEach(sl => sl.onchange = () => { dSet(sl.dataset.cw, 'c/' + sl.dataset.ci, sl.value === '' ? null : +sl.value); dSide(); });
   el.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { dTab = b.dataset.tab; dMain(); });
@@ -753,6 +762,7 @@ function onLive() {
   renderSide();
   if (STEPS[R.step] && STEPS[R.step].k === 'watch') renderMainWatchLive();
   if (STEPS[R.step] && STEPS[R.step].k === 'spk' && LIVE.v.card !== onLive.lastCard) { onLive.lastCard = LIVE.v.card; renderMain(); }
+  if (STEPS[R.step] && STEPS[R.step].k === 'pic' && ((LIVE.v.v && LIVE.v.v.page) || 0) !== onLive.lastPg) { onLive.lastPg = (LIVE.v.v && LIVE.v.v.page) || 0; renderMain(); }
 }
 function cur() { return STEPS[Math.min(R.step || 0, STEPS.length - 1)]; }
 function studentViewFor(st) {
@@ -867,7 +877,8 @@ function renderMain() {
     const pg = (LIVE.v.v && LIVE.v.v.page) || 0;
     h = `<div class="card"><div class="sec c-pic">Picture</div>
       <div class="story">${esc(E.picture.backstory)}</div>
-      <div class="mut">O aluno vê a história e o álbum. Clique numa página para mostrá-la na tela dele.</div>
+      ${swHtml(R.pt)}
+      ${E.picture.imgs.length > 1 ? `<div class="ponde" id="ponde">O aluno está vendo: ${esc(E.picture.label || 'Página')} ${pg + 1} de ${E.picture.imgs.length}</div><div class="mut">Quando o aluno troca de imagem, a marcação abaixo muda sozinha. Você também pode clicar numa imagem para mostrá-la na tela dele.</div>` : '<div class="mut">O aluno vê a história e a imagem.</div>'}
       <div class="thumbs">${E.picture.imgs.map((s, i) => `<img src="${s}" data-pg="${i}" class="${i === pg ? 'on' : ''}" alt="">`).join('')}</div>
       <img class="album" src="${E.picture.imgs[pg]}" alt="">
       <div class="hint" style="margin-top:12px">Esta parte não vale ponto: avalie nos critérios.</div>
@@ -932,6 +943,8 @@ function renderMain() {
   const sr = $('#spkreset'); if (sr) sr.onclick = () => { setL('card', null); renderMain(); };
   if (st.k === 'spk') tmTick();
   el.querySelectorAll('[data-pg]').forEach(im => im.onclick = () => { setL('v/page', +im.dataset.pg); renderMain(); });
+  el.querySelectorAll('[data-sw]').forEach(b => b.onclick = () => { setR('pt', swNext(R.pt, b.dataset.sw)); renderMain(); });
+  if (st.k === 'pic') swTick(() => R.pt); onLive.lastPg = (LIVE.v.v && LIVE.v.v.page) || 0;
   el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { setR('c/' + b.dataset.c, +b.dataset.v); renderMain(); renderSide(); });
   el.querySelectorAll('[data-wd]').forEach(w => w.onclick = () => { const k = w.dataset.wd; if (R.rw[k]) { setR('rw/' + k, null); w.classList.remove('bad'); } else { setR('rw/' + k, w.dataset.c); w.classList.add('bad'); } const l = readWords(R); $('#rwl').textContent = l.length ? 'Marcadas: ' + l.join(', ') : 'Nenhuma palavra marcada.'; renderSide(); });
   const vs = $('#vshow'); if (vs) vs.onchange = () => setL('vid', vs.checked);
