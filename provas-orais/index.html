@@ -188,6 +188,22 @@ details.cod summary::-webkit-details-marker{display:none}details.cod summary:aft
 .gann{background:#c9483e;color:#fff;border-radius:16px;padding:16px 20px;margin:0 0 14px}.gannt{font-size:22px;font-weight:600;line-height:1.4}
 .gstmt{font-size:28px;font-weight:700;color:var(--ccrit);line-height:1.35;margin:4px 0 14px}
 .gchips{display:flex;flex-wrap:wrap;gap:8px}.gchips span{background:#f7eef2;color:var(--ccrit);border-radius:20px;padding:6px 14px;font-weight:600;font-size:16px}
+
+/* quadro compacto (sobrescreve) */
+.gsticky{padding:6px 10px;border-radius:12px;top:62px}
+.gbar1{gap:6px}.gbar1>b{font-size:14px}.gbar1 .gtmv{font-size:17px}.btn.xs{padding:3px 8px;font-size:11.5px}select.xs{padding:3px 6px;font-size:11.5px}
+.gsegnow{font-size:11.5px;margin:1px 0 3px;min-height:14px}
+.gmt{font-size:12px}.gmt th{font-size:9px;padding:1px 2px}.gmt td{padding:1px 2px}
+.gmn .gl{width:20px;height:20px;font-size:11px;margin-right:4px}
+.gmc{width:42px;height:28px;font-size:14px;border-radius:8px;border-width:1.5px}
+.gmu{width:24px;height:28px;border-radius:8px;font-size:12px}
+.gmr{width:30px;height:28px;border-radius:8px;font-size:12px}
+.gmx{min-width:44px;height:28px;border-radius:8px;font-size:12px}
+.gleg{margin:6px 2px 0}
+.run.grp #main{font-size:14px}
+.run.grp .gread{font-size:13.5px;padding:7px 11px}.run.grp .gsegs div{font-size:12.5px;padding:4px 8px}
+.run.grp .gdet summary{font-size:13px}.run.grp .gdet ul,.run.grp .gdet ol,.run.grp .gdet .t{font-size:13px}
+.gnotes4{gap:6px;margin-top:8px}.gnotes4 .gnote{min-height:46px;font-size:12.5px;padding:6px 8px}
 </style>
 </head>
 <body>
@@ -1395,7 +1411,8 @@ function gMain() {
       <div class="gscroll"><table class="gmt"><thead><tr><th></th><th>Falou</th><th>Pergunta</th><th>Iniciou</th><th>Apoio</th><th></th>
         ${p.rodadas ? `<th class="gsep">R1 resp.</th><th>R1 perg.</th><th>R2 resp.</th><th>R2 perg.</th>` : ''}
         ${sh.map((x, j) => `<th class="${j === 0 ? 'gsep' : ''}" title="${esc(ms[j])}">${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
-      <div class="tiny gleg">Toque nos números para somar. Nas marcas, cada toque alterna: – → <b>I</b> independente → <b>P</b> com apoio → <b>D</b> dificuldade → <b>N/O</b> não observado.</div></div>
+</div>
+      <div class="tiny gleg">Toque nos números para somar. Nas marcas, cada toque alterna: – → <b>I</b> independente → <b>P</b> com apoio → <b>D</b> dificuldade → <b>N/O</b> não observado.</div>
       <div class="gnotes4">${gWs().map(w => `<textarea class="gnote" data-gn="${w}" data-k="p${st.i}" placeholder="${w} · ${esc(GR[w].aluno.nome.split(' ')[0])}: evidências, frases ditas">${esc(GR[w].n['p' + st.i] || '')}</textarea>`).join('')}</div>
       <div class="card" style="margin-top:12px"><div class="mut" style="margin:0 0 8px">${esc(p.objetivo)}</div>
       <div class="gsegs">${p.segmentos.map(([a, b]) => `<div data-seg="${a}"><b>${a} min</b><span>${esc(b)}</span></div>`).join('')}</div>
