@@ -31,6 +31,7 @@ EXAMS.push({
       d: { 100: 'Facilmente compreensível; entonação e acentuação adequadas; pouca interferência.', 75: 'Compreensível; interferência ocasional.', 50: 'Geralmente compreensível, com algum esforço do ouvinte.', 25: 'Frequentemente difícil de entender.', 0: 'Incompreensível.' } }
   ],
 
+  /* mc em cada parte: a que critérios (índices de crit) cada marca dá indício */
   /* frases de intervenção (sempre visíveis na tela da professora) */
   intervencoes: [
     ['Silêncio prolongado', 'Take a moment. What is your main idea?'],
@@ -67,6 +68,7 @@ EXAMS.push({
         ]
       },
       marcas: ['Desenvolveu as respostas (razões, exemplos)', 'Fez perguntas conectadas ao que foi dito', 'Demonstrou escuta (retomou falas dos colegas)'],
+      mc: [[3, 2], [0], [0]],
       tela: {
         instr: 'Answer the question. Then ask a classmate a new question connected to something someone has just said.',
         regras: ['Round 1: ask the next person at the table.', "Round 2: you choose who to ask, someone who hasn't answered yet in this round.", 'Not enough: "And you?" · "What about you?" · "Do you agree?"'],
@@ -110,6 +112,7 @@ EXAMS.push({
         'Os dados escondidos que precisam aparecer: carteirinha (C) → desconto; kits retirados por uma pessoa (B) → grupo dividido; bolsa pesada (D) → evitar 30 min a pé, bagagem no expresso.'
       ],
       marcas: ['Explicou a informação do seu cartão (sem ler)', 'Fez perguntas para obter informação', 'Contribuiu para a decisão do grupo', 'Adaptou-se ao imprevisto', 'Interagiu com o balcão (pediu e confirmou informações)'],
+      mc: [[1, 3], [0], [0, 3], [1], [0, 1]],
       tela: {
         titulo: 'Mission: Make It to the Open Day',
         texto: "You are four friends traveling together to the Open Day at Westbridge University. You have just arrived at Central Station, but your bus to Westbridge has been cancelled. It's 9:45 a.m. Each of you has different information on a private card. Together, find the best way to get to the Main Hall in time. (The clock stops while you plan.)",
@@ -142,6 +145,7 @@ EXAMS.push({
         }
       },
       marcas: ['Posicionou-se com razão ou exemplo', 'Reagiu às ideias dos colegas', 'Fez perguntas ou questionou argumentos', 'Concluiu considerando a discussão'],
+      mc: [[3], [0], [0], [3, 0]],
       tela: {
         instr: ['Think (2 min): read the statement. You can make short notes.', 'Your view (about 1 min each): give your opinion with a reason or an example.', 'Discussion (about 10 min): react, ask, agree or disagree politely.', 'Final view (about 1 min each): has anything changed your mind?'],
         nota: 'There is no correct opinion. You are assessed on how you communicate, not on what you think.'

@@ -125,6 +125,20 @@ details.cod summary::-webkit-details-marker{display:none}details.cod summary:aft
 .aud{display:flex;align-items:center;gap:14px;background:#f1f7ea;border-radius:16px;padding:18px 20px;margin:0 0 14px}.aud .ic{width:46px;height:46px;border-radius:50%;background:var(--cw);flex:none;display:flex;align-items:center;justify-content:center}.aud .ic:before{content:'';border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}.aud.on .ic:before{border:0;width:14px;height:16px;border-left:5px solid #fff;border-right:5px solid #fff;margin:0;box-sizing:border-box}.aud b{display:block}.aud audio{width:100%}
 .vid{position:relative;width:100%;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;margin:0 0 14px}.vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0}
 
+
+.run.grp2{grid-template-columns:250px minmax(0,1fr)}
+.gqs{position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto}
+.gquick{padding:14px}.gqrow{padding:7px 0;border-bottom:1px solid #f1ecf7}.gqrow:last-of-type{border-bottom:0}
+.gqn{display:flex;align-items:center;font-weight:600;font-size:14px;margin-bottom:5px}
+.gquick .gcnt{grid-template-columns:repeat(4,1fr) 30px;gap:4px}.gquick .gc{padding:5px 2px;font-size:10.5px}.gquick .gc b{font-size:16px}
+.gintd summary{cursor:pointer;font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
+.gscroll{overflow-x:auto}
+@media(max-width:1150px){.run.grp .gqs{grid-column:2;grid-row:1;position:static;max-height:none}.run.grp #main{grid-row:2}.run.grp .side:first-child{grid-row:1 / span 2}}
+
+.gi{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin:2px 3px 0 0;background:#eee8f6;color:var(--mut);min-width:22px;text-align:center}
+.gi.I{background:var(--okl,#e5f4ee);color:var(--ok)}.gi.P{background:#fff4dc;color:var(--half)}.gi.D{background:#fbe7e4;color:var(--no)}.gi.N{background:#ecebef;color:#6e6680}
+.gind{margin-top:5px}.gstot{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.gstot div{background:#faf8fd;border-radius:9px;padding:5px;text-align:center}.gstot b{display:block;font-size:17px;color:var(--p)}.gstot span{font-size:11px;color:var(--mut)}
+.gsp{margin-top:8px;padding-top:6px;border-top:1px solid #f1ecf7;font-size:13px}.gsm{display:flex;align-items:flex-start;gap:4px;margin:3px 0;font-size:12.5px}.gsn{font-size:12.5px;color:var(--mut);font-style:italic;margin-top:4px}
 /* prova em grupo */
 .gbal{display:grid;grid-template-columns:16px 70px 1fr 24px;gap:6px;align-items:center;font-size:12.5px;margin:3px 0}.gbal .gbn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gbar{height:7px;background:#eee8f6;border-radius:4px;overflow:hidden}.gbar i{display:block;height:100%;background:var(--p)}
@@ -1213,7 +1227,8 @@ function gGo(i) {
   gRender(); window.scrollTo(0, 0);
 }
 function gRender() {
-  app.innerHTML = `<div class="wrap wide"><div class="run"><div class="side" id="side"></div><div id="main"></div><div class="side notesp" id="notes"></div></div></div>`;
+  const three = gCur().k === 'part';
+  app.innerHTML = `<div class="wrap wide"><div class="run grp ${three ? '' : 'grp2'}"><div class="side" id="side"></div><div id="main"></div>${three ? '<div class="side notesp gqs" id="notes"></div>' : ''}</div></div>`;
   gMain(); gSide(); gNotes();
 }
 function gSide() {
@@ -1244,11 +1259,46 @@ function gMark(st) {
   if (st.k === 'report') return gWs().every(w => GR[w].status === 'aprovado') ? 'ok' : gWs().some(w => GR[w].status === 'rascunho') ? 'vis' : '';
   return '';
 }
+let gIntOpen = false;
 function gNotes() {
   const el = $('#notes'); if (!el) return;
-  el.innerHTML = `<div class="card"><label class="lb" style="margin-top:0">Frases de intervenção</label>
+  el.innerHTML = `<div class="card gquick"><label class="lb" style="margin-top:0">Registro rápido</label>
+    ${gWs().map(w => { const t = GR[w].t || {}; return `<div class="gqrow"><div class="gqn"><span class="gl">${w}</span>${esc(GR[w].aluno.nome.split(' ')[0])}</div>
+      <div class="gcnt">${G_CONT.map(([k, lab]) => `<button class="gc ${k}" data-gc="${w}" data-k="${k}" title="${lab}"><span>${lab === 'Perguntou' ? 'Pergunta' : lab}</span><b>${t[k] || 0}</b></button>`).join('')}<button class="gc undo" data-gu="${w}" title="Desfazer o último toque deste aluno">↶</button></div></div>`; }).join('')}
+    <div class="tiny" style="margin-top:6px">Cada ajuda da professora conta como <b>Apoio</b>.</div></div>
+    <details class="card gintd" ${gIntOpen ? 'open' : ''}><summary>Frases de intervenção</summary>
     <div class="gint">${(E.intervencoes || []).map(([s, f]) => `<div><span class="tiny">${esc(s)}</span><div>${esc(f)}</div></div>`).join('')}</div>
-    <div class="tiny" style="margin-top:8px">Não corrija, não traduza e não complete frases. Cada ajuda conta no toque <b>Apoio</b> do aluno.</div></div>`;
+    <div class="tiny" style="margin-top:8px">Não corrija, não traduza e não complete frases.</div></details>`;
+  const d = el.querySelector('.gintd'); if (d) d.ontoggle = () => { gIntOpen = d.open; };
+  el.querySelectorAll('[data-gc]').forEach(b => b.onclick = () => { const w = b.dataset.gc, k = b.dataset.k, n = ((GR[w].t || {})[k] || 0) + 1; gSet(w, 't/' + k, n); (GR[w].ul = GR[w].ul || []).push(k); b.querySelector('b').textContent = n; b.classList.add('pulse'); setTimeout(() => b.classList.remove('pulse'), 250); gSide(); });
+  el.querySelectorAll('[data-gu]').forEach(b => b.onclick = () => { const w = b.dataset.gu, lg = GR[w].ul || []; const k = lg.pop(); if (!k) return toast('Nada para desfazer'); const n = Math.max(0, ((GR[w].t || {})[k] || 0) - 1); gSet(w, 't/' + k, n); const x = el.querySelector(`[data-gc="${w}"][data-k="${k}"] b`); if (x) x.textContent = n; gSide(); });
+}
+/* resumo para apoiar a escolha dos critérios */
+function gEvCount(R, ci) {
+  const c = { I: 0, P: 0, D: 0, N: 0 };
+  E.partes.forEach((p, i) => (p.marcas || []).forEach((m, j) => { const v = (R.e || {})[`${i}_${j}`]; if (v && (ci === undefined || ((p.mc || [])[j] || []).includes(ci))) c[v]++; }));
+  return c;
+}
+function gIndicios(R, ci) {
+  const c = gEvCount(R, ci), tot = c.I + c.P + c.D + c.N, ap = (R.t || {}).h || 0;
+  const rel = E.partes.some(p => (p.mc || []).some(x => x.includes(ci)));
+  let h = !rel ? '<span class="tiny">use suas anotações</span>' : tot ? `<span class="gi I">I ${c.I}</span><span class="gi P">P ${c.P}</span><span class="gi D">D ${c.D}</span>${c.N ? `<span class="gi N">N/O ${c.N}</span>` : ''}` : '<span class="tiny">sem marcas</span>';
+  if (ci === 1 && ap) h += `<span class="gi P">Apoio ${ap}</span>`;
+  return `<div class="gind">${h}</div>`;
+}
+function gSummary(w) {
+  const R = GR[w], t = R.t || {}, tot = gWs().reduce((a, x) => a + ((GR[x].t || {}).f || 0), 0), pf = tot ? Math.round((t.f || 0) / tot * 100) : 0;
+  const lab = { I: 'I', P: 'P', D: 'D', N: 'N/O' };
+  const parts = E.partes.map((p, i) => {
+    const marks = (p.marcas || []).map((m, j) => { const v = R.e[`${i}_${j}`]; return `<div class="gsm"><span class="gi ${v || 'x'}">${v ? lab[v] : '–'}</span>${esc(m)}</div>`; }).join('');
+    const rd = p.rodadas ? `<div class="tiny" style="margin:2px 0 4px">Rodadas: ${G_RD.map(([k, l]) => `${l} ${R.rd[k] ? '✓' : '✗'}`).join(' · ')}</div>` : '';
+    const nt = (R.n['p' + i] || '').trim();
+    return `<div class="gsp"><b>Part ${i + 1} · ${esc(p.t)}</b>${rd}${marks}${nt ? `<div class="gsn">“${esc(nt)}”</div>` : ''}</div>`;
+  }).join('');
+  const c = gEvCount(R);
+  return `<div class="gst"><div class="gsh"><span class="gl">${w}</span><b>${esc(R.aluno.nome)}</b></div>
+    <div class="gstot">${G_CONT.map(([k, l]) => `<div><b>${t[k] || 0}</b><span>${l}</span></div>`).join('')}<div><b>${pf}%</b><span>das falas</span></div></div>
+    <div class="tiny" style="margin:4px 0 6px">Marcas no total: I ${c.I} · P ${c.P} · D ${c.D} · N/O ${c.N}</div>${parts}</div>`;
 }
 /* cronômetro por parte */
 function gTm(i) { const t = (G.tm || {})[i] || {}; return (t.a || 0) + (t.s ? Date.now() - t.s : 0); }
@@ -1269,8 +1319,6 @@ function gTimer(i, act) {
 function gStudentCard(w, i) {
   const R = GR[w], p = E.partes[i], t = R.t || {};
   return `<div class="gst"><div class="gsh"><span class="gl">${w}</span><b>${esc(R.aluno.nome)}</b></div>
-    <div class="gcnt">${G_CONT.map(([k, lab]) => `<button class="gc ${k}" data-gc="${w}" data-k="${k}"><span>${lab}</span><b>${t[k] || 0}</b></button>`).join('')}
-      <button class="gc undo" data-gu="${w}" title="Desfazer o último toque deste aluno">↶</button></div>
     ${p.rodadas ? `<div class="grd">${G_RD.map(([k, lab]) => `<button class="${R.rd[k] ? 'on' : ''}" data-grd="${w}" data-k="${k}">${lab}</button>`).join('')}</div>` : ''}
     ${(p.marcas || []).map((m, j) => { const v = R.e[`${i}_${j}`]; return `<div class="gev"><span>${esc(m)}</span><span class="gevb">${G_EV.map(([k, lab, tt]) => `<button title="${tt}" class="${k} ${v === k ? 'sel' : ''}" data-ge="${w}" data-k="${i}_${j}" data-v="${k}">${lab}</button>`).join('')}</span></div>`; }).join('')}
     <textarea class="gnote" data-gn="${w}" data-k="p${i}" placeholder="Evidências e frases ditas por ${esc(R.aluno.nome.split(' ')[0])}">${esc(R.n['p' + i] || '')}</textarea></div>`;
@@ -1318,15 +1366,16 @@ function gMain() {
       <div class="navb"><button class="btn sec2" id="bk">Voltar</button><span class="sp"></span>${R0.status === 'andamento' ? `<button class="btn" id="fim">Encerrar para os alunos</button>` : `<button class="btn" id="nx">Próximo</button>`}</div></div>`;
   } else if (st.k === 'crit') {
     const sum = w => { const R = GR[w], c = { I: 0, P: 0, D: 0, N: 0 }; Object.values(R.e || {}).forEach(v => c[v] = (c[v] || 0) + 1); return `${G_CONT.map(([k, l]) => `${l} ${(R.t || {})[k] || 0}`).join(' · ')}<br>I ${c.I} · P ${c.P} · D ${c.D} · N/O ${c.N}`; };
-    h = `<div class="card"><div class="sec c-crit">Critérios</div>
+    h = `<div class="card"><div class="sec c-crit">Resumo da prova</div><div class="mut" style="margin-bottom:8px">O que cada aluno fez, a partir dos seus registros. Use para escolher os critérios abaixo.</div>
+      <div class="ggrid" style="margin-top:0">${gWs().map(gSummary).join('')}</div></div>
+      <div class="card"><div class="sec c-crit">Critérios</div>
       <div class="mut">Escala da escola: Ótimo 100 · Bom 75 · Regular 50 · Fraco 25 · Muito fraco 0. Use <b>N/O</b> só quando não houve evidência (não é o mesmo que Muito fraco). A nota é a média ponderada pelos pesos; sem conversão para nível CEFR.</div>
-      <table class="t gct"><thead><tr><th>Critério</th>${gWs().map(w => `<th>${w} · ${esc(GR[w].aluno.nome.split(' ')[0])}</th>`).join('')}</tr></thead><tbody>
-      <tr><td class="tiny">Registros durante a prova</td>${gWs().map(w => `<td class="tiny">${sum(w)}</td>`).join('')}</tr>
+      <div class="gscroll"><table class="t gct"><thead><tr><th>Critério</th>${gWs().map(w => `<th>${w} · ${esc(GR[w].aluno.nome.split(' ')[0])}</th>`).join('')}</tr></thead><tbody>
       ${E.crit.map((k, i) => `<tr><td><b>${esc(k.t)}</b> <span class="chip">${k.w}%</span><div class="tiny">${esc(k.inclui)}</div>
         <details class="gdesc"><summary class="tiny">Descritores</summary>${NIVEIS.map(n => `<div class="tiny"><b>${n[1]}</b>: ${esc(k.d[n[0]])}</div>`).join('')}</details></td>
-        ${gWs().map(w => { const v = GR[w].c[i]; return `<td><select data-cw="${w}" data-ci="${i}" style="width:auto;padding:6px 8px;font-size:13.5px"><option value="">–</option>${NIVEIS.map(n => `<option value="${n[0]}" ${v === n[0] ? 'selected' : ''}>${n[1]}</option>`).join('')}<option value="no" ${v === 'no' ? 'selected' : ''}>N/O · não observado</option></select></td>`; }).join('')}</tr>`).join('')}
+        ${gWs().map(w => { const v = GR[w].c[i]; return `<td><select data-cw="${w}" data-ci="${i}" style="width:auto;padding:6px 8px;font-size:13.5px"><option value="">–</option>${NIVEIS.map(n => `<option value="${n[0]}" ${v === n[0] ? 'selected' : ''}>${n[1]}</option>`).join('')}<option value="no" ${v === 'no' ? 'selected' : ''}>N/O · não observado</option></select>${gIndicios(GR[w], i)}</td>`; }).join('')}</tr>`).join('')}
       <tr><td><b>Nota</b></td>${gWs().map(w => { const s = calcGrp(E, GR[w]); return `<td><b>${s.obs ? pct(s.final) : '–'}</b>${s.completo ? '' : `<div class="tiny">${s.no ? `${s.no} N/O · ` : ''}${s.falta ? `faltam ${s.falta}` : ''}${s.obs ? ' · provisória' : ''}</div>`}</td>`; }).join('')}</tr>
-      </tbody></table>
+      </tbody></table></div>
       <label class="lb">Observações gerais (entram no feedback)</label>
       <div class="ggrid">${gWs().map(w => `<div><div class="tiny"><b>${w} · ${esc(GR[w].aluno.nome)}</b></div><textarea class="gnote" data-gn="${w}" data-k="geral" placeholder="Pontos positivos, o que desenvolver…">${esc(GR[w].n.geral || '')}</textarea></div>`).join('')}</div>${nav}</div>`;
   } else if (st.k === 'report') {
@@ -1344,8 +1393,6 @@ function gMain() {
   el.innerHTML = h; gTick();
   const bk = $('#bk'), nx = $('#nx'); if (bk) bk.onclick = () => gGo(G.step - 1); if (nx) nx.onclick = () => gGo(G.step + 1);
   el.querySelectorAll('[data-tm]').forEach(b => b.onclick = () => gTimer(st.i, b.dataset.tm));
-  el.querySelectorAll('[data-gc]').forEach(b => b.onclick = () => { const w = b.dataset.gc, k = b.dataset.k, n = ((GR[w].t || {})[k] || 0) + 1; gSet(w, 't/' + k, n); const lg = (GR[w].ul = GR[w].ul || []); lg.push(k); b.querySelector('b').textContent = n; b.classList.add('pulse'); setTimeout(() => b.classList.remove('pulse'), 250); gSide(); });
-  el.querySelectorAll('[data-gu]').forEach(b => b.onclick = () => { const w = b.dataset.gu, lg = GR[w].ul || []; const k = lg.pop(); if (!k) return toast('Nada para desfazer'); const n = Math.max(0, ((GR[w].t || {})[k] || 0) - 1); gSet(w, 't/' + k, n); const btn = el.querySelector(`[data-gc="${w}"][data-k="${k}"] b`); if (btn) btn.textContent = n; gSide(); });
   el.querySelectorAll('[data-grd]').forEach(b => b.onclick = () => { const w = b.dataset.grd, k = b.dataset.k, v = !GR[w].rd[k]; gSet(w, 'rd/' + k, v || null); b.classList.toggle('on', v); });
   el.querySelectorAll('[data-ge]').forEach(b => b.onclick = () => { const w = b.dataset.ge, k = b.dataset.k, v = GR[w].e[k] === b.dataset.v ? null : b.dataset.v; gSet(w, 'e/' + k, v); b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x.dataset.v === v)); gSide(); });
   el.querySelectorAll('[data-gn]').forEach(t => t.oninput = () => { clearTimeout(t._t); t._t = setTimeout(() => gSet(t.dataset.gn, 'n/' + t.dataset.k, t.value), 500); });
