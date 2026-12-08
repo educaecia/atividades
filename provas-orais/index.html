@@ -70,7 +70,7 @@ details.cod summary::-webkit-details-marker{display:none}details.cod summary:aft
 .mk.ok{border-color:var(--ok);color:var(--ok)}.mk.half{border-color:var(--half);color:var(--half)}.mk.no{border-color:var(--no);color:var(--no)}.mk.skip{border-color:#cfc6dd;color:var(--skip)}
 .mk.ok.sel{background:var(--ok);color:#fff}.mk.half.sel{background:var(--half);color:#fff}.mk.no.sel{background:var(--no);color:#fff}.mk.skip.sel{background:var(--skip);color:#fff;border-color:var(--skip)}
 .ditem{display:grid;grid-template-columns:44px 1fr 250px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.ditem .dc{font-weight:700;color:var(--p)}.dmk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.dmk .mk{padding:8px 4px;font-size:13.5px}
-.two2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .mk small{display:block;font-size:11px;font-weight:500;opacity:.85}
 .tog{display:flex;align-items:center;gap:10px;background:var(--pl);border-radius:12px;padding:10px 14px;font-size:14.5px;margin:4px 0 12px}
 .tog input{width:20px;height:20px;accent-color:var(--p)}
@@ -232,6 +232,7 @@ details.cod summary::-webkit-details-marker{display:none}details.cod summary:aft
 <script src="provas/helena-2026-2.js"></script>
 <script src="provas/daniel-mateus-2026-2.js"></script>
 <script src="provas/teens5-2026-2.js"></script>
+<script src="provas/teens5-trio-2026-2.js"></script>
 <script src="provas/kids9-2026-2.js"></script>
 <script src="provas/teens3-2026-2.js"></script>
 
@@ -454,7 +455,7 @@ async function home() {
   const rows = E.alunos.map(([id, nome]) => {
     const r = res(id), s = r ? calc(E, r) : null;
     return `<tr><td><b>${esc(nome)}</b></td><td>${st(r)}</td><td>${r && r.status !== 'andamento' ? pct(s.final) : '–'}</td><td>${r ? esc(r.prof) + ' · ' + dataBR(r.data) : ''}${r && r.aprov ? `<div class="tiny">Aprovada por ${esc(r.aprov.por)} em ${dataBR(r.aprov.em)}</div>` : ''}</td>
-      <td style="text-align:right">${E.grupo ? (r ? `<button class="btn sm ${r.status === 'andamento' ? '' : 'sec2'}" data-grp="${esc(r.grupo)}" data-tab="${r.papel}">${r.status === 'andamento' ? 'Continuar' : 'Abrir'}</button><div class="tiny">Student ${r.papel} · em grupo</div>` : '<span class="tiny">Escolha o grupo abaixo</span>') : E.dupla ? (r ? `<button class="btn sm ${r.status === 'andamento' ? '' : 'sec2'}" data-duo="${esc(r.duo)}" data-tab="${r.papel}">${r.status === 'andamento' ? 'Continuar' : 'Abrir'}</button><div class="tiny">Student ${r.papel} · dupla com ${esc(((r.par || {}).nome || '').split(' ')[0])}</div>` : '<span class="tiny">Escolha a dupla abaixo</span>') : !r ? `<button class="btn sm" data-start="${id}">Iniciar prova</button>` : `<button class="btn sm ${r.status === 'andamento' ? '' : 'sec2'}" data-open="${id}">${r.status === 'andamento' ? 'Continuar' : 'Abrir'}</button>`}</td></tr>`;
+      <td style="text-align:right">${E.grupo ? (r ? `<button class="btn sm ${r.status === 'andamento' ? '' : 'sec2'}" data-grp="${esc(r.grupo)}" data-tab="${r.papel}">${r.status === 'andamento' ? 'Continuar' : 'Abrir'}</button><div class="tiny">Student ${r.papel} · em grupo</div>` : '<span class="tiny">Escolha o grupo abaixo</span>') : E.dupla ? (r ? `<button class="btn sm ${r.status === 'andamento' ? '' : 'sec2'}" data-duo="${esc(r.duo)}" data-tab="${r.papel}">${r.status === 'andamento' ? 'Continuar' : 'Abrir'}</button><div class="tiny">Student ${r.papel} · ${(r.pares || []).length > 1 ? 'trio com ' + esc(r.pares.map(x => x.nome.split(' ')[0]).join(' e ')) : 'dupla com ' + esc(((r.par || {}).nome || '').split(' ')[0])}</div>` : `<span class="tiny">Escolha ${duoTipo(E) === 'trio' ? 'o trio' : 'a dupla'} abaixo</span>`) : !r ? `<button class="btn sm" data-start="${id}">Iniciar prova</button>` : `<button class="btn sm ${r.status === 'andamento' ? '' : 'sec2'}" data-open="${id}">${r.status === 'andamento' ? 'Continuar' : 'Abrir'}</button>`}</td></tr>`;
   }).join('');
   const nApr = E.alunos.filter(([id]) => (res(id) || {}).status === 'aprovado').length;
   app.innerHTML = `<div class="wrap">
@@ -498,20 +499,23 @@ function classDoc(E, download) {
   const items = E.alunos.map(([id]) => ALL[rid(E, id)]).filter(r => r && r.status === 'aprovado');
   const blocks = items.map(r => { const s = calc(E, r); return { nome: r.aluno.nome, nota: pct(s.final), fb: r.fb || '', prof: r.prof, data: dataBR(r.data) }; });
   if (!download) {
-    const txt = `Feedbacks da prova oral · ${E.nome} · ${E.semestre}\n\n` + blocks.map(b => `${b.nome} · ${b.nota}\n${b.fb}`).join('\n\n------------------------------\n\n');
+    const txt = `Feedbacks da prova oral · ${E.nomeRel || E.nome} · ${E.semestre}\n\n` + blocks.map(b => `${b.nome} · ${b.nota}\n${b.fb}`).join('\n\n------------------------------\n\n');
     navigator.clipboard.writeText(txt).then(() => toast('Texto copiado')); return;
   }
   const html = `<html><head><meta charset="utf-8"><style>body{font-family:Poppins,Arial,sans-serif;color:#2a1a4a;font-size:11pt;line-height:1.5}h1{color:#583F84;font-size:18pt;margin:0}h2{color:#583F84;font-size:13pt;margin:18pt 0 2pt;border-top:1px solid #e6ddf2;padding-top:10pt}.m{color:#5d5278;font-size:9.5pt;margin:0 0 6pt}p{margin:0 0 7pt}</style></head><body>
-    <h1>Feedbacks da prova oral · ${esc(E.nome)} · ${esc(E.semestre)}</h1><p class="m">Educa&amp;Cia English Language School · ${esc(E.livro)}</p>
+    <h1>Feedbacks da prova oral · ${esc(E.nomeRel || E.nome)} · ${esc(E.semestre)}</h1><p class="m">Educa&amp;Cia English Language School · ${esc(E.livro)}</p>
     ${blocks.map(b => `<h2>${esc(b.nome)} · ${esc(b.nota)}</h2><p class="m">Prova aplicada por ${esc(b.prof)} em ${esc(b.data)}</p>${b.fb.split(/\n\s*\n/).map(x => `<p>${nl2br(x)}</p>`).join('')}`).join('')}
   </body></html>`;
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + html], { type: 'application/msword' }));
-  a.download = `Feedbacks Prova Oral - ${E.nome} - ${E.semestre.replace('/', '-')}.doc`; a.click();
+  a.download = `Feedbacks Prova Oral - ${E.nomeRel || E.nome} - ${E.semestre.replace('/', '-')}.doc`; a.click();
 }
 
 
-/* ================= PROVA EM DUPLA (presencial) ================= */
+/* ================= PROVA EM DUPLA / TRIO (presencial) ================= */
 const DUO_COR = { q: 'var(--cq)', read: 'var(--cread)', pic: 'var(--cpic)', gap: '#583f84', w: 'var(--cw)', disc: 'var(--ccrit)' };
+const duoPap = E => E.papeis || ['A', 'B'];
+const duoTipo = E => duoPap(E).length === 3 ? 'trio' : 'dupla';
+const eJoin = a => a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1];
 function duoCrit(E) { return CRITERIOS.concat(E.criteriosExtra || []); }
 function duoItens(E, papel) { const out = []; E.partes.forEach(p => ((p.itens || {})[papel] || []).forEach(it => out.push({ parte: p, code: it[0], q: it[1], alvo: it[2] }))); return out; }
 function calcDuo(E, R) {
@@ -524,9 +528,10 @@ function calcDuo(E, R) {
   const final = Math.round((itens * PESO_ITENS + crit * PESO_CRIT) * 10) / 10;
   return { total, pts, pend, ok, half, itens, crit, critN: cv.length, final, partes };
 }
+function duoParNomes(R) { return (R.pares && R.pares.length ? R.pares : [R.par || { nome: 'a colega' }]).map(x => x.nome); }
 function draftDuo(E, R) {
-  const s = calcDuo(E, R), nome = R.aluno.nome, par = (R.par || {}).nome || 'a colega';
-  const p = [`${nome} fez a prova oral de ${E.nome} (${E.livro}) em ${dataBR(R.data)}, em dupla com ${par}, com a professora ${R.prof}, e obteve ${pct(s.final)}.`];
+  const s = calcDuo(E, R), nome = R.aluno.nome, pn = duoParNomes(R);
+  const p = [`${nome} fez a prova oral de ${E.nomeRel || E.nome} (${E.livro}) em ${dataBR(R.data)}, ${pn.length > 1 ? 'em trio com' : 'em dupla com'} ${eJoin(pn)}, com a professora ${R.prof}, e obteve ${pct(s.final)}.`];
   p.push('Nas partes com respostas avaliadas, ' + s.partes.map(x => `${x.t}: ${num(x.pts)} de ${x.n}`).join('; ') + '.');
   const rws = readWords(R); if (rws.length) p.push(`Na leitura em voz alta, precisa praticar a pronúncia de: ${rws.join(', ')}.`);
   const crit = duoCrit(E), c = R.c || {}, low = t => t.replace(/<[^>]+>/g, '').charAt(0).toLowerCase() + t.replace(/<[^>]+>/g, '').slice(1);
@@ -537,42 +542,41 @@ function draftDuo(E, R) {
   return p.join('\n\n');
 }
 function homeDuoCard(E, res) {
-  const livres = E.alunos.filter(([id]) => !res(id));
+  const P = duoPap(E), livres = E.alunos.filter(([id]) => !res(id));
   const opts = sel => livres.map(([id, n]) => `<option value="${id}" ${sel === id ? 'selected' : ''}>${esc(n)}</option>`).join('');
-  return `<div class="card"><div class="sec c-p">Nova prova em dupla</div>
-    ${livres.length < 2 ? '<p class="mut">Todas as alunas já têm prova iniciada.</p>' : `<div class="row"><label class="mut">Student A</label><select id="da" style="width:auto">${opts(livres[0][0])}</select>
-    <label class="mut">Student B</label><select id="db" style="width:auto">${opts(livres[1][0])}</select><button class="btn" id="dstart">Iniciar prova da dupla</button></div>`}</div>`;
+  return `<div class="card"><div class="sec c-p">Nova prova ${P.length === 3 ? 'em trio' : 'em dupla'}</div>
+    ${E.aviso ? `<div class="hint">${E.aviso}</div>` : ''}
+    ${livres.length < P.length ? '<p class="mut">Não há alunas suficientes sem prova iniciada.</p>' : `<div class="row">${P.map((w, i) => `<label class="mut">Student ${w}</label><select id="dsel${w}" style="width:auto">${opts(livres[i][0])}</select>`).join('')}<button class="btn" id="dstart">Iniciar prova ${P.length === 3 ? 'do trio' : 'da dupla'}</button></div>`}</div>`;
 }
 async function startDuo(E) {
-  const a = $('#da').value, b = $('#db').value;
-  if (!a || !b || a === b) return alert('Escolha duas alunas diferentes.');
-  const na = E.alunos.find(x => x[0] === a)[1], nb = E.alunos.find(x => x[0] === b)[1];
-  if (!confirm(`Iniciar a prova oral da dupla ${na} (A) e ${nb} (B)?`)) return;
-  const code = newCode(), did = `${E.id}_${a}_${b}`, now = new Date().toISOString();
+  const P = duoPap(E), ids = P.map(w => $('#dsel' + w).value);
+  if (ids.some(x => !x) || new Set(ids).size !== ids.length) return alert(`Escolha ${P.length} alunas diferentes.`);
+  const nm = ids.map(a => E.alunos.find(x => x[0] === a)[1]);
+  if (!confirm(`Iniciar a prova oral ${P.length === 3 ? 'do trio' : 'da dupla'} ${P.map((w, i) => `${nm[i]} (${w})`).join(', ')}?`)) return;
+  const code = newCode(), did = `${E.id}_${ids.join('_')}`, now = new Date().toISOString();
   const base = { exam: E.id, prof: me(), data: now, code, duo: did, status: 'andamento', m: {}, n: {}, c: {}, rw: {} };
-  const RA = Object.assign({}, base, { aluno: { id: a, nome: na }, par: { id: b, nome: nb }, papel: 'A' });
-  const RB = Object.assign({}, base, { aluno: { id: b, nome: nb }, par: { id: a, nome: na }, papel: 'B' });
-  const D = { exam: E.id, a, b, code, prof: me(), data: now, step: 0 };
+  const recs = ids.map((a, i) => { const pares = ids.map((b, j) => ({ id: b, nome: nm[j] })).filter((x, j) => j !== i); return Object.assign({}, base, { aluno: { id: a, nome: nm[i] }, par: pares[0], pares, papel: P[i] }); });
+  const D = { exam: E.id, ids, a: ids[0], b: ids[1], code, prof: me(), data: now, step: 0 };
   toast('Criando a prova…');
   try {
     const rs = await Promise.all([
-      fetch(url(`${ROOT}/r/${rid(E, a)}`), { method: 'PUT', body: JSON.stringify(RA) }),
-      fetch(url(`${ROOT}/r/${rid(E, b)}`), { method: 'PUT', body: JSON.stringify(RB) }),
+      ...recs.map((R, i) => fetch(url(`${ROOT}/r/${rid(E, ids[i])}`), { method: 'PUT', body: JSON.stringify(R) })),
       fetch(url(`${ROOT}/d/${did}`), { method: 'PUT', body: JSON.stringify(D) }),
-      fetch(url(`po-${code}`), { method: 'PUT', body: JSON.stringify({ exam: E.id, aluno: `${na.split(' ')[0]} & ${nb.split(' ')[0]}`, v: { k: 'welcome' } }) })]);
+      fetch(url(`po-${code}`), { method: 'PUT', body: JSON.stringify({ exam: E.id, aluno: nm.map(n => n.split(' ')[0]).join(' & '), v: { k: 'welcome' } }) })]);
     if (rs.some(r => !r.ok)) throw 0;
   } catch (e) { alert('Não consegui salvar a prova na internet. Verifique a conexão e tente de novo.'); return home(); }
   location.hash = '#/d/' + encodeURIComponent(did);
 }
 
-let D = null, DUA = null, DUB = null, DID = null, DSTEPS = [], DLIVE = { v: {} }, dES = null, dTab = 'A', dCodeOpen = false;
+let D = null, DRS = {}, DP = ['A', 'B'], DID = null, DSTEPS = [], DLIVE = { v: {} }, dES = null, dTab = 'A', dCodeOpen = false;
+const DR0 = () => DRS[DP[0]];
 function dBuild() {
   const s = [{ k: 'welcome', t: 'Início' }];
   E.partes.forEach((p, i) => s.push({ k: 'part', i, t: `Part ${i + 1} · ${p.t}` }));
   s.push({ k: 'end', t: 'Encerrar para as alunas' }, { k: 'crit', t: 'Critérios' }, { k: 'report', t: 'Nota e feedback' });
   DSTEPS = s;
 }
-const dR = w => w === 'A' ? DUA : DUB;
+const dR = w => DRS[w];
 function dSet(w, path, val) { const R = dR(w); setIn(R, path, val, false); send('PUT', `${ROOT}/r/${rid(E, R.aluno.id)}/${path}`, val ?? null); }
 function dSetD(path, val) { setIn(D, path, val, false); send('PUT', `${ROOT}/d/${DID}/${path}`, val ?? null); }
 function dSetL(path, val) { DLIVE.v = setIn(DLIVE.v || {}, path, val, false); send('PUT', `po-${D.code}/${path}`, val ?? null); }
@@ -580,14 +584,16 @@ async function runnerDuo(id) {
   app.innerHTML = `<div class="wrap"><p class="mut">Carregando…</p></div>`; DID = id;
   try { D = await get(`${ROOT}/d/${id}`); } catch (e) { D = null; }
   if (!D) { app.innerHTML = `<div class="wrap"><div class="card">Prova não encontrada. <a href="#/">Voltar</a></div></div>`; return; }
-  E = exam(D.exam);
-  try { [DUA, DUB] = await Promise.all([get(`${ROOT}/r/${rid(E, D.a)}`), get(`${ROOT}/r/${rid(E, D.b)}`)]); } catch (e) { }
-  if (!DUA || !DUB) { app.innerHTML = `<div class="wrap"><div class="card">Não encontrei os resultados das alunas. <a href="#/">Voltar</a></div></div>`; return; }
-  [DUA, DUB].forEach(R => ['m', 'n', 'c', 'rw'].forEach(k => R[k] = R[k] || {}));
+  E = exam(D.exam); DP = duoPap(E);
+  const ids = D.ids || [D.a, D.b]; let recs = [];
+  try { recs = await Promise.all(ids.map(a => get(`${ROOT}/r/${rid(E, a)}`))); } catch (e) { }
+  if (recs.length !== DP.length || recs.some(r => !r)) { app.innerHTML = `<div class="wrap"><div class="card">Não encontrei os resultados das alunas. <a href="#/">Voltar</a></div></div>`; return; }
+  DRS = {}; DP.forEach((w, i) => { DRS[w] = recs[i]; ['m', 'n', 'c', 'rw'].forEach(k => recs[i][k] = recs[i][k] || {}); });
+  if (!DP.includes(dTab)) dTab = DP[0];
   dBuild();
-  if (DUA.status !== 'andamento' && (D.step || 0) < DSTEPS.length - 2) D.step = DSTEPS.length - 1;
+  if (DR0().status !== 'andamento' && (D.step || 0) < DSTEPS.length - 2) D.step = DSTEPS.length - 1;
   dCodeOpen = !D.step;
-  setTtl(`${E.nome} · ${E.semestre} · ${DUA.aluno.nome} & ${DUB.aluno.nome}`, 'Oral Exam');
+  setTtl(`${E.nome} · ${E.semestre} · ${DP.map(w => DRS[w].aluno.nome).join(' & ')}`, 'Oral Exam');
   if (dES) dES.close(); DLIVE = { v: {} };
   dES = listen(`po-${D.code}`, DLIVE, () => dSide());
   dRender(); clearInterval(runner.t); runner.t = setInterval(dSide, 3000);
@@ -596,22 +602,21 @@ function dCur() { return DSTEPS[Math.min(D.step || 0, DSTEPS.length - 1)]; }
 function dGo(i) {
   i = Math.max(0, Math.min(DSTEPS.length - 1, i)); dSetD('step', i); dCodeOpen = i === 0;
   const st = dCur();
-  if (DUA.status === 'andamento' && st.k !== 'end') dSetL('v', ['crit', 'report'].includes(st.k) ? { k: 'end' } : st.k === 'part' ? { k: 'part', i: st.i, foto: 'A' } : { k: 'welcome' });
+  if (DR0().status === 'andamento' && st.k !== 'end') dSetL('v', ['crit', 'report'].includes(st.k) ? { k: 'end' } : st.k === 'part' ? { k: 'part', i: st.i, foto: 'A' } : { k: 'welcome' });
   dRender(); window.scrollTo(0, 0);
 }
 function dRender() {
   app.innerHTML = `<div class="wrap wide"><div class="run"><div class="side" id="side"></div><div id="main"></div><div class="side notesp" id="notes"></div></div></div>`;
   dMain(); dSide(); dNotes();
 }
-function dMark(it) { const ok = ['A', 'B'].every(w => { const li = ((E.partes[it.i] || {}).itens || {})[w] || []; return li.every(x => dR(w).m[x[0]]); }); return it.k === 'part' && (E.partes[it.i].itens) ? (ok ? 'ok' : '') : ''; }
+function dMark(it) { if (it.k !== 'part' || !E.partes[it.i].itens) return ''; const ok = DP.every(w => { const li = ((E.partes[it.i] || {}).itens || {})[w] || []; return li.every(x => dR(w).m[x[0]]); }); return ok ? 'ok' : ''; }
 function dSide() {
   const el = $('#side'); if (!el) return;
   const link = `${BASE}?c=${D.code}`, here = DLIVE.v.here && (Date.now() - DLIVE.v.here < 25000);
-  const sa = calcDuo(E, DUA), sb = calcDuo(E, DUB);
   el.innerHTML = `<div class="card"><div class="who"><span class="dot ${here ? 'on' : ''}"></span><b>Tela da sala</b><span class="sp"></span><span class="tiny">${here ? 'conectada' : 'não conectada'}</span></div>
-    <div class="tiny" style="margin-top:6px"><b>A:</b> ${esc(DUA.aluno.nome)} · <b>B:</b> ${esc(DUB.aluno.nome)}</div>
-    ${DUA.status === 'andamento' ? `<details class="cod" ${dCodeOpen ? 'open' : ''}><summary>Link e código da tela da sala</summary><div class="row"><span class="code">${D.code}</span><span class="sp"></span><button class="btn sm sec2" id="cpl">Copiar link</button></div><div class="tiny" style="word-break:break-all">${esc(link)}</div></details>` : `<div class="tiny" style="margin-top:6px">Prova encerrada</div>`}
-    <label class="lb">Andamento</label><div class="tiny">A: ${num(sa.pts)} de ${sa.total} · B: ${num(sb.pts)} de ${sb.total}</div>
+    <div class="tiny" style="margin-top:6px">${DP.map(w => `<b>${w}:</b> ${esc(DRS[w].aluno.nome)}`).join(' · ')}</div>
+    ${DR0().status === 'andamento' ? `<details class="cod" ${dCodeOpen ? 'open' : ''}><summary>Link e código da tela da sala</summary><div class="row"><span class="code">${D.code}</span><span class="sp"></span><button class="btn sm sec2" id="cpl">Copiar link</button></div><div class="tiny" style="word-break:break-all">${esc(link)}</div></details>` : `<div class="tiny" style="margin-top:6px">Prova encerrada</div>`}
+    <label class="lb">Andamento</label><div class="tiny">${DP.map(w => { const s = calcDuo(E, DRS[w]); return `${w}: ${num(s.pts)} de ${s.total}`; }).join(' · ')}</div>
     <div class="steps">${DSTEPS.map((st, i) => `<button data-go="${i}" class="${i === D.step ? 'on' : ''}"><span class="m ${dMark(st)}"></span>${esc(st.t)}</button>`).join('')}</div>
     <div class="row" style="margin-top:12px"><a class="btn sm sec2" href="#/" style="text-decoration:none">Voltar à lista</a></div></div>`;
   const dt = el.querySelector('details.cod'); if (dt) dt.ontoggle = () => { dCodeOpen = dt.open; };
@@ -621,8 +626,7 @@ function dSide() {
 function dNotes() {
   const el = $('#notes'); if (!el) return; const st = dCur();
   const k = st.k === 'part' ? 'p' + st.i : 'geral', lab = st.k === 'part' ? 'Anotações desta parte' : 'Observações gerais (entram no feedback)';
-  el.innerHTML = `<div class="card"><label class="lb" style="margin-top:0">${lab} · Student A</label><textarea data-dn="A" data-k="${k}" placeholder="${esc(DUA.aluno.nome)}">${esc(DUA.n[k] || '')}</textarea>
-    <label class="lb">${lab} · Student B</label><textarea data-dn="B" data-k="${k}" placeholder="${esc(DUB.aluno.nome)}">${esc(DUB.n[k] || '')}</textarea><div class="tiny">Salvo automaticamente.</div></div>`;
+  el.innerHTML = `<div class="card">${DP.map((w, i) => `<label class="lb" ${i ? '' : 'style="margin-top:0"'}>${lab} · Student ${w}</label><textarea data-dn="${w}" data-k="${k}" placeholder="${esc(DRS[w].aluno.nome)}" ${DP.length > 2 ? 'style="min-height:110px"' : ''}>${esc(DRS[w].n[k] || '')}</textarea>`).join('')}<div class="tiny">Salvo automaticamente.</div></div>`;
   el.querySelectorAll('[data-dn]').forEach(t => t.oninput = () => { clearTimeout(t._t); t._t = setTimeout(() => dSet(t.dataset.dn, 'n/' + t.dataset.k, t.value), 500); });
 }
 function dItemRows(w, li) {
@@ -630,33 +634,36 @@ function dItemRows(w, li) {
   return li.map(it => { const v = R.m[it[0]]; return `<div class="ditem"><span class="dc">${it[0]}</span><div class="dq">${esc(it[1])}${it[2] ? `<div class="tiny">${esc(it[2])}</div>` : ''}</div>
     <div class="dmk">${[['ok', 'Certo'], ['half', '½'], ['no', 'Errado']].map(([k, t]) => `<button class="mk ${k} ${v === k ? 'sel' : ''}" data-w="${w}" data-it="${it[0]}" data-k="${k}">${t}</button>`).join('')}</div></div>`; }).join('');
 }
+const fotoKeys = (v, P) => (!v || v === 'A') ? ['A'] : (v === 'AB' || v === 'ALL') ? P : [v];
 function dMain() {
   const el = $('#main'), st = dCur(); let h = '';
   const nav = `<div class="navb"><button class="btn sec2" id="bk" ${D.step ? '' : 'disabled'}>Voltar</button><span class="sp"></span><button class="btn" id="nx" ${D.step < DSTEPS.length - 1 ? '' : 'disabled'}>Próximo</button></div>`;
+  const grid = DP.length === 3 ? 'three3' : 'two2';
   if (st.k === 'welcome') {
-    h = `<div class="card"><div class="sec c-p">Início</div><p>Abra o link na <b>tela da sala</b> (tablet ou TV) e entregue o material impresso: <b>${esc(DUA.aluno.nome)}</b> é a Student A e <b>${esc(DUB.aluno.nome)}</b> é a Student B.</p>
-      <div class="hint">Em cada parte você marca as duas alunas na mesma tela: <b>Certo</b> 1 · <b>½</b> 0,5 · <b>Errado</b> 0. As anotações de cada aluna ficam na coluna da direita.</div>${nav}</div>`;
+    h = `<div class="card"><div class="sec c-p">Início</div><p>Abra o link na <b>tela da sala</b> (tablet ou TV) e entregue o material impresso: ${DP.map(w => `<b>${esc(DRS[w].aluno.nome)}</b> é a Student ${w}`).join(DP.length === 3 ? ', ' : ' e ')}.</p>
+      ${E.inicio ? `<div class="hint">${E.inicio}</div>` : ''}
+      <div class="hint">Em cada parte você marca ${DP.length === 3 ? 'as três alunas' : 'as duas alunas'} na mesma tela: <b>Certo</b> 1 · <b>½</b> 0,5 · <b>Errado</b> 0. As anotações de cada aluna ficam na coluna da direita.</div>${nav}</div>`;
   } else if (st.k === 'part') {
     const p = E.partes[st.i], foto = (DLIVE.v.v && DLIVE.v.v.foto) || 'A';
     h = `<div class="card"><div class="sec" style="color:${DUO_COR[p.cor] || 'var(--p)'}">Part ${st.i + 1} · ${esc(p.t)} <span class="chip" style="margin-left:8px">${esc(p.modo || '')}</span><span class="sp"></span><span class="tiny">${p.min ? p.min + ' min' : ''}</span></div>
       ${p.guia ? `<div class="hint">${p.guia}</div>` : ''}
-      ${p.tela && p.tela.fotos ? `<div class="vctl"><b style="color:var(--cpic)">Tela da sala</b>${[['A', 'Foto A'], ['B', 'Foto B'], ['AB', 'As duas']].map(([k, t]) => `<button class="btn sm ${foto === k ? '' : 'sec2'}" data-foto="${k}">${t}</button>`).join('')}</div>
-        <div class="two2">${['A', 'B'].map(w => `<img src="${p.tela.fotos[w]}" style="width:100%;border-radius:10px">`).join('')}</div>` : ''}
+      ${p.tela && p.tela.fotos ? `<div class="vctl"><b style="color:var(--cpic)">Tela da sala</b>${DP.map(w => [w, 'Foto ' + w]).concat([['AB', DP.length === 3 ? 'As três' : 'As duas']]).map(([k, t]) => `<button class="btn sm ${foto === k ? '' : 'sec2'}" data-foto="${k}">${t}</button>`).join('')}</div>
+        <div class="${grid}">${DP.map(w => `<img src="${p.tela.fotos[w]}" style="width:100%;border-radius:10px">`).join('')}</div>` : ''}
       ${p.tela && p.tela.texto ? `<div class="mut" style="margin:8px 0 4px">Clique nas palavras lidas com erro: elas vão para a aluna que leu aquele trecho.</div><div class="rtext small"><h2>${esc(p.tela.texto.titulo)}</h2>${p.tela.texto.paras.map(([w, t], pi) => { let wi = 0; return `<p><span class="chip" style="margin-right:6px">${w}</span>${t.split(/(\s+)/).map(tok => { if (!tok.trim()) return tok; const k = `${st.i}-${pi}-${wi++}`, c = cleanW(tok); return c ? `<span class="wd ${dR(w).rw[k] ? 'bad' : ''}" data-dw="${w}" data-k="${k}" data-c="${esc(c)}">${esc(tok)}</span>` : esc(tok); }).join('')}</p>`; }).join('')}</div>` : ''}
-      ${p.itens ? ['A', 'B'].map(w => `<h3 style="margin-top:14px">Student ${w} · ${esc(dR(w).aluno.nome)}</h3>${dItemRows(w, p.itens[w] || [])}`).join('') : '<div class="hint">Esta parte não vale ponto: avalie nos critérios.</div>'}
+      ${p.itens ? DP.map(w => `<h3 style="margin-top:14px">Student ${w} · ${esc(dR(w).aluno.nome)}</h3>${dItemRows(w, p.itens[w] || [])}`).join('') : '<div class="hint">Esta parte não vale ponto: avalie nos critérios.</div>'}
       ${p.chave ? `<div class="hint" style="margin-top:12px">${p.chave}</div>` : ''}${nav}</div>`;
   } else if (st.k === 'end') {
-    h = `<div class="card"><div class="sec c-p">Encerrar a prova</div><p>A tela da sala mostra a mensagem final ("You did it! … Have a great vacation!"). Depois você preenche os critérios das duas alunas e revisa os feedbacks, agora ou mais tarde.</p>
+    h = `<div class="card"><div class="sec c-p">Encerrar a prova</div><p>A tela da sala mostra a mensagem final ("You did it! … Have a great vacation!"). Depois você preenche os critérios ${DP.length === 3 ? 'das três alunas' : 'das duas alunas'} e revisa os feedbacks, agora ou mais tarde.</p>
       <div class="navb"><button class="btn sec2" id="bk">Voltar</button><span class="sp"></span><button class="btn" id="fim">Encerrar para as alunas</button></div></div>`;
   } else if (st.k === 'crit') {
     const crit = duoCrit(E);
     h = `<div class="card"><div class="sec c-crit">Critérios</div><div class="mut">Ótimo 100 · Bom 75 · Regular 50 · Fraco 25 · Muito fraco 0. Valem ${PESO_CRIT * 100}% da nota.</div>
-      <table class="t"><thead><tr><th>Critério</th><th>Student A · ${esc(DUA.aluno.nome)}</th><th>Student B · ${esc(DUB.aluno.nome)}</th></tr></thead><tbody>
-      ${crit.map((c, i) => `<tr><td>${i + 1}. ${c}</td>${['A', 'B'].map(w => `<td><select data-cw="${w}" data-ci="${i}" style="width:auto;padding:6px 8px;font-size:13.5px"><option value="">–</option>${NIVEIS.map(n => `<option value="${n[0]}" ${dR(w).c[i] === n[0] ? 'selected' : ''}>${n[1]}</option>`).join('')}</select></td>`).join('')}</tr>`).join('')}</tbody></table>${nav}</div>`;
+      <table class="t"><thead><tr><th>Critério</th>${DP.map(w => `<th>Student ${w} · ${esc(DRS[w].aluno.nome)}</th>`).join('')}</tr></thead><tbody>
+      ${crit.map((c, i) => `<tr><td>${i + 1}. ${c}</td>${DP.map(w => `<td><select data-cw="${w}" data-ci="${i}" style="width:auto;padding:6px 8px;font-size:13.5px"><option value="">–</option>${NIVEIS.map(n => `<option value="${n[0]}" ${dR(w).c[i] === n[0] ? 'selected' : ''}>${n[1]}</option>`).join('')}</select></td>`).join('')}</tr>`).join('')}</tbody></table>${nav}</div>`;
   } else if (st.k === 'report') {
     const R = dR(dTab), s = calcDuo(E, R);
     h = `<div class="card"><div class="sec c-crit">Nota e feedback</div>
-      <div class="row" style="margin-bottom:10px">${['A', 'B'].map(w => `<button class="btn sm ${dTab === w ? '' : 'sec2'}" data-tab="${w}">Student ${w} · ${esc(dR(w).aluno.nome)}</button>`).join('')}</div>
+      <div class="row" style="margin-bottom:10px">${DP.map(w => `<button class="btn sm ${dTab === w ? '' : 'sec2'}" data-tab="${w}">Student ${w} · ${esc(dR(w).aluno.nome)}</button>`).join('')}</div>
       ${s.pend ? `<div class="hint">${s.pend} item(ns) sem marcação contam como zero.</div>` : ''}${s.critN < duoCrit(E).length ? `<div class="hint">Faltam ${duoCrit(E).length - s.critN} critério(s).</div>` : ''}
       <div class="score">${s.partes.map(x => `<div><b>${num(x.pts)} / ${x.n}</b><span>${esc(x.t)}</span></div>`).join('')}
         <div><b>${pct(s.itens)}</b><span>Itens (${PESO_ITENS * 100}%)</span></div><div><b>${pct(s.crit)}</b><span>Critérios (${PESO_CRIT * 100}%)</span></div><div class="fin"><b>${pct(s.final)}</b><span>Nota final</span></div></div>
@@ -673,7 +680,7 @@ function dMain() {
   el.querySelectorAll('[data-dw]').forEach(w => w.onclick = () => { const R = dR(w.dataset.dw), k = w.dataset.k; if (R.rw[k]) { dSet(w.dataset.dw, 'rw/' + k, null); w.classList.remove('bad'); } else { dSet(w.dataset.dw, 'rw/' + k, w.dataset.c); w.classList.add('bad'); } });
   el.querySelectorAll('[data-cw]').forEach(sl => sl.onchange = () => { dSet(sl.dataset.cw, 'c/' + sl.dataset.ci, sl.value === '' ? null : +sl.value); dSide(); });
   el.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { dTab = b.dataset.tab; dMain(); });
-  const fim = $('#fim'); if (fim) fim.onclick = () => { dSetL('v', { k: 'end' }); ['A', 'B'].forEach(w => { dSet(w, 'status', 'rascunho'); dSet(w, 'fim', new Date().toISOString()); }); dGo(D.step + 1); };
+  const fim = $('#fim'); if (fim) fim.onclick = () => { dSetL('v', { k: 'end' }); DP.forEach(w => { dSet(w, 'status', 'rascunho'); dSet(w, 'fim', new Date().toISOString()); }); dGo(D.step + 1); };
   if (st.k === 'report') {
     const R = dR(dTab), fb = $('#fb'), save = () => dSet(dTab, 'fb', fb.value);
     if (R.status === 'aprovado') fb.readOnly = true; else fb.oninput = () => { clearTimeout(fb._t); fb._t = setTimeout(save, 600); };
@@ -685,14 +692,14 @@ function dMain() {
   }
 }
 function studentDuo(Ex, L) {
-  const v = L.v || { k: 'welcome' }; let h = '';
+  const v = L.v || { k: 'welcome' }, P = duoPap(Ex); let h = '';
   if (v.k === 'welcome') h = `<div class="card hero"><div class="sec c-p" style="justify-content:center">Oral Exam</div><h1>Welcome to your Oral Exam${L.aluno ? ', ' + esc(L.aluno) : ''}!</h1><p>${esc(Ex.intro || DEF_INTRO)}</p><div class="luck">Good luck!</div></div>`;
   else if (v.k === 'end') h = `<div class="card hero"><h1 class="endh">You did it!</h1><p>Thank you for your hard work this semester. Your teacher is very proud of you.</p><div class="luck">Have a great vacation!</div><p style="margin-top:18px">See you next semester!</p></div>`;
   else if (v.k === 'part') {
-    const p = Ex.partes[v.i], T = p.tela || {};
+    const p = Ex.partes[v.i], T = p.tela || {}, fk = fotoKeys(v.foto, P);
     h = `<div class="card"><div class="sec" style="color:${DUO_COR[p.cor] || 'var(--p)'}">Part ${v.i + 1} · ${esc(p.t)}</div>${T.instr ? `<p style="font-weight:600;font-size:18px;margin-top:0">${esc(T.instr)}</p>` : ''}
       ${T.texto ? `<div class="rtext"><h2>${esc(T.texto.titulo)}</h2>${T.texto.paras.map(([w, t]) => `<p><span class="chip" style="margin-right:6px">Student ${w}</span>${esc(t)}</p>`).join('')}</div>` : ''}
-      ${T.fotos ? `<div class="${(v.foto || 'A') === 'AB' ? 'two2' : ''}">${((v.foto || 'A') === 'AB' ? ['A', 'B'] : [v.foto || 'A']).map(w => `<div><div class="qnum" style="margin-bottom:6px">Student ${w}</div><img class="album" src="${T.fotos[w]}"></div>`).join('')}</div>` : ''}
+      ${T.fotos ? `<div class="${fk.length === 3 ? 'three3' : fk.length === 2 ? 'two2' : ''}">${fk.map(w => `<div><div class="qnum" style="margin-bottom:6px">Student ${w}</div><img class="album" src="${T.fotos[w]}"></div>`).join('')}</div>` : ''}
       ${T.starters ? `<div class="hint" style="font-size:17px">${esc(T.starters)}</div>` : ''}
       ${T.cards ? `<div class="cards">${T.cards.map(c => `<div class="cardx" style="font-size:22px;font-weight:700;color:var(--ccrit);text-align:center;padding:34px 18px;cursor:default">"${esc(c)}"</div>`).join('')}</div>` : ''}
       ${T.nota ? `<p class="mut">${esc(T.nota)}</p>` : ''}</div>`;
@@ -1029,7 +1036,7 @@ function studentRender() {
   if (!L || !L.exam) { app.innerHTML = `<div class="st narrow"><div class="card center"><h2>Code not found</h2><p class="mut">Check the code with your teacher.</p><a class="btn" href="${BASE}?aluno=1" style="text-decoration:none;display:inline-block">Try again</a></div></div>`; return; }
   const Ex = exam(L.exam); if (!Ex) return;
   if (Ex.grupo) { const sg = JSON.stringify(L.v); if (sg === lastSig) return; lastSig = sg; setTtl(`${Ex.nome} · Class of 2026`, Ex.titulo || 'Oral Exam'); return studentGrp(Ex, L); }
-  if (Ex.dupla) { const sg = JSON.stringify(L.v); if (sg === lastSig) return; lastSig = sg; setTtl(`${Ex.nome} · ${Ex.semestre}`, 'Oral Exam'); return studentDuo(Ex, L); }
+  if (Ex.dupla) { const sg = JSON.stringify(L.v); if (sg === lastSig) return; lastSig = sg; setTtl(`${Ex.nomeRel || Ex.nome} · ${Ex.semestre}`, 'Oral Exam'); return studentDuo(Ex, L); }
   const v = L.v || { k: 'welcome' };
   const sig = JSON.stringify([v, L.card, L.tm, L.wa, L.wlock, L.vid, L.vc, L.vfree, L.wt && v.k === 'watch' ? 1 : 0]);
   if (sig === lastSig) return; lastSig = sig;
