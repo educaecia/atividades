@@ -1226,8 +1226,14 @@ function gSide() {
     <label class="lb">Participação (vezes que falou)</label>
     ${gWs().map((w, k) => `<div class="gbal"><b>${w}</b><span class="gbn">${esc(GR[w].aluno.nome.split(' ')[0])}</span><span class="gbar"><i style="width:${fal[k] / mx * 100}%"></i></span><span class="tiny">${fal[k]}</span></div>`).join('')}
     <div class="steps">${GSTEPS.map((st, i) => `<button data-go="${i}" class="${i === G.step ? 'on' : ''}"><span class="m ${gMark(st)}"></span>${esc(st.t)}</button>`).join('')}</div>
-    <div class="row" style="margin-top:12px"><a class="btn sm sec2" href="#/" style="text-decoration:none">Voltar à lista</a></div></div>`;
+    <div class="row" style="margin-top:12px"><a class="btn sm sec2" href="#/" style="text-decoration:none">Voltar à lista</a><button class="btn sm sec2" id="gdel" style="color:var(--no)">Apagar prova</button></div></div>`;
   const stl = el.querySelector('.steps'); if (stl) stl.scrollTop = scroll;
+  const gd = $('#gdel'); if (gd) gd.onclick = async () => {
+    if (!confirm(`Apagar a prova deste grupo (${G.alunos.map(a => a.nome.split(' ')[0]).join(', ')})? Tudo o que foi marcado será perdido e os alunos voltam a "Não iniciada".`)) return;
+    try { await Promise.all(G.alunos.map(a => fetch(url(`${ROOT}/r/${rid(E, a.id)}`), { method: 'DELETE' })).concat([fetch(url(`${ROOT}/g/${GID}`), { method: 'DELETE' }), fetch(url(`po-${G.code}`), { method: 'DELETE' })])); }
+    catch (e) { return alert('Não consegui apagar. Verifique a internet.'); }
+    if (gES) gES.close(); clearInterval(runner.t); toast('Prova apagada'); location.hash = '#/';
+  };
   const dt = el.querySelector('details.cod'); if (dt) dt.ontoggle = () => { gCodeOpen = dt.open; };
   const c = $('#cpl'); if (c) c.onclick = () => navigator.clipboard.writeText(link).then(() => toast('Link copiado'));
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => gGo(+b.dataset.go));
