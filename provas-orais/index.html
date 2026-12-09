@@ -286,6 +286,9 @@ function embedHtml(u) {
   if (/\.(mp3|m4a|wav|ogg)(\?|$)/i.test(u)) return `<audio controls src="${esc(u)}" style="width:100%;margin:0 0 14px"></audio>`;
   return `<div class="vid"><video controls src="${esc(u)}"></video></div>`;
 }
+/* imagem do Drive: miniatura leve (1600 px); se falhar, cai para o arquivo original pela chave da API */
+function imgSrc(u) { const m = String(u || '').match(/drive\.google\.com\/file\/d\/([\w-]+)/); return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1600` : u; }
+function imgAlt(u) { return /drive\.google\.com\/file\/d\//.test(String(u || '')) ? ` onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${videoSrc(u)}'}"` : ''; }
 function videoSrc(u) {
   if (!u) return null;
   const m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/); if (m) return DRIVE_KEY ? `https://www.googleapis.com/drive/v3/files/${m[1]}?alt=media&key=${DRIVE_KEY}` : `https://drive.google.com/uc?export=download&id=${m[1]}`;
@@ -880,8 +883,8 @@ function renderMain() {
       <div class="story">${esc(E.picture.backstory)}</div>
       ${swHtml(R.pt)}
       ${E.picture.imgs.length > 1 ? `<div class="ponde" id="ponde">O aluno está vendo: ${esc(E.picture.label || 'Página')} ${pg + 1} de ${E.picture.imgs.length}</div><div class="mut">Quando o aluno troca de imagem, a marcação abaixo muda sozinha. Você também pode clicar numa imagem para mostrá-la na tela dele.</div>` : '<div class="mut">O aluno vê a história e a imagem.</div>'}
-      <div class="thumbs">${E.picture.imgs.map((s, i) => `<img src="${s}" data-pg="${i}" class="${i === pg ? 'on' : ''}" alt="">`).join('')}</div>
-      <img class="album" src="${E.picture.imgs[pg]}" alt="">
+      <div class="thumbs">${E.picture.imgs.map((s, i) => `<img src="${imgSrc(s)}"${imgAlt(s)} data-pg="${i}" class="${i === pg ? 'on' : ''}" alt="">`).join('')}</div>
+      <img class="album" src="${imgSrc(E.picture.imgs[pg])}"${imgAlt(E.picture.imgs[pg])} alt="">
       <div class="hint" style="margin-top:12px">Esta parte não vale ponto: avalie nos critérios.</div>
       ${navHtml()}</div>`;
   } else if (st.k === 'read') {
@@ -1077,7 +1080,7 @@ function studentRender() {
   } else if (v.k === 'pic') {
     const pg = v.page || 0, n = Ex.picture.imgs.length;
     h = `<div class="card"><div class="sec c-pic">Picture</div>${Ex.picture.backstory ? `<div class="story">${esc(Ex.picture.backstory)}</div>` : ''}
-      <img class="album" src="${Ex.picture.imgs[pg]}" alt="Photo album page ${pg + 1}">
+      <img class="album" src="${imgSrc(Ex.picture.imgs[pg])}"${imgAlt(Ex.picture.imgs[pg])} alt="Photo album page ${pg + 1}">
       <div class="pgs"><button class="btn sm sec2" data-p="-1" ${pg ? '' : 'disabled'}>Previous</button><span class="mut">${Ex.picture.label || 'Page'} ${pg + 1} of ${n}</span><button class="btn sm sec2" data-p="1" ${pg < n - 1 ? '' : 'disabled'}>Next</button></div></div>`;
   } else if (v.k === 'read' || v.k === 'rq') {
     const q = v.k === 'rq' ? `<div class="qbox"><div class="qnum">Question ${v.i + 1} of ${Ex.reading.perguntas.length}</div>${v.show ? `<div class="sq" style="font-size:24px">${esc(Ex.reading.perguntas[v.i][0])}</div>` : `<div class="listen" style="margin:8px 0 0">Listen to your teacher's question.</div>`}</div>` : '';

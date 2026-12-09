@@ -31,7 +31,7 @@ EXAMS.push({
   ],
   picture: {
     backstory: 'This is a busy morning at an international airport. Lots of people are traveling today: some are going on holiday, others are traveling for work, and some of them are in a hurry. Look at the photo and describe what is happening.',
-    imgs: ['img/gui-pic-1.jpg']
+    imgs: ['https://drive.google.com/file/d/1WvxV2vbEEvgo3H1pOQX79le6dQqeMJgM/view']
   },
   reading: {
     titulo: 'Two wheels, one big change',
@@ -54,7 +54,7 @@ EXAMS.push({
     audio: true,
     titulo: 'Meeting an old friend',
     fonte: 'British Council · LearnEnglish · B1 Listening · Meeting an old friend',
-    video: '',
+    video: 'https://drive.google.com/file/d/1qldF-ve3WbqUGFL49tvwLc3hWexQQsif/view',
     instrucao: 'Listen to Selina and Patrick, two old friends who meet by chance. Choose the correct answer.',
     itens: [
       { q: 'How long is it since Selina and Patrick last saw each other?', op: ['about five years', 'over fifteen years', 'ten years'], c: 1 },
