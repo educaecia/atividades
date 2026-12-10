@@ -571,11 +571,13 @@ async function flush() {
   flushing = false;
 }
 function net(bad) { const n = $('#net'); if (n) n.style.display = bad ? 'block' : 'none'; }
+const pend = {}; // path -> {v, t}: what she is typing right now
+function keepPend() { const now = Date.now(); for (const k in pend) { if (now - pend[k].t < 4000) setPath(k, pend[k].v, false); else delete pend[k]; } }
 function listen(onChange) {
   if (LOCAL) { onChange(); return; }
   const es = new EventSource(url(''));
-  es.addEventListener('put', e => { const d = JSON.parse(e.data); setPath(d.path, d.data, false); onChange(); });
-  es.addEventListener('patch', e => { const d = JSON.parse(e.data); setPath(d.path, d.data, true); onChange(); });
+  es.addEventListener('put', e => { const d = JSON.parse(e.data); setPath(d.path, d.data, false); keepPend(); onChange(); });
+  es.addEventListener('patch', e => { const d = JSON.parse(e.data); setPath(d.path, d.data, true); keepPend(); onChange(); });
   es.onerror = () => net(true);
   es.onopen = () => { if (!queue.length) net(false); };
 }
@@ -697,11 +699,12 @@ function render(force) {
   const s = sig(); if (!force && s === lastSig) { if (PROF) renderRoom(); return; }
   lastSig = s;
   const ae = document.activeElement, aid = ae && ae.id, ss = ae && ae.selectionStart, se = ae && ae.selectionEnd;
+  const typing = ae && aid && (ae.tagName === 'TEXTAREA' || (ae.tagName === 'INPUT' && !/checkbox|radio|button/.test(ae.type))) ? ae.value : null;
   const y = window.scrollY;
   renderCQ(); renderMain();
   if (PROF) { renderRoom(); renderPNav(); renderCtx(); renderNotes(); }
   else { const p = $('#pill'); if (p) p.textContent = `${STAGES[SCREENS[curIdx()].st]}`; const r = S.rsay; if (r && r.ts && r.ts !== rsayLast && r.ts > LOADED - 5000) { rsayLast = r.ts; if (r.stop) sayStop(); else say(r.t); } }
-  if (aid) { const el = document.getElementById(aid); if (el && el !== document.activeElement) { el.focus({ preventScroll: true }); try { el.setSelectionRange(ss, se); } catch (e) { } } }
+  if (aid) { const el = document.getElementById(aid); if (el && el !== document.activeElement) { if (typing !== null && el.value !== typing) el.value = typing; el.focus({ preventScroll: true }); try { el.setSelectionRange(ss, se); } catch (e) { } } }
   window.scrollTo(0, y);
 }
 function markSynced() { lastSig = sig(); }
@@ -980,7 +983,7 @@ function bindMain(sc) {
     inp.onfocus = () => gapFocus = inp.id;
     inp.oninput = () => {
       const ex = inp.dataset.ex, i = inp.dataset.i;
-      setPath(`ans/${ex}/${i}`, inp.value, false); markSynced();
+      setPath(`ans/${ex}/${i}`, inp.value, false); pend[`ans/${ex}/${i}`] = { v: inp.value, t: Date.now() }; markSynced();
       clearTimeout(timers[inp.id]); timers[inp.id] = setTimeout(() => push('PUT', `ans/${ex}/${i}`, inp.value), 350);
       inp.classList.remove('ok', 'bad');
       if (ex === 'exA') { const used = new Set(Object.values(ans('exA')).map(norm)); m.querySelectorAll('.bw').forEach(b => b.classList.toggle('used', used.has(norm(b.dataset.fill)))); }
