@@ -158,6 +158,20 @@ body.teacher .qarr{display:none}
 @media(max-width:720px){.wrap{padding:12px}.card{padding:16px;border-radius:18px}h1{font-size:28px}.qq{font-size:20px}.cue{font-size:21px}
  .goals,.boxes,.fparts,.fbgrid{grid-template-columns:1fr}.you{grid-template-columns:1fr}.thumb{max-width:260px}.cards3{grid-template-columns:1fr}.c3{padding:14px;font-size:21px}
  .layout{padding:10px}.dot b{width:24px;height:24px;font-size:12px;border-width:2px}.dot em{font-size:12px;padding:2px 6px}.logo small{display:none}.story{font-size:16px}input.g{width:125px}}
+/* reading */
+.rtext{background:#fffdf9;border:1px solid #f1e6da;border-radius:18px;padding:16px 18px;margin:6px 0 14px}
+.rtext .rhd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.rby{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--or)}
+.rtt{font-size:20px;margin:2px 0 0;color:var(--p)}.rtt.big2{font-size:24px;font-weight:700}
+.rp{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.rp p{margin:0;font-size:16.5px;line-height:1.7;flex:1}
+.rtext.compact .rp p{font-size:15px;line-height:1.6}
+.rn{width:24px;height:24px;border-radius:50%;background:var(--pl);color:var(--p);display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;flex:none;margin-top:3px}
+.rl{border:0;background:var(--pl);color:var(--p2);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.rprev{background:linear-gradient(135deg,#fff 0%,#fff3ea 100%);border-radius:18px;padding:16px 18px;margin:6px 0 12px;border:1px solid #f6dcc8}
+.rgl{display:grid;gap:8px}.rg{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rg select{flex:1;min-width:200px;margin:0}
+.rg.ok select{border-color:var(--ok);background:var(--okl)}.rg.bad select{border-color:var(--bad);background:var(--badl)}
+.ropts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.rdet{margin-top:14px}.rdet summary{cursor:pointer;color:var(--p);font-weight:600;font-size:14px}
 </style>
 </head>
 <body>
@@ -395,6 +409,66 @@ const FINAL = {
 };
 const NOTE_TAGS = ['Past form', 'DID question', 'Present Simple', 'Vocabulary', 'Pronunciation', 'Other'];
 
+
+/* Reading: Carla's travel blog */
+const READ = {
+  title: 'Lisbon: my first trip to Europe',
+  by: "Carla's travel blog",
+  words: [['flight', 'voo'], ['late', 'atrasado'], ['walking tour', 'passeio a pé (com guia)'], ['hill', 'morro, ladeira'], ['custard tart', 'torta de creme (pastel de nata)'], ['sardines', 'sardinhas'], ['souvenirs', 'lembrancinhas']],
+  paras: [
+    "I love traveling, but I usually travel in Brazil. I always go to the beach in January, and I usually stay with my family in Espírito Santo. I don't like long flights, so I normally travel by car or by bus.",
+    "But last April, I did something different: I flew to Lisbon, in Portugal. It was my first trip to Europe! The flight was ten hours long, and it left two hours late. I was tired, but I was very excited.",
+    "Lisbon is a beautiful, historic city with a lot of hills. On the first day, I took a walking tour with a guide. We walked for four hours and saw old churches, small squares and amazing views. My feet hurt at the end!",
+    "The food was the best part of the trip. I tried pastéis de nata, a delicious custard tart, and I ate grilled sardines at a street market. I didn't like the sardines very much, but the tarts were perfect!",
+    "I spent eight days in Lisbon and I bought a lot of souvenirs for my family. Now I want to travel to other countries. Next year, maybe Italy?"
+  ],
+  heads: ['A long journey', 'My travel habits', 'New plans', 'Exploring the city', 'Problems at the hotel', 'Good and not-so-good food'],
+  gist: ['My travel habits', 'A long journey', 'Exploring the city', 'Good and not-so-good food', 'New plans'],
+  pre: [
+    ['Look at the title. Where did Carla go? Was it her first time there?', ['Is Lisbon in Portugal or in Spain?', 'Do you know any other cities in Portugal?']],
+    ['Look at the words. What do you think happened on her trip?', ['Why do you think the word "late" is there?', 'What do you think she ate?']],
+    ['Do you know anything about Lisbon? Would you like to go there?', ['What do you think the weather is like there?', 'Is it far from Brazil?']]
+  ],
+  tf: [
+    ['Carla usually travels to other countries.', false, 'She usually travels in Brazil.'],
+    ["She doesn't like long flights.", true, ''],
+    ['Her flight to Lisbon was on time.', false, 'It left two hours late.'],
+    ['It was her first trip to Europe.', true, ''],
+    ['The walking tour was short.', false, 'They walked for four hours.'],
+    ['Lisbon has a lot of hills.', true, ''],
+    ['She loved the sardines.', false, "She didn't like them very much."],
+    ['She stayed in Lisbon for eight days.', true, '']
+  ],
+  mc: [
+    ['Where does Carla usually go in January?', ['to the beach', 'to the mountains', 'to Europe'], 0],
+    ['How long was the flight to Lisbon?', ['two hours', 'eight hours', 'ten hours'], 2],
+    ['What did she do on the first day?', ['She went to a market.', 'She took a walking tour.', 'She stayed at the hotel.'], 1],
+    ['Why did her feet hurt?', ['Her shoes were new.', 'She walked for four hours.', 'She ran to the airport.'], 1],
+    ['What is a pastel de nata?', ['a kind of fish', 'a souvenir', 'a sweet custard tart'], 2],
+    ['What does Carla want to do now?', ['travel to other countries', 'stay at home', 'go back to Lisbon every year'], 0]
+  ],
+  past: [['fly', ['flew']], ['leave', ['left']], ['take', ['took']], ['walk', ['walked']], ['see', ['saw']], ['try', ['tried']], ['eat', ['ate']], ['spend', ['spent']], ['buy', ['bought']], ['be', ['was', 'were', 'was / were', 'was/were']]],
+  think: [
+    ['Why do you think Carla usually travels in Brazil?', ['Is it only because of the flights?', 'Is it cheaper to travel in Brazil?'], "She doesn't like long flights, so she travels by car or bus. Maybe it's also cheaper, and her family lives there."],
+    ['Was the trip a good experience for her? How do you know?', ['Which words in the text are positive?'], 'Yes. She was "very excited", the views were "amazing", the tarts were "perfect" and now she wants to travel more.'],
+    ['"My feet hurt at the end!" What does this tell you about the walking tour?', ['Would you like a four-hour tour?'], 'The tour was long and tiring: they walked a lot (four hours, and Lisbon has a lot of hills).'],
+    ['Why do you think she bought a lot of souvenirs?', ['What souvenirs do you usually buy?'], 'For her family. It was her first trip to Europe, a special trip.'],
+    ['"Next year, maybe Italy?" Is she sure about her next trip? How do you know?', ['What does "maybe" mean?'], 'No, she isn\'t sure: she says "maybe" and uses a question mark.'],
+    ['Now vs. then: how is Carla different after this trip?', ['Use: "She usually… but last April she…"'], 'Before, she only traveled in Brazil and didn\'t like long flights. After Lisbon, she wants to travel to other countries.']
+  ],
+  you: [
+    ['Carla usually travels in Brazil. Where do you usually travel?', ['Do you prefer Brazil or other countries? Why?']],
+    ['Do you like long flights? Why or why not?', ['What do you do on a long flight?']],
+    ['Did you ever have a late flight or a problem on a trip? What happened?', ['How did you feel?']],
+    ['Carla took a walking tour. Did you take a tour on your last trip?', ['Was it good? Was it long?']],
+    ['What food did you try on your last trip? Did you like it?', ['Was it different from Brazilian food?']],
+    ['Would you like to visit Lisbon? Why or why not?', ['What would you like to see or eat there?']],
+    ['Carla wants to go to Italy next year. Where do you want to go next?', ['Why there?', 'Who do you want to go with?']]
+  ]
+};
+SUP.think = ['I think… because…', 'In the text, it says…', 'Maybe…', 'She was… because…', 'I know this because…', 'Before, she… Now, she…'];
+SUP.mix = ['I usually…', 'I never…', 'Last year, I…', 'On my last trip, I…', 'It was…', 'Like Carla, I…', 'Carla…, but I…', 'I want to…'];
+
 /* ================= CONFIG ================= */
 const DB = 'https://educaecia-aulas-default-rtdb.firebaseio.com';
 const Q = new URLSearchParams(location.search);
@@ -422,7 +496,7 @@ function shuffle(arr, seed) { const r = rng(seed), a = arr.slice(); for (let i =
 const SPK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 
 /* ================= SCREENS ================= */
-const STAGES = ['Start', 'Vocabulary', 'Practice', 'Pictures & You', 'Final Challenge', 'Wrap-up'];
+const STAGES = ['Start', 'Vocabulary', 'Practice', 'Pictures & You', 'Reading', 'Final Challenge', 'Wrap-up'];
 const SCREENS = [];
 const add = (o) => SCREENS.push(o);
 add({ k: 'welcome', st: 0, t: 'Welcome' });
@@ -439,13 +513,22 @@ PICS.forEach((p, i) => {
   add({ k: 'past', st: 3, p: i, t: `Picture ${i + 1} · You: last year` });
   add({ k: 'ask', st: 3, p: i, t: `Picture ${i + 1} · Your turn to ask` });
 });
-add({ k: 'final', st: 4, t: 'My travel story' });
-add({ k: 'fix', st: 5, t: 'Fix it together' });
-add({ k: 'fb', st: 5, t: 'Feedback' });
+add({ k: 'rpre', st: 4, t: 'Reading · Before you read' });
+add({ k: 'rgist', st: 4, t: 'Reading 1 · Read and listen' });
+add({ k: 'rtf', st: 4, t: 'Reading 2 · True or false?' });
+add({ k: 'rmc', st: 4, t: 'Reading 3 · Read for details' });
+add({ k: 'rpast', st: 4, t: 'Reading 4 · Find the past forms' });
+add({ k: 'rthink', st: 4, t: 'Reading 5 · Think about the text' });
+add({ k: 'ryou', st: 4, t: 'Reading 6 · You and Carla' });
+add({ k: 'final', st: 5, t: 'My travel story' });
+add({ k: 'fix', st: 6, t: 'Fix it together' });
+add({ k: 'fb', st: 6, t: 'Feedback' });
 
 function qList(sc) {
   if (!sc) return [];
+  if (sc.k === 'rpre') return READ.pre; if (sc.k === 'rthink') return READ.think; if (sc.k === 'ryou') return READ.you;
   const P = PICS[sc.p];
+  if (!P) return [];
   if (sc.k === 'see') return P.see; if (sc.k === 'pres') return P.pres; if (sc.k === 'past') return P.past; if (sc.k === 'ask') return P.ask;
   return [];
 }
@@ -601,6 +684,7 @@ function initTeacher() {
 
 /* ================= RENDER ================= */
 let lastSig = '';
+const LOADED = Date.now(); let rsayLast = null;
 function sig() { const { here, ...rest } = S; return JSON.stringify([rest, localIdx, localQ]); }
 function render(force) {
   const s = sig(); if (!force && s === lastSig) { if (PROF) renderRoom(); return; }
@@ -609,7 +693,7 @@ function render(force) {
   const y = window.scrollY;
   renderCQ(); renderMain();
   if (PROF) { renderRoom(); renderPNav(); renderCtx(); renderNotes(); }
-  else { const p = $('#pill'); if (p) p.textContent = `${STAGES[SCREENS[curIdx()].st]}`; }
+  else { const p = $('#pill'); if (p) p.textContent = `${STAGES[SCREENS[curIdx()].st]}`; const r = S.rsay; if (r && r.ts && r.ts !== rsayLast && r.ts > LOADED - 5000) { rsayLast = r.ts; say(r.t); } }
   if (aid) { const el = document.getElementById(aid); if (el && el !== document.activeElement) { el.focus({ preventScroll: true }); try { el.setSelectionRange(ss, se); } catch (e) { } } }
   window.scrollTo(0, y);
 }
@@ -631,7 +715,7 @@ function studentNav() {
 function renderMain() {
   const i = curIdx(), sc = SCREENS[i];
   let h = stageBar(sc);
-  const R = { welcome: vWelcome, nouns: vNouns, verbs: vVerbs, adjs: vAdjs, exA: vExA, exB: vExB, exC: vExC, exD: vExD, see: vSee, pres: vYou, past: vYou, ask: vAsk, final: vFinal, fix: vFix, fb: vFb }[sc.k];
+  const R = { welcome: vWelcome, nouns: vNouns, verbs: vVerbs, adjs: vAdjs, exA: vExA, exB: vExB, exC: vExC, exD: vExD, see: vSee, pres: vYou, past: vYou, ask: vAsk, rpre: vRPre, rgist: vRGist, rtf: vRTF, rmc: vRMC, rpast: vRPast, rthink: vRQ, ryou: vRQ, final: vFinal, fix: vFix, fb: vFb }[sc.k];
   h += R(sc);
   h += studentNav();
   $('#main').innerHTML = h;
@@ -643,7 +727,7 @@ function vWelcome() {
   return `<div class="card hero"><div class="kicker">Speaking lesson · A1/A2</div><h1>Travel Talk</h1>
   <p class="lead">Today you are going to talk about <b>your travel habits</b> and <b>a trip you took</b>.</p>
   <div class="goals"><div><b>Now</b><span>I usually travel by car.</span><em>Present Simple · habits</em></div><div><b>Then</b><span>Last year I flew to Recife.</span><em>Past Simple · finished experiences</em></div></div>
-  <div class="plan">${['Learn and review travel words', 'Practice quickly', 'Describe 4 pictures', 'Talk about you: now and last year', 'Tell your travel story'].map((t, k) => `<div><span>${k + 1}</span>${t}</div>`).join('')}</div>
+  <div class="plan">${['Learn and review travel words', 'Practice quickly', 'Describe 4 pictures', 'Talk about you: now and last year', 'Read a travel blog and talk about it', 'Tell your travel story'].map((t, k) => `<div><span>${k + 1}</span>${t}</div>`).join('')}</div>
   <p class="mut">Mistakes are OK. Your teacher will help you at the end. Just speak!</p></div>`;
 }
 function wordChip(w, pt) { return `<button class="wchip" data-say="${esc(w)}" data-pt="${esc(pt)}"><span class="w">${esc(w)}</span><span class="pt">${esc(pt)}</span><i>${SPK}</i></button>`; }
@@ -805,6 +889,70 @@ function vFb() {
   <p class="center big">Great job today! 👏</p></div>`;
 }
 
+
+/* ---------- reading views ---------- */
+const RCHK = {
+  rG: { n: () => READ.paras.length, ok: (i, v) => v === READ.gist[i] },
+  rP: { n: () => READ.past.length, ok: (i, v) => READ.past[i][1].some(x => norm(x) === norm(v)) }
+};
+function rText(compact) {
+  return `<div class="rtext ${compact ? 'compact' : ''}"><div class="rhd"><div><div class="rby">${esc(READ.by)}</div><h3 class="rtt">${esc(READ.title)}</h3></div><button class="btn sm sec" data-say="${esc(READ.paras.join(' '))}">${SPK} Listen to all</button></div>
+  ${READ.paras.map((p, i) => `<div class="rp"><span class="rn">${i + 1}</span><p>${esc(p)}</p><button class="rl" data-say="${esc(p)}" title="Listen">${SPK}</button></div>`).join('')}</div>`;
+}
+function rHead(k, title, inst) { return `<div class="card"><div class="kicker">Reading · ${k}</div><h2>${title}</h2><p class="mut">${inst}</p>`; }
+function vRPre(sc) {
+  const L = READ.pre, q = Math.min(curQ(), L.length - 1), it = L[q];
+  return rHead('Before you read', 'Predict the story', 'Don\'t read yet! Look at the title and the words. Tap a word to hear it.') +
+    `<div class="rprev"><div class="rby">${esc(READ.by)}</div><div class="rtt big2">${esc(READ.title)}</div></div>
+    <div class="chips">${READ.words.map(w => wordChip(w[0], w[1])).join('')}</div>
+    <div class="qcard"><div class="qq">${esc(it[0])}</div>${qDots(L.length, q)}${qArrows(L.length, q)}</div>
+    <div class="speak"><b>Speak:</b> Say two predictions: "I think she…" / "Maybe her flight…"</div></div>`;
+}
+function rChoiceList(ex, items) {
+  const a = ans(ex), c = chk(ex);
+  return `<div class="clist">${items.map((it, i) => {
+    const v = a[i], done = v !== undefined && v !== null, k = it.k;
+    return `<div class="citem ${done ? (v === k ? 'ok' : 'bad') : ''}"><span class="n">${i + 1}</span><div style="flex:1"><div class="cs">${esc(it.q)}</div>
+    <div class="ropts">${it.o.map((x, j) => `<button class="opt ${done && j === v ? (j === k ? 'ok' : 'bad') : ''} ${(c === 2 || (done && v !== k)) && j === k ? 'right' : ''}" data-rc="${ex}|${i}|${j}">${esc(x)}</button>`).join('')}</div>
+    ${(done || c === 2) && it.fb ? `<div class="clue">${esc(it.fb)}</div>` : ''}</div></div>`;
+  }).join('')}</div>
+  <div class="row wrapr"><button class="btn sec auto" data-show="${ex}">${c === 2 ? 'Hide answers' : 'Show answers'}</button>${PROF ? `<button class="btn sec auto" data-reset="${ex}">Reset</button>` : ''}</div>${scoreLine(ex, items.length)}`;
+}
+const TFI = () => READ.tf.map(([s, t, corr]) => ({ q: s, o: ['True', 'False'], k: t ? 0 : 1, fb: t ? '✓ True.' : 'False → ' + corr }));
+const MCI = () => READ.mc.map(([q, o, k]) => ({ q, o, k }));
+function vRGist() {
+  const a = ans('rG'), c = chk('rG'), opts = shuffle(READ.heads, 'rgist');
+  return rHead('Step 1', 'Read and listen', 'Read the blog post (you can listen too). Then choose a title for each paragraph. One title is extra.') +
+    rText() +
+    `<div class="rgl">${READ.paras.map((_, i) => { const v = a[i] || ''; const cls = c && v ? (RCHK.rG.ok(i, v) ? 'ok' : 'bad') : '';
+      return `<label class="rg ${cls}"><span class="rn">${i + 1}</span><select class="inp" data-rsel="rG|${i}"><option value="">Choose a title…</option>${opts.map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>${c === 2 ? `<em class="ak">${esc(READ.gist[i])}</em>` : ''}</label>`; }).join('')}</div>
+    ${exButtons('rG')}${scoreLine('rG', READ.paras.length)}
+    <div class="speak"><b>Speak:</b> In one or two sentences: what is the text about?</div></div>`;
+}
+function vRTF() {
+  return rHead('Step 2', 'True or false?', 'Read again and choose. When it is false, say the correct sentence.') + rText(true) + rChoiceList('rT', TFI()) +
+    `<div class="speak"><b>Speak:</b> Correct the false sentences without looking at the feedback: "No, she…"</div></div>`;
+}
+function vRMC() {
+  return rHead('Step 3', 'Read for details', 'Find the information in the text and choose the correct answer.') + rText(true) + rChoiceList('rM', MCI()) +
+    `<div class="speak"><b>Speak:</b> Now answer the questions with full sentences, without looking: "She usually goes…"</div></div>`;
+}
+function vRPast() {
+  const a = ans('rP'), c = chk('rP');
+  return rHead('Step 4', 'Find the past forms', 'Find these verbs in the text and write the past form. Which ones are irregular?') + rText(true) +
+    `<div class="pgrid">${READ.past.map(([b, p], i) => { const v = a[i] || ''; const cls = c && v ? (RCHK.rP.ok(i, v) ? 'ok' : 'bad') : ''; return `<label class="pf"><span>${b}</span><input id="rp${i}" class="g ${cls}" data-ex="rP" data-i="${i}" value="${esc(v)}" autocomplete="off" autocapitalize="off" spellcheck="false">${c === 2 ? `<em class="ak">${esc(p[0])}</em>` : ''}</label>`; }).join('')}</div>
+    ${exButtons('rP')}${scoreLine('rP', READ.past.length)}
+    <div class="tipline">Find also a <b>negative</b> in the past: "I <b>didn't like</b> the sardines" → didn't + base form.</div>
+    <div class="speak"><b>Speak:</b> Use three of these verbs to talk about <u>your</u> last trip.</div></div>`;
+}
+function vRQ(sc) {
+  const isT = sc.k === 'rthink', L = isT ? READ.think : READ.you, q = Math.min(curQ(), L.length - 1), it = L[q];
+  return rHead(isT ? 'Step 5' : 'Step 6', isT ? 'Think about the text' : 'You and Carla', isT ? 'Answer with your opinion and say why. Use the text to help you.' : 'Compare your travel habits and experiences with Carla\'s.') +
+    `<div class="qcard ${isT ? '' : 'past'}">${isT && q === L.length - 1 ? '<span class="lv lvc">Now vs. then</span>' : ''}<div class="qq">${esc(it[0])}</div>${qDots(L.length, q)}${qArrows(L.length, q)}</div>
+    ${supBox(isT ? 'think' : 'mix')}
+    <details class="rdet"><summary>Show the text</summary>${rText(true)}</details></div>`;
+}
+
 /* ---------- timer ---------- */
 function timerMs(t) { t = t || {}; return (t.acc || 0) + (t.run ? Date.now() - (t.t0 || Date.now()) : 0); }
 function fmt(ms) { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
@@ -842,8 +990,8 @@ function bindMain(sc) {
   });
   m.querySelectorAll('[data-check]').forEach(b => b.onclick = () => {
     const ex = b.dataset.check; const a = ans(ex), f = first(ex), upd = {};
-    const n = ex === 'exA' ? EXA.ans.length : EXB.length;
-    for (let i = 0; i < n; i++) if (f[i] === undefined && a[i]) upd[i] = ex === 'exA' ? okA(i, a[i]) : norm(a[i]) === EXB[i][1];
+    const RC = RCHK[ex]; const n = RC ? RC.n() : ex === 'exA' ? EXA.ans.length : EXB.length;
+    for (let i = 0; i < n; i++) if (f[i] === undefined && a[i]) upd[i] = RC ? RC.ok(i, a[i]) : ex === 'exA' ? okA(i, a[i]) : norm(a[i]) === EXB[i][1];
     if (Object.keys(upd).length) patch('first/' + ex, upd);
     put('chk/' + ex, 1); render(true);
   });
@@ -855,6 +1003,12 @@ function bindMain(sc) {
     put(`ans/exC/${i}`, o); render(true);
   });
   m.querySelectorAll('[data-rev]').forEach(b => b.onclick = () => { const k = b.dataset.rev; selfRev[k] = !selfRev[k]; render(true); });
+  m.querySelectorAll('[data-rc]').forEach(b => b.onclick = () => {
+    const [ex, i, o] = b.dataset.rc.split('|'); const items = ex === 'rT' ? TFI() : MCI();
+    if (first(ex)[i] === undefined) put(`first/${ex}/${i}`, +o === items[+i].k);
+    put(`ans/${ex}/${i}`, +o); render(true);
+  });
+  m.querySelectorAll('[data-rsel]').forEach(sl => sl.onchange = () => { const [ex, i] = sl.dataset.rsel.split('|'); put(`ans/${ex}/${i}`, sl.value || null); render(true); });
   const dr = $('#draw'); if (dr) dr.onclick = drawCards;
   m.querySelectorAll('[data-self]').forEach(c => c.onchange = () => { put('self/' + c.dataset.self, c.checked); render(true); });
 }
@@ -936,6 +1090,13 @@ function renderCtx() {
     h += `<div class="target t">${esc(it[1])}</div><button class="btn sm ${nav().rv ? 'sec' : ''}" id="rvB">${nav().rv ? 'Hide the question' : 'Show the correct question'}</button>
     <p class="tip">Give a real, short answer and wait: she should ask a follow-up question. Note DO vs DID and "Was…?" (no DID with the verb be).</p>` + supToggle();
   }
+  if (sc.k === 'rpre') { const it = READ.pre[Math.min(q, READ.pre.length - 1)]; h += fuList(it[1]) + `<p class="tip">Don't show the text yet. Accept any prediction; write two of them in your notes and check them after reading ("Were you right?").</p>`; }
+  if (['rgist', 'rtf', 'rmc', 'rpast'].includes(sc.k)) h += `<p class="tiny">Play a paragraph on her screen:</p><div class="hsb">${READ.paras.map((_, k) => `<button data-rpl="${k}">¶ ${k + 1}</button>`).join('')}<button data-rpl="all">All</button></div>`;
+  if (sc.k === 'rgist') { const a = ans('rG'); h += `<div class="key">${READ.gist.map((g, k) => `<div class="${a[k] ? (a[k] === g ? 'g' : 'r') : ''}">¶${k + 1}. <b>${esc(g)}</b>${a[k] && a[k] !== g ? ` <span>— ${esc(a[k])}</span>` : ''}</div>`).join('')}</div><p class="tiny">Extra title: Problems at the hotel.</p><p class="tip">First reading: she reads silently (or listens + reads). Don't explain words yet: ask her to guess from context.</p>`; }
+  if (sc.k === 'rtf' || sc.k === 'rmc') { const ex = sc.k === 'rtf' ? 'rT' : 'rM', items = ex === 'rT' ? TFI() : MCI(), a = ans(ex); h += `<div class="key">${items.map((x, k) => `<div class="${a[k] === undefined ? '' : a[k] === x.k ? 'g' : 'r'}">${k + 1}. <b>${esc(x.o[x.k])}</b>${a[k] !== undefined && a[k] !== x.k ? ` <span>(she chose: ${esc(x.o[a[k]])})</span>` : ''}${x.fb && x.k === 1 && ex === 'rT' ? ` <small>${esc(x.fb.replace(/^False → /, '→ '))}</small>` : ''}</div>`).join('')}</div><p class="tip">${ex === 'rT' ? 'For each false sentence, she says the correct version orally before the feedback appears.' : 'After each answer, ask: "Where is it in the text?" She reads the sentence aloud.'}</p>`; }
+  if (sc.k === 'rpast') { const a = ans('rP'), f = first('rP'); h += `<div class="key">${READ.past.map(([b, p], k) => { const v = a[k]; const ok = v ? RCHK.rP.ok(k, v) : null; return `<div class="${v ? (ok ? 'g' : 'r') : ''}">${esc(b)} → <b>${esc(p[0])}</b>${v ? ` <span>— ${esc(v)}</span>` : ''}${f[k] === false ? ' <small>(1st try ✗)</small>' : ''}</div>`; }).join('')}</div><p class="tip">Regular: walked, tried. All the others are irregular. Ask her to read aloud the sentence where each verb appears.</p>`; }
+  if (sc.k === 'rthink') { const it = READ.think[Math.min(q, READ.think.length - 1)]; h += fuList(it[1]) + `<div class="mbox"><p class="tiny">Possible answer:</p><p class="mtext">${esc(it[2])}</p></div><p class="tip">Ask "Why?" and "Where does it say that?" Accept any answer she can justify with the text.</p>` + supToggle(); }
+  if (sc.k === 'ryou') { const it = READ.you[Math.min(q, READ.you.length - 1)]; h += fuList(it[1]) + `<p class="tip">Listen for: Present Simple for habits (I usually…), Past Simple for her experiences (I took…, I didn't…), and "want to + base form".</p>` + supToggle(); }
   if (sc.k === 'final') {
     const tm = S.timer || {}, ev = S.ev || {};
     h += `<div class="row"><button class="btn sm" id="tGo">${tm.run ? 'Pause' : 'Start timer'}</button><button class="btn sm sec" id="tRe">Reset</button><button class="btn sm sec" id="kwB">Suggest 6 words</button></div>
@@ -974,6 +1135,7 @@ function bindCtx(sc) {
   $('#pctx').querySelectorAll('[data-ev]').forEach(b => b.onclick = () => { put('ev/' + b.dataset.ev, +b.dataset.l); render(true); });
   on('fS', () => { put('fb', { s1: $('#f1').value.trim(), s2: $('#f2').value.trim(), w: $('#fw').value.trim(), show: true }); render(true); });
   on('fC', e => copy(summary(), e.target));
+  $('#pctx').querySelectorAll('[data-rpl]').forEach(b => b.onclick = () => { const k = b.dataset.rpl; const t = k === 'all' ? READ.paras.join(' ') : READ.paras[+k]; put('rsay', { t, ts: Date.now() }); });
 }
 function renderNotes() {
   const ns = Object.entries(S.notes || {}).sort((a, b) => a[1].ts - b[1].ts);
@@ -986,7 +1148,7 @@ function renderNotes() {
 function summary() {
   const d = new Date().toLocaleDateString('pt-BR'); const ev = S.ev || {}, f = S.fb || {};
   const sc = ex => { const v = Object.values(first(ex)); return v.length ? `${v.filter(Boolean).length}/${v.length}` : '—'; };
-  let t = `Travel Talk – Speaking lesson (A1/A2) · ${d} · room ${SALA}\n\nPractice (first try): Complete the story ${sc('exA')} · Past forms ${sc('exB')} · Present or Past ${sc('exC')} · Say it! sentences: ${(S.say || {}).n || 0}\n`;
+  let t = `Travel Talk – Speaking lesson (A1/A2) · ${d} · room ${SALA}\n\nPractice (first try): Complete the story ${sc('exA')} · Past forms ${sc('exB')} · Present or Past ${sc('exC')} · Say it! sentences: ${(S.say || {}).n || 0}\nReading (first try): Titles ${sc('rG')} · True/false ${sc('rT')} · Details ${sc('rM')} · Past forms ${sc('rP')}\n`;
   t += `\nFinal challenge (time: ${fmt(timerMs(S.timer))})\n` + FINAL.crit.map((c, k) => `- ${c}: ${ev[k] !== undefined ? FINAL.levels[ev[k]] : '—'}`).join('\n');
   const ns = Object.values(S.notes || {}).sort((a, b) => a.ts - b.ts);
   if (ns.length) t += `\n\nLanguage notes\n` + ns.map(n => `- [${n.t}] ${n.s}${n.b ? ' → ' + n.b : ''}`).join('\n');
@@ -1014,6 +1176,14 @@ function teacherNotes() {
   <p><b>Step 1:</b> 1 line (queue) · 2 suitcase · 3 flight · 4 hotel · 5 beach · 6 beach umbrella · 7 sunny · 8 street food (also: local food) · 9 spicy · 10 delicious. Extra: crowded, passport.</p>
   <p><b>Step 2:</b> went, flew, stayed, took, saw, tried, ate, bought, spent, left, arrived, had.</p>
   <p><b>Step 3:</b> ${EXC.map((x, k) => `${k + 1} ${esc(x[2][x[3]])}`).join(' · ')}</p>
+  <h4>Reading · Carla's travel blog (about 25–30 min)</h4>
+  <p>A complement to the speaking lesson: an original A2 blog post about a trip to Lisbon that mixes travel habits (Present Simple) and a past trip (Past Simple), with the same vocabulary. Guided steps: predict → read for gist → true/false → details → past forms in context → interpretation → personal conversation. It comes before the Final Challenge, so she can use the ideas in her own travel story.</p>
+  <table><tr><td>Before you read (predictions)</td><td>3 min</td></tr><tr><td>1 · Read and listen + titles</td><td>5 min</td></tr><tr><td>2–3 · True/false + details</td><td>7 min</td></tr><tr><td>4 · Past forms in the text</td><td>4 min</td></tr><tr><td>5 · Think about the text</td><td>5 min</td></tr><tr><td>6 · You and Carla</td><td>6 min</td></tr></table>
+  <p><b>Short on time?</b> Do steps 1, 2 and 5 in class; steps 3 and 4 can be homework (untick "Student follows my screen").</p>
+  <p><b>Reading 1:</b> ${READ.gist.map((g, k) => `¶${k + 1} ${esc(g)}`).join(' · ')} (extra: Problems at the hotel).</p>
+  <p><b>Reading 2:</b> ${READ.tf.map((x, k) => `${k + 1} ${x[1] ? 'T' : 'F'}`).join(' · ')}.</p>
+  <p><b>Reading 3:</b> ${READ.mc.map((x, k) => `${k + 1} ${esc(x[1][x[2]])}`).join(' · ')}.</p>
+  <p><b>Reading 4:</b> ${READ.past.map(x => `${x[0]} → ${x[1][0]}`).join(' · ')} (be → was/were). Regular: walked, tried.</p>
   <h4>After the class</h4><p>"Copy lesson summary" (last screen) copies the scores, the evaluation, your notes and the feedback to paste in her notebook or StudyHub.</p></div>`;
   document.body.appendChild(d); d.querySelector('#tnx').onclick = () => d.remove(); d.onclick = e => { if (e.target === d) d.remove(); };
 }
