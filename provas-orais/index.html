@@ -628,7 +628,13 @@ function dSide() {
     ${DR0().status === 'andamento' ? `<details class="cod" ${dCodeOpen ? 'open' : ''}><summary>Link e código da tela da sala</summary><div class="row"><span class="code">${D.code}</span><span class="sp"></span><button class="btn sm sec2" id="cpl">Copiar link</button></div><div class="tiny" style="word-break:break-all">${esc(link)}</div></details>` : `<div class="tiny" style="margin-top:6px">Prova encerrada</div>`}
     <label class="lb">Andamento</label><div class="tiny">${DP.map(w => { const s = calcDuo(E, DRS[w]); return `${w}: ${num(s.pts)} de ${s.total}`; }).join(' · ')}</div>
     <div class="steps">${DSTEPS.map((st, i) => `<button data-go="${i}" class="${i === D.step ? 'on' : ''}"><span class="m ${dMark(st)}"></span>${esc(st.t)}</button>`).join('')}</div>
-    <div class="row" style="margin-top:12px"><a class="btn sm sec2" href="#/" style="text-decoration:none">Voltar à lista</a></div></div>`;
+    <div class="row" style="margin-top:12px"><a class="btn sm sec2" href="#/" style="text-decoration:none">Voltar à lista</a><span class="sp"></span><button class="btn sm sec2" id="ddel" style="color:var(--no)">Apagar prova</button></div></div>`;
+  const dd = $('#ddel'); if (dd) dd.onclick = async () => {
+    if (!confirm(`Apagar a prova ${DP.length === 3 ? 'deste trio' : 'desta dupla'} (${DP.map(w => DRS[w].aluno.nome.split(' ')[0]).join(', ')})? Tudo o que foi marcado será perdido e as alunas voltam a "Não iniciada".`)) return;
+    try { const rs = await Promise.all(DP.map(w => fetch(url(`${ROOT}/r/${rid(E, DRS[w].aluno.id)}`), { method: 'DELETE' })).concat([fetch(url(`${ROOT}/d/${DID}`), { method: 'DELETE' }), fetch(url(`po-${D.code}`), { method: 'DELETE' })])); if (rs.some(r => !r.ok)) throw 0; }
+    catch (e) { return alert('Não consegui apagar. Verifique a internet.'); }
+    if (dES) dES.close(); clearInterval(runner.t); toast('Prova apagada'); location.hash = '#/';
+  };
   const dt = el.querySelector('details.cod'); if (dt) dt.ontoggle = () => { dCodeOpen = dt.open; };
   const c = $('#cpl'); if (c) c.onclick = () => navigator.clipboard.writeText(link).then(() => toast('Link copiado'));
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => dGo(+b.dataset.go));
