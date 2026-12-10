@@ -265,7 +265,7 @@ window.L_PT=Object.assign({},window.L_EN,{
   tipHome:'Comece pela Entry 0 para testar se está tudo funcionando. Dica: faça um hobby por semana e escreva logo depois, enquanto você ainda lembra dos detalhes.',
   progress:(d,t,a)=>`${d} de ${t} relatos enviados · ${a} corrigidos`,sentToast:'Enviado! A professora vai ler e corrigir.',
   yourMission:'Your mission · Sua missão',fbApproved:'Your teacher read it ✓ · A professora leu e corrigiu',fbChanges:'Rewrite · A professora pediu para você reescrever uma parte',
-  closedMission:'Este relato está fechado: o prazo terminou.',edit:'Edit · Editar',sendAgain:'Send again · Enviar de novo',
+  closedMission:'Este relato está fechado: o prazo terminou.',edit:'Edit · Editar',send:'Send · Enviar',sendAgain:'Send again · Enviar de novo',
   closedEdit:'O prazo acabou. Você ainda pode editar os relatos que já enviou até o fim do dia de amanhã.',editToast:'Agora você pode editar. Lembre de enviar de novo!'}),
  scene:`<svg class="scene" viewBox="0 0 860 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <rect width="860" height="230" fill="#583F84"/><g fill="#4A3472">${Array.from({length:34},(_,i)=>`<circle cx="${(i*67)%860}" cy="${(i*41)%230}" r="2"/>`).join('')}</g>
@@ -277,28 +277,28 @@ window.L_PT=Object.assign({},window.L_EN,{
  {label:'Entry 0',short:'0',t:'Hello!',s:'Teste de acesso',photos:1,minW:6,
   ins:'Send a photo (of you, your room, your pet or something you like) and write: <b>“Hello! My name is… My favourite hobby is…”</b>. This is just to check that everything works.',
   help:'<i>Em português:</i> é só um teste para ver se a foto e o texto estão chegando. Leva 2 minutos.',ex:'Hello! My name is Ana Beatriz. My favourite hobby is…'},
- {label:'Hobby 1',short:'1',t:'Move Your Body',s:'Esporte, jogo, dança, movimento',photos:1,
+ {label:'Hobby 1',short:'1',cat:1,t:'Move Your Body',s:'Esporte, jogo, dança, movimento',photos:1,
   fields:[{k:'title',label:'The hobby · Qual foi o hobby?',min:1,max:8,rows:1,hint:'Ex.: <i>Volleyball at the park</i>, <i>Dancing</i>, <i>Queimada with my cousins</i>'},
    {k:'text',label:'My story · O que aconteceu',min:40,rows:7,hint:'<b>What</b> did you do? <b>When</b>, <b>where</b> and <b>who</b> with? <b>How did you feel</b>? <b>How did it help</b> your body… and you as a person?'},
    {k:'op',label:'My opinion · O que eu achei',min:15,rows:3,hint:'Did you like it? Would you do it again? Would you change something? <i>I liked it because… / I didn’t like it because… / Next time, I want to…</i>'}],
   ins:'Try a hobby that <b>moves your body</b>: a sport, a game with friends (<i>queimada</i>, <i>pega-pega</i>…), dancing, swimming, skating, a bike ride, a long walk… Take a photo and write about your experience.',
   ex:'Last Saturday, I played volleyball with my cousins at the park. It was hot and I was tired, but I laughed a lot!',
   help:'<i>Em português:</i> escreva no passado (<i>I played, I went, it was, I felt…</i>). Frases simples estão ótimas. Pode ser qualquer hobby que você escolher, desde que mexa o corpo.'},
- {label:'Hobby 2',short:'2',t:'Get Smarter',s:'Aprender algo novo',photos:1,
+ {label:'Hobby 2',short:'2',cat:2,t:'Get Smarter',s:'Aprender algo novo',photos:1,
   fields:[{k:'title',label:'The hobby · Qual foi o hobby?',min:1,max:8,rows:1,hint:'Ex.: <i>A podcast about space</i>, <i>Learning Spanish</i>, <i>A book</i>'},
    {k:'text',label:'My story · O que aconteceu',min:40,rows:7,hint:'<b>What</b> did you do or learn? <b>When</b> and <b>where</b>? <b>What new thing do you know now</b>? <b>How did it help</b> your brain… and you as a person?'},
    {k:'op',label:'My opinion · O que eu achei',min:15,rows:3,hint:'Did you like it? Would you do it again? Would you change something? <i>It was interesting / boring / difficult because…</i>'}],
   ins:'Try a hobby to <b>get smarter</b>: listen to a podcast, watch a documentary, read a book, learn some words in a new language, learn about a new topic (animals, space, history…), visit a museum… Take a photo (the book, the screen, the place) and write about it.',
   ex:'I watched a documentary about the ocean. I learned that octopuses have three hearts!',
   help:'<i>Em português:</i> conte o que você aprendeu de novo. Pode ser em português (um podcast, um livro), mas o relato é em inglês.'},
- {label:'Hobby 3',short:'3',t:'Be Creative',s:'Criar com as mãos ou a imaginação',photos:1,
+ {label:'Hobby 3',short:'3',cat:3,t:'Be Creative',s:'Criar com as mãos ou a imaginação',photos:1,
   fields:[{k:'title',label:'The hobby · Qual foi o hobby?',min:1,max:8,rows:1,hint:'Ex.: <i>Baking a chocolate cake</i>, <i>Painting</i>, <i>Making bracelets</i>'},
    {k:'text',label:'My story · O que aconteceu',min:40,rows:7,hint:'<b>What</b> did you make? <b>How</b> did you make it (first, then, after that)? <b>Was it easy or difficult</b>? <b>How did it help</b> your creativity… and you as a person?'},
    {k:'op',label:'My opinion · O que eu achei',min:15,rows:3,hint:'Did you like the result? Would you do it again? What would you do differently? <i>Next time, I want to try…</i>'}],
   ins:'Try a hobby to <b>be creative</b>: cook or bake something, draw, paint, make crafts, decorate something, write a short story or a song, take artistic photos… Take a photo of what you made (or of the process) and write about it.',
   ex:'I baked a carrot cake with my grandmother. First, we mixed the eggs and the sugar…',
   help:'<i>Em português:</i> o que importa é a experiência, não se ficou perfeito. Se não deu certo, conte isso também!'},
- {label:'Hobby 4',short:'4',t:'Time Together',s:'Socializar com amigos ou família',photos:1,
+ {label:'Hobby 4',short:'4',cat:4,t:'Time Together',s:'Socializar com amigos ou família',photos:1,
   fields:[{k:'title',label:'The hobby · Qual foi o hobby?',min:1,max:8,rows:1,hint:'Ex.: <i>A game night with my friends</i>, <i>A picnic</i>, <i>A trip to the mall</i>'},
    {k:'text',label:'My story · O que aconteceu',min:40,rows:7,hint:'<b>What</b> did you do? <b>Who</b> was there? <b>Where</b> and <b>when</b>? <b>What was the best moment</b>? <b>How did it help</b> your friendships… and you as a person?'},
    {k:'op',label:'My opinion · O que eu achei',min:15,rows:3,hint:'Did you like it? Would you do it again? Would you change something? <i>Next time, I want to invite…</i>'}],
@@ -317,9 +317,10 @@ window.L_PT=Object.assign({},window.L_EN,{
   const empty=t=>`<div class="empty" style="flex:1">${t}<br>coming soon…</div>`;
   const pol=(p,h,r)=>`<div class="pol" style="height:${h}px;flex:1;transform:rotate(${r||0}deg)"><div ${pic(p)}></div></div>`;
   const pg=(inner,num,cls)=>`<div class="pn jpg ${cls||''}"><div class="jp">${inner}</div><div class="pnum">${num}</div></div>`;
-  const hobby=(n,cat,num)=>{const s=S(n);const p0=ph(n,0),p1=ph(n,1);
-   return pg(`<div class="jh"><span class="jtag" style="background:${C[n]}">Hobby ${n} · ${esc(cat)}</span>${lis(n)}</div>
-   ${has(n)?`<p class="stt" data-fitmax="64" data-tx="${n}:title" style="color:${C[n]}"></p>
+  const MS=this.missions;
+  const hobby=(n,cat,num)=>{const s=S(n);const p0=ph(n,0),p1=ph(n,1);const m=MS[n];const col=m.color||C[n];
+   return pg(`<div class="jh"><span class="jtag" style="background:${col}">${m.opt?'Extra':'Hobby '+m.cat} · ${esc(cat)}</span>${lis(n)}</div>
+   ${has(n)?`<p class="stt" data-fitmax="64" data-tx="${n}:title" style="color:${col}"></p>
    ${p0?`<div style="display:flex;gap:14px;height:200px;flex:none;padding:0 6px">${pol(p0,200,-2)}${p1?pol(p1,200,2):''}</div>`:''}
    <div class="lined" style="flex:1">${tx(n,'text')}</div>
    <div class="note2" style="flex:none;max-height:150px;flex-direction:column"><p class="lb" style="color:#8a5a00">What I think</p>${tx(n,'op','font-size:13px;line-height:1.45')}</div>`:empty('Hobby '+n)}`,num)};
@@ -333,19 +334,24 @@ window.L_PT=Object.assign({},window.L_EN,{
    <p style="margin:0;font-family:Caveat,cursive;font-size:32px;color:#E4664A;line-height:1">try something new!</p><p style="margin:0;font-size:40px;font-weight:700;line-height:1.05;color:#3B2861">My Hobby Journal</p>
    <p style="margin:14px 0 0;font-size:15px;color:#6E6880">by <b style="color:#3B2861">${esc(name)}</b> · Summer 2026/2027</p></div>
    <div style="position:absolute;right:40px;top:40px"><img src="data:image/png;base64,${logo}" alt="" style="height:34px;background:#fff;border-radius:8px;padding:4px 7px"></div></div>`;
+  const cats=[[1,'Move Your Body'],[2,'Get Smarter'],[3,'Be Creative'],[4,'Time Together']];
+  const plan=[];cats.forEach(([c,t])=>{plan.push([c,t]);MS.forEach((m,i)=>{if(m.opt&&m.cat===c&&has(i))plan.push([i,t])})});
+  const toc=[];let pn=2;cats.forEach(([c,t])=>{toc.push([t,pn]);pn+=plan.filter(x=>x[1]===t).length});toc.push(['Looking Back',pn],['Memories',pn+1]);
   const inside=pg(`<p class="hw" style="font-size:30px;margin:30px 0 0">This journal belongs to</p><p style="font-size:30px;font-weight:700;color:#3B2861;margin:0 0 22px;border-bottom:2px solid #583F84;padding-bottom:6px">${esc(name)}</p>
    <p style="font-size:14px;line-height:1.6;margin:0 0 18px">During my summer holidays, I tried new hobbies in four different areas of life: moving my body, getting smarter, being creative and spending time with other people. These are my stories.</p>
-   <p class="lb">Contents</p>${[['Move Your Body',2],['Get Smarter',3],['Be Creative',4],['Time Together',5],['Looking Back',6],['Memories',7]].map(([t,p])=>`<div class="toc5"><span>${t}</span><i></i><span>${p}</span></div>`).join('')}`,1);
+   <p class="lb">Contents</p>${toc.map(([t,p])=>`<div class="toc5"><span>${t}</span><i></i><span>${p}</span></div>`).join('')}`,1);
   const look=pg(`<div class="jh"><span class="jtag" style="background:${C[5]}">Looking Back</span><b>What changed in me</b></div>
-   ${has(5)?`${ph(5,0)?`<div style="display:flex;height:190px;flex:none;padding:0 90px">${pol(ph(5,0),190,1)}</div>`:''}<div class="lined" style="flex:1">${tx(5)}</div>`:empty('Looking Back')}`,6);
-  const all=[];[0,1,2,3,4,5].forEach(n=>((S(n)||{}).photos||[]).forEach(p=>all.push(p)));
-  const mem=pg(`<div class="jh"><span class="jtag" style="background:#E4664A">Memories</span><b>My summer in pictures</b></div>${all.length?`<div class="coll">${all.slice(0,9).map((p,i)=>`<div class="pol" style="transform:rotate(${[-3,2,-1,3,-2,1,2,-3,1][i]}deg)"><div ${pic(p)}></div></div>`).join('')}</div>`:empty('Photos')}`,7);
-  const end=pg(`<div style="margin-top:auto;text-align:center"><img src="data:image/png;base64,${logo}" alt="" style="height:44px"><p style="font-size:13px;color:#6E6880;margin:10px 0 0">Educa&amp;Cia English Language School<br>Summer Break Project 2026/2027</p></div>`,8);
+   ${has(5)?`${ph(5,0)?`<div style="display:flex;height:190px;flex:none;padding:0 90px">${pol(ph(5,0),190,1)}</div>`:''}<div class="lined" style="flex:1">${tx(5)}</div>`:empty('Looking Back')}`,pn);
+  const all=[];MS.forEach((m,n)=>((S(n)||{}).photos||[]).forEach(p=>all.push(p)));
+  const mem=pg(`<div class="jh"><span class="jtag" style="background:#E4664A">Memories</span><b>My summer in pictures</b></div>${all.length?`<div class="coll" style="grid-template-columns:repeat(3,1fr)">${all.slice(0,12).map((p,i)=>`<div class="pol" style="transform:rotate(${[-3,2,-1,3,-2,1,2,-3,1,-2,3,-1][i]}deg)"><div ${pic(p)}></div></div>`).join('')}</div>`:empty('Photos')}`,pn+1);
+  const end=pg(`<div style="margin-top:auto;text-align:center"><img src="data:image/png;base64,${logo}" alt="" style="height:44px"><p style="font-size:13px;color:#6E6880;margin:10px 0 0">Educa&amp;Cia English Language School<br>Summer Break Project 2026/2027</p></div>`,'');
   const back=`<div class="pn" style="background:#583F84"><svg viewBox="0 0 559 794" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g fill="#4A3472">${Array.from({length:90},(_,i)=>`<circle cx="${(i*89)%559}" cy="${(i*61)%794}" r="2.4"/>`).join('')}</g></svg>
    <p style="position:absolute;left:60px;right:50px;bottom:90px;color:#fff;font-family:Caveat,cursive;font-size:32px;line-height:1.2">Try new things.<br>Tell their stories.</p></div>`;
-  return {kind:'book',w:559,h:794,pdfFmt:'a5',mm:[148,210],pages:[cover,inside,hobby(1,'Move Your Body',2),hobby(2,'Get Smarter',3),hobby(3,'Be Creative',4),hobby(4,'Time Together',5),look,mem,end,back]};
+  return {kind:'book',w:559,h:794,pdfFmt:'a5',mm:[148,210],pages:(()=>{const hp=plan.map(([n,t],i)=>hobby(n,t,2+i));const pre=[cover,inside].concat(hp,[look,mem]);if(pre.length%2)pre.push(pg('',''));return pre.concat([end,back])})()};
  }
 };
+(function(P){const B=P.missions.slice();[1,2,3,4].forEach(c=>{const m=B[c];for(let k=1;k<=3;k++)P.missions.push(Object.assign({},m,{label:'Hobby '+c+' · Extra',short:c+'+',s:'Hobby extra (opcional)',opt:true,cat:c,color:P.colors[c],
+  ins:'<b>Extra hobby!</b> You tried one more hobby from this group. '+m.ins}))})})(window.PROJECT);
 </script>
 <script>/* GitHub Pages backend: Firebase Realtime Database (REST), same database as the oral exams */
 (function(){
@@ -454,20 +460,25 @@ function student2(s){
 }
 function home(){
   setScreen('home');
-  const done=M.filter(m=>['sent','approved'].includes(status(m.n))).length;
-  const appr=M.filter(m=>status(m.n)==='approved').length;
+  const REQ=M.filter(m=>!m.opt);const done=REQ.filter(m=>['sent','approved'].includes(status(m.n))).length;
+  const appr=REQ.filter(m=>status(m.n)==='approved').length;const xs=M.filter(m=>m.opt&&['sent','approved'].includes(status(m.n))).length;
   const open=Date.now()<=closeAt(ME.code),ed=Date.now()<=editUntil(ME.code);
   app.innerHTML=`<section class="cover" style="background:${P.coverBg}">${P.scene.replace('class="scene"','class="scene" style="position:absolute;inset:0;height:100%;opacity:.35"')}<div class="wrap">
   <p class="hand" style="font-size:24px;margin:0;color:var(--sun)">${L.hi} ${esc(ME.name)}!</p>
-  <h1>${esc(P.title)}</h1><p>${L.progress(done,M.length,appr)} · ${L.dueW} ${fmtD(dueFor(ME.code))}</p>
-  <div class="prog"><i style="width:${Math.round(done/M.length*100)}%"></i></div>
-  <div class="stamps">${M.map(m=>`<div class="stamp ${status(m.n)==='approved'?'on':''}" title="${esc(m.label)}">${status(m.n)==='approved'?'OK':m.short}</div>`).join('')}</div>
+  <h1>${esc(P.title)}</h1><p>${L.progress(done,REQ.length,appr)}${xs?' · +'+xs+' extra':''} · ${L.dueW} ${fmtD(dueFor(ME.code))}</p>
+  <div class="prog"><i style="width:${Math.round(done/REQ.length*100)}%"></i></div>
+  <div class="stamps">${REQ.map(m=>`<div class="stamp ${status(m.n)==='approved'?'on':''}" title="${esc(m.label)}">${status(m.n)==='approved'?'OK':m.short}</div>`).join('')}</div>
   </div></section>
   <div class="wrap">${open?'':`<div class="fb ch" style="margin-top:18px"><b>${ed?L.closedEdit:L.closedAll}</b></div>`}
   <div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px"><span><b style="color:var(--p)">${L.finalT}</b><br><small class="note">${L.finalS}</small></span><button class="bp" id="seeg">${L.seeFinal}</button></div>
-  <h2 class="sec">${L.contents}</h2><ul class="toc">${M.map(m=>`<li><button data-m="${m.n}"><span class="num" style="background:${COLORS[m.n%COLORS.length]}">${m.short}</span><span><b>${esc(m.t)}</b><small>${esc(m.label)} · ${esc(m.s)}</small></span><span class="st ${stKey(m.n)}">${P.ST[stKey(m.n)]}</span></button></li>`).join('')}</ul>
+  <h2 class="sec">${L.contents}</h2><ul class="toc">${REQ.map(m=>{const row=m=>`<li><button data-m="${m.n}"><span class="num" style="background:${(m.color||COLORS[m.n%COLORS.length])}">${m.short}</span><span><b>${esc(m.t)}</b><small>${esc(m.label)} · ${esc(m.s)}</small></span><span class="st ${stKey(m.n)}">${P.ST[stKey(m.n)]}</span></button></li>`;
+   let h=row(m);if(m.cat){const col=m.color||COLORS[m.n%COLORS.length];M.filter(x=>x.opt&&x.cat===m.cat&&SUBS[x.n]).forEach(x=>h+=row(x));
+    h+=`<li><button data-add="${m.cat}"><span class="num" style="background:#fff;color:${col};border:2px dashed ${col}">+</span><span><b style="color:${col}">Add another hobby</b><small>Tentou mais de um hobby deste grupo? Adicione aqui (opcional)</small></span><span></span></button></li>`}
+   return h}).join('')}</ul>
   <p class="note" style="margin:18px 0 30px">${L.tipHome} <button class="bg" id="out">${L.logout}</button></p></div>`;
   app.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>mission(+b.dataset.m)));
+  app.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{const c=+b.dataset.add;const slot=M.find(m=>m.opt&&m.cat===c&&!SUBS[m.n]);
+    if(!slot){toast('Você já adicionou o máximo de hobbies extras deste grupo (3).');return}if(Date.now()>closeAt(ME.code)){toast(L.closedAll);return}logEv('abriu hobby extra · grupo '+c);mission(slot.n)}));
   $('#out').addEventListener('click',logout);
   $('#seeg').addEventListener('click',()=>{logEv('abriu o produto final');product(ME.code,ME.name,SUBS,home)});
 }
@@ -500,7 +511,7 @@ function mission(n){
   if(REC)REC.busy=false;
   typing=Object.assign({activeMs:0,keys:0,deletes:0,bigInserts:0,pasteBlocked:0,last:0},sub.typing||{});
   const texts=Object.assign({},sub.texts||{});if(sub.text&&!texts.text)texts.text=sub.text;
-  app.innerHTML=`<section class="chap" style="background:${COLORS[n%COLORS.length]}"><div class="wrap"><button class="back" id="bk">← ${L.contents}</button>
+  app.innerHTML=`<section class="chap" style="background:${(m.color||COLORS[n%COLORS.length])}"><div class="wrap"><button class="back" id="bk">← ${L.contents}</button>
   <p class="hand" style="font-size:22px;margin:0">${esc(m.label)}</p><h1>${esc(m.t)}</h1></div></section>
   <div class="wrap"><div id="fbx"></div><div id="lockx"></div>
   <div class="panel"><h3>${L.yourMission}</h3><div style="margin:0">${m.ins}</div>
@@ -524,7 +535,9 @@ function drawActs(){const a=$('#acts');if(!a)return;const s=status(CUR);const ok
   const lk=isLocked(CUR);app.querySelectorAll('.lockable').forEach(x=>x.readOnly=lk);
   $('#lockx').innerHTML=!ok?`<div class="fb ch"><b>${L.closedMission}</b></div>`:'';
   if(['sent','approved'].includes(s)&&ok){a.innerHTML=`<button class="bs" id="edit">${L.edit}</button>`;$('#edit').addEventListener('click',editMission)}
-  else if(ok){a.innerHTML=`<button class="bp" id="send">${s==='changes'||(SUBS[CUR]&&SUBS[CUR].versions)?L.sendAgain:L.send}</button>`;$('#send').addEventListener('click',sendMission)}
+  else if(ok){a.innerHTML=(M[CUR].opt&&SUBS[CUR]&&!(SUBS[CUR].versions)?`<button class="bg" id="rmx">Remove · Excluir este extra</button>`:'')+`<button class="bp" id="send">${s==='changes'||(SUBS[CUR]&&SUBS[CUR].versions)?L.sendAgain:L.send}</button>`;$('#send').addEventListener('click',sendMission);
+    const rx=$('#rmx');if(rx)rx.addEventListener('click',()=>{modal(`<div><h3 style="margin-top:0">Excluir este hobby extra?</h3><p>O texto e as fotos deste relato extra serão apagados.</p><div class="row"><button class="bp" id="yes">Excluir</button><button class="bs" data-close>Cancelar</button></div></div>`);
+      $('#yes').addEventListener('click',async()=>{modal('');clearTimeout(saveT);try{await db.doc(subId(ME.code,CUR)).delete();logEv('excluiu hobby extra · '+M[CUR].label);delete SUBS[CUR];CUR=null;home()}catch(e){toast('Não deu para excluir. Confira a internet.')}})})}
   else a.innerHTML=''}
 async function editMission(){const ok=await saveNow({status:'draft',editing:true,editedAt:new Date().toISOString()},true);if(ok){logEv('reabriu para editar · '+M[CUR].label);toast(L.editToast);mission(CUR)}}
 function syncMission(){if(CUR===null||!$('#stb'))return;const s=stKey(CUR);const sb=$('#stb');sb.className='st '+s;sb.textContent=P.ST[s];drawFb();drawPhotos();drawAV();drawActs();refresh()}
@@ -564,6 +577,7 @@ function saveNow(extra,force){chain=chain.then(()=>doSave(extra,force),()=>doSav
 async function doSave(extra,force){
   if(CUR===null||!ME)return false;if(!app.querySelector('textarea[data-k]'))return false;
   if(!force&&isLocked(CUR)&&!extra)return false;
+  if(M[CUR].opt&&!SUBS[CUR]&&!extra&&![...app.querySelectorAll('textarea[data-k]')].some(t=>t.value.trim()))return false;
   try{await ensureDoc();const sub=SUBS[CUR];const m=M[CUR];
     const texts={};m.fields.forEach(f=>texts[f.k]=fieldVal(f.k));const w=Object.values(texts).reduce((a,t)=>a+words(t),0);
     const hist=(sub.history||[]).slice();const lastH=hist[hist.length-1];if(!lastH||lastH.words!==w)hist.push({at:new Date().toISOString(),words:w});while(hist.length>80)hist.shift();
@@ -753,7 +767,7 @@ function tList(){
   const rows=P.roster.map(r=>{const sb=T.subs[r.code]||{};const a=T.act[r.code]||{};const tot=Object.values(a.totals||{}).reduce((x,y)=>x+y,0);
     const pend=M.filter(m=>sb[m.n]&&sb[m.n].status==='sent').length;const big=Object.values(sb).reduce((x,s)=>x+((s.typing||{}).bigInserts||0),0);const ex=DL.ext[r.code];
     return `<tr class="click" data-c="${esc(r.code)}"><td><b>${esc(r.name)}</b><br><small class="note">${esc(r.code)}</small></td>
-    <td><div class="dots">${M.map(m=>`<i class="${tst(sb[m.n])}" title="${esc(m.label)}: ${STP[tst(sb[m.n])]}"></i>`).join('')}</div></td>
+    <td><div class="dots">${M.filter(m=>!m.opt||sb[m.n]).map(m=>`<i class="${tst(sb[m.n])}" title="${esc(m.label)}: ${STP[tst(sb[m.n])]}"></i>`).join('')}</div></td>
     <td class="n">${pend?`<span class="flag" style="background:var(--seal);color:#0b5f5a">${pend} para corrigir</span>`:'—'}</td>
     <td class="n hm">${fmtMin(tot)}</td><td class="n hm">${(a.sessions||[]).length}</td><td class="hm">${fmtDT(a.lastSeen)}</td>
     <td class="hm">${ex?`<span class="flag" style="background:var(--sunl);color:#8a5a00">até ${fmtD(ex)}</span>`:fmtD(DL.due)}</td>
@@ -785,8 +799,8 @@ function tDetail(code){
   $('#tguide').addEventListener('click',()=>{const keep=code;T.sel=null;product(code,r.name,sb,()=>{T.sel=keep;tDetail(keep)})});
   $('#exs').addEventListener('click',()=>{const v=$('#exd').value;if(!v){toast('Escolha uma data.');return}const e=Object.assign({},DL.ext);e[code]=v;saveDL({due:DL.due,ext:e})});
   if($('#exr'))$('#exr').addEventListener('click',()=>{const e=Object.assign({},DL.ext);delete e[code];saveDL({due:DL.due,ext:e})});
-  $('#ml').innerHTML=M.map(m=>{const s=sb[m.n];const st=tst(s);const ty=(s&&s.typing)||{};const h=(s&&s.history)||[];const mx=Math.max(1,...h.map(x=>x.words));
-    return `<div class="mcard"><div class="mhead"><b><span class="num" style="display:inline-grid;width:30px;height:30px;font-size:13px;border-radius:8px;background:${COLORS[m.n%COLORS.length]};vertical-align:middle;margin-right:8px">${m.short}</span>${esc(m.label)} · ${esc(m.t)}</b><span class="st ${st}">${STP[st]}</span></div>
+  $('#ml').innerHTML=M.filter(m=>!m.opt||sb[m.n]).map(m=>{const s=sb[m.n];const st=tst(s);const ty=(s&&s.typing)||{};const h=(s&&s.history)||[];const mx=Math.max(1,...h.map(x=>x.words));
+    return `<div class="mcard"><div class="mhead"><b><span class="num" style="display:inline-grid;width:30px;height:30px;font-size:13px;border-radius:8px;background:${(m.color||COLORS[m.n%COLORS.length])};vertical-align:middle;margin-right:8px">${m.short}</span>${esc(m.label)} · ${esc(m.t)}</b><span class="st ${st}">${STP[st]}</span></div>
     ${s?`<div class="mstats"><div><b>${fmtMin(tot['m'+m.n])}</b>na tela da missão</div><div><b>${fmtMin(ty.activeMs)}</b>digitando</div><div><b>${ty.keys||0}</b>teclas · ${ty.deletes||0} apagadas</div><div><b>${s.words||0}</b>palavras</div><div><b>${(ty.pasteBlocked||0)+(ty.bigInserts||0)}</b>colar bloqueado</div><div><b>${s.versions||0}</b>envios · ${esc(fmtDT(s.sentAt))}</div></div>
     ${s.place?`<p class="lbl">Lugar</p><div class="textview" data-pl="${m.n}"></div>`:''}
     ${m.fields.map(f=>`<p class="lbl" style="margin-top:10px"><b>${esc(f.label||'Texto')}</b> · texto da aluna</p><div class="textview" data-t="${m.n}:${f.k}"></div>
